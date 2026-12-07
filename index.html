@@ -2637,6 +2637,31 @@ body:not(.dev-mobile) #obj.hand-in{animation:armCardUpP .9s cubic-bezier(.18,1.1
  100%{opacity:1;translate:0 0;rotate:0deg;scale:1}
 }
 
+/* v386: options / promo button look inactive until the talk track has played */
+body.opts-wait .pc,body.promo-wait #pr-ok,body.promo-wait #pr-x{pointer-events:none !important;cursor:default !important}
+body.opts-wait .pc{opacity:.78}
+body.promo-wait #pr-ok{opacity:.55}
+
+/* ===== v386 mobile layout: one clean column; controls live behind a floating menu button ===== */
+#mob-menu{display:none}
+body.dev-mobile #mob-menu{display:flex;align-items:center;justify-content:center;position:fixed;right:12px;bottom:14px;width:50px;height:50px;border-radius:50%;z-index:282;border:1.5px solid rgba(255,255,255,.28);background:rgba(10,22,48,.92);color:#fff;font:700 22px/1 'Plus Jakarta Sans',Lato,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.45);cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.dev-mobile.mob-ctl-open #mob-menu{background:#27c3f3;color:#06203d}
+body.dev-mobile .ctl{position:fixed !important;left:12px !important;right:12px !important;top:auto !important;bottom:74px !important;width:auto !important;max-width:none !important;transform:none !important;margin:0 !important;display:none !important;grid-auto-flow:row !important;grid-template-rows:none !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px !important;padding:12px !important;border-radius:18px !important;z-index:281 !important;background:rgba(8,18,40,.97) !important;border:1px solid rgba(255,255,255,.18) !important;box-shadow:0 14px 40px rgba(0,0,0,.6) !important;max-height:70vh;overflow-y:auto}
+body.dev-mobile.mob-ctl-open .ctl{display:grid !important}
+body.dev-mobile .ctl>*{width:100% !important;max-width:none !important;min-height:42px;justify-content:center;font-size:14px !important;padding:8px 10px !important;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.dev-mobile .step-focus-hdr{width:auto !important;margin:8px 12px 0 !important}
+body.dev-mobile .stage{padding:10px 12px 96px !important;gap:12px !important}
+body.dev-mobile #step-arrow{z-index:60 !important}
+/* ID / debit card: sits in the page flow under the iPad (never fixed on top of it) */
+body.dev-mobile[data-step="id"] #obj.on,body.dev-mobile[data-step="ds"] #obj.on{position:relative !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important;transform:none !important;margin:12px auto 6px !important;z-index:6 !important}
+body.dev-mobile[data-step="id"] .ipad,body.dev-mobile[data-step="ds"] .ipad{z-index:20 !important}
+body.dev-mobile #obj.hand-in{animation:armCardUpM .85s cubic-bezier(.18,1.12,.3,1) .12s both !important}
+@keyframes armCardUpM{0%{opacity:0;translate:10px 340px;rotate:-7deg;scale:.94}12%{opacity:1}72%{opacity:1;translate:-2px -4px;rotate:1deg;scale:1.01}100%{opacity:1;translate:0 0;rotate:0deg;scale:1}}
+body.dev-mobile #id-screen-talk{position:relative !important;left:auto !important;top:auto !important;right:auto !important;bottom:auto !important;width:100% !important;max-width:520px;margin:0 auto !important;transform:none !important;z-index:5 !important;box-sizing:border-box}
+html:has(body.dev-mobile),body.dev-mobile{overflow-x:hidden !important;max-width:100vw}
+body.dev-mobile .stage{overflow:clip !important}
+body.dev-mobile #phone-box.on{left:50% !important;right:auto !important;top:76px !important;bottom:auto !important;transform-origin:top center !important;transform:translateX(-50%) scale(.88) !important;z-index:266 !important}
+
 </style>
 </head>
 <body>
@@ -8772,6 +8797,57 @@ function stdCenter(){
   const t=e.target;if(!t||!t.closest||!t.closest('#ipad'))return;
   if(busy()){e.stopImmediatePropagation();if(e.cancelable)e.preventDefault();}
  },true));
+})();
+
+/* v386: options cannot be clicked until the talk track that introduces them has finished playing */
+(function(){
+ const lockedPlans=()=>{
+  if(cur!=='plans')return false;
+  if(plansPhase==='present'||plansPhase==='idle')return true;
+  return !!plansTalkBusy&&plansPhase!=='options'&&plansPhase!=='next'&&plansPhase!=='continue'&&plansPhase!=='seehow';
+ };
+ let promoOpenAt=0,promoEnd=0;
+ const promoLocked=()=>{
+  const m=document.getElementById('m-promo');
+  if(!m||!m.classList.contains('on')){promoOpenAt=0;return false;}
+  if(!promoOpenAt){promoOpenAt=Date.now();promoEnd=Math.max(window.__talkTypedAt||0,Date.now()+1200)+350;}
+  return Date.now()<promoEnd;
+ };
+ const stop=e=>{
+  const t=e.target;if(!t||!t.closest)return;
+  if((t.closest('.pc')&&lockedPlans())||(t.closest('#pr-ok,#pr-x')&&promoLocked())){
+   e.stopImmediatePropagation();e.preventDefault();
+  }
+ };
+ ['click','pointerdown','mousedown','touchstart','touchend'].forEach(ev=>document.addEventListener(ev,stop,true));
+ setInterval(()=>{
+  const b=document.body;
+  b.classList.toggle('opts-wait',lockedPlans());
+  b.classList.toggle('promo-wait',promoLocked());
+ },80);
+ // the green pointer must not invite a click on the promo button yet either
+ try{const g=getNextTarget;getNextTarget=function(){if(promoLocked())return null;return g.apply(this,arguments);};}catch(e){}
+})();
+
+/* v386: mobile — floating menu button holds the control box */
+(function(){
+ const b=document.createElement('button');b.id='mob-menu';b.type='button';b.setAttribute('aria-label','Menu');b.textContent='☰';
+ document.body.appendChild(b);
+ const B=document.body;
+ const set=on=>{B.classList.toggle('mob-ctl-open',on);b.textContent=on?'✕':'☰';};
+ b.addEventListener('click',e=>{e.stopPropagation();set(!B.classList.contains('mob-ctl-open'));});
+ document.addEventListener('click',e=>{if(!B.classList.contains('mob-ctl-open'))return;if(e.target.closest&&e.target.closest('.ctl button.mob-keep'))return;if(!e.target.closest('.ctl,#mob-menu'))set(false);},true);
+ // choosing something from the menu closes it (except the name / rep pickers, which stay usable)
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.ctl button');if(t&&B.classList.contains('dev-mobile')&&!t.closest('.key'))setTimeout(()=>set(false),60);},false);
+})();
+
+/* v386: mobile — the ID-step talk track lives inside the page column (under the iPad) instead of floating beside it */
+(function(){
+ setInterval(()=>{
+  if(!document.body.classList.contains('dev-mobile'))return;
+  const t=document.getElementById('id-screen-talk'),s=document.querySelector('.side');
+  if(t&&s&&t.parentElement!==s)s.insertBefore(t,s.firstChild);
+ },300);
 })();
 
 </script>
