@@ -2689,6 +2689,22 @@ body.mob-tips #mob-menu{display:none !important}
 #mob-ln-svg{position:fixed;inset:0;width:100%;height:100%;z-index:289;pointer-events:none;overflow:visible;display:none}body.mob-tips #mob-ln-svg{display:block}
 #adv-mob-ln{stroke-width:4.5 !important}#adv-mob-ah{stroke-width:3;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
 
+/* ===== v393: desktop settings gear, key chips to the side, progress bar centered ===== */
+#desk-top{display:none}
+body.dev-desktop #desk-top{display:flex;align-items:center;gap:10px;position:fixed;top:10px;right:12px;height:var(--bar-h,72px);z-index:266}
+#desk-keys{display:flex;flex-direction:column;gap:6px;justify-content:center}
+#desk-keys .key{display:flex;align-items:center;gap:7px;padding:5px 14px !important;border-radius:999px;border:1px solid var(--panel-border);background:rgba(255,255,255,.04);font:700 12.5px/1 inherit;white-space:nowrap}
+#desk-keys .key>span{max-width:132px;overflow:hidden;text-overflow:ellipsis}
+#desk-gear{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;cursor:pointer;color:#fff;border:1.5px solid rgba(255,255,255,.28);background:rgba(10,22,48,.88);padding:0;transition:transform .25s ease,background .2s}
+#desk-gear:hover{background:rgba(39,195,243,.25)}
+body.desk-ctl-open #desk-gear{background:#27c3f3;color:#06203d;transform:rotate(60deg)}
+body.dev-desktop .ctl{display:none !important}
+body.dev-desktop.desk-ctl-open .ctl{display:grid !important;top:calc(var(--bar-h,72px) + 20px) !important;right:12px !important;width:max-content !important;max-width:calc(100vw - 24px) !important;height:auto !important;grid-auto-flow:row !important;grid-template-rows:none !important;grid-template-columns:repeat(2,minmax(140px,1fr)) !important;gap:8px !important;padding:10px !important;z-index:270;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+body.dev-desktop.desk-ctl-open .ctl button{height:38px;min-height:38px}
+body.dev-desktop .step-focus-hdr{width:min(760px,calc(100vw - 520px)) !important;margin-left:calc((100vw - min(760px,calc(100vw - 520px)))/2) !important}
+body.adv-spot #desk-top{filter:blur(6px) brightness(.65);opacity:.45;pointer-events:none}
+body.ty-celebrate #desk-top{filter:blur(8px) brightness(.55);opacity:.5;pointer-events:none}
+
 </style>
 </head>
 <body>
@@ -8960,6 +8976,29 @@ function stdCenter(){
   if(A!==curA||A.page!==curPage||!document.getElementById('mob-adv-ft'))build(A);
   else{const it=A.items[mi];if(it)A.items.forEach((x,i)=>{if(i===mi&&!x.card.classList.contains('mob-cur'))x.card.classList.add('mob-cur');});}
  },150);
+})();
+
+/* v393: desktop — controls collapse into a settings gear; the name / Patient key sits beside it; progress bar centered */
+(function(){
+ const B=document.body;
+ const box=document.createElement('div');box.id='desk-top';
+ const keys=document.createElement('div');keys.id='desk-keys';
+ const g=document.createElement('button');g.id='desk-gear';g.type='button';g.title='Settings';g.setAttribute('aria-label','Settings');
+ g.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.56 1.03z"/></svg>';
+ box.appendChild(keys);box.appendChild(g);B.appendChild(box);
+ const set=on=>B.classList.toggle('desk-ctl-open',on);
+ g.addEventListener('click',e=>{e.stopPropagation();set(!B.classList.contains('desk-ctl-open'));});
+ document.addEventListener('click',e=>{if(!B.classList.contains('desk-ctl-open'))return;if(!e.target.closest('.ctl,#desk-gear'))set(false);},true);
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.ctl button');if(t&&B.classList.contains('dev-desktop'))setTimeout(()=>set(false),60);},false);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false);});
+ // keep the key chips in the side box on desktop, back in the control box otherwise
+ setInterval(()=>{
+  const c=document.querySelector('.ctl');if(!c)return;
+  const ks=[...document.querySelectorAll('.ctl .key,#desk-keys .key')];
+  const desk=B.classList.contains('dev-desktop');
+  ks.forEach(k=>{if(desk&&k.parentElement!==keys)keys.appendChild(k);else if(!desk&&k.parentElement===keys)c.appendChild(k);});
+  if(!desk&&B.classList.contains('desk-ctl-open'))set(false);
+ },250);
 })();
 
 </script>
