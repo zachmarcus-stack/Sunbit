@@ -8903,7 +8903,8 @@ function stdCenter(){
  const COL={p:'#fbbf12',m:'#27c3f3'};
  const sheetTop=()=>{const l=document.getElementById('adv-list');return l?l.getBoundingClientRect().top:innerHeight*.6;};
  const vis=sel=>[...document.querySelectorAll(sel)].filter(e=>{const r=e.getBoundingClientRect();return r.width>2&&r.height>2&&getComputedStyle(e).visibility!=='hidden';});
- function clearHi(){document.querySelectorAll('.adv-mob-cur').forEach(e=>e.classList.remove('adv-mob-cur'));}
+ const myRing=new Set();
+ function clearHi(){document.querySelectorAll('.adv-mob-cur').forEach(e=>e.classList.remove('adv-mob-cur'));myRing.forEach(e=>e.classList.remove('adv-ring-p','adv-ring-m'));myRing.clear();}
  let msvg=null,hi=null,ah=null;
  function drawLine(it,tgt){
   hi=tgt?{it,tgt}:null;
@@ -8927,7 +8928,7 @@ function stdCenter(){
   if(ft){ft.querySelector('.mf-dots').innerHTML=A.items.map((x,i)=>'<i class="'+(i===mi?'on':'')+'" style="--c:'+COL[x.actor]+'"></i>').join('');ft.querySelector('.mf-prev').style.visibility=mi>0?'visible':'hidden';ft.querySelector('.mf-next').style.display=last?'none':'inline-flex';ft.querySelector('.mf-n').textContent=(mi+1)+' / '+A.items.length;}
   clearHi();
   let tgt=null;
-  if(it.sel&&it.sel!=='#ipad'){const els=vis(it.sel);els.forEach(e=>{e.classList.add('adv-mob-cur');if(!e.classList.contains('adv-ring-'+it.actor))e.classList.add('adv-ring-'+it.actor);});tgt=els[0]||null;}
+  if(it.sel&&it.sel!=='#ipad'){const els=vis(it.sel);els.forEach(e=>{e.classList.add('adv-mob-cur');if(!e.classList.contains('adv-ring-'+it.actor)){e.classList.add('adv-ring-'+it.actor);myRing.add(e);}});tgt=els[0]||null;}
   // bring the target into the clear area above the sheet
   if(tgt){
    const r=tgt.getBoundingClientRect(),top=sheetTop();
@@ -8952,7 +8953,7 @@ function stdCenter(){
  setInterval(()=>{
   const on=B.classList.contains('dev-mobile')&&B.classList.contains('adv-tips-on');
   B.classList.toggle('mob-tips',on);
-  if(!on){if(curA){curA=null;curPage=-1;clearHi();hi=null;if(ln)ln.setAttribute('d','');if(ah)ah.setAttribute('d','');}return;}
+  if(!on){if(B.classList.contains('dev-mobile'))document.querySelectorAll('.adv-ring-p,.adv-ring-m').forEach(e=>e.classList.remove('adv-ring-p','adv-ring-m'));if(curA){curA=null;curPage=-1;clearHi();hi=null;if(ln)ln.setAttribute('d','');if(ah)ah.setAttribute('d','');}return;}
   if(hi)drawLine(hi.it,hi.tgt);
   const A=window.__advActive&&window.__advActive();
   if(!A||!A.items||!A.items.length||!A.items[0].card||!A.items[0].card.isConnected)return;
