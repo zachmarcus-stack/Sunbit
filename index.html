@@ -2600,7 +2600,7 @@ body.dev-desktop .ctl{position:fixed !important;top:10px !important;right:12px !
  display:grid !important;grid-auto-flow:column;grid-template-rows:repeat(var(--ctl-r,2),1fr);grid-auto-columns:auto;gap:5px 6px !important;align-items:stretch;z-index:265}
 body.dev-desktop .ctl button,body.dev-desktop .ctl .key{display:flex;align-items:center;justify-content:center;gap:5px;padding:0 12px !important;font-size:12.5px !important;line-height:1;min-width:0;white-space:nowrap;border-radius:999px}
 body.dev-desktop .ctl .key{border:1px solid var(--panel-border);background:rgba(255,255,255,.04);font-weight:700}
-body.dev-desktop .ctl .key>span{max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.dev-desktop .ctl .key>span{max-width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body.dev-desktop .ctl .ctl-sep{display:none}
 body.dev-desktop .ctl .svg-ic{width:13px;height:13px}
 body.dev-desktop .step-focus-hdr{position:relative;box-sizing:border-box;width:var(--hdr-w,720px) !important;margin:10px 0 0 var(--hdr-l,16px) !important;height:var(--bar-h);justify-content:center;flex:none}
@@ -2661,6 +2661,32 @@ body.dev-mobile #id-screen-talk{position:relative !important;left:auto !importan
 html:has(body.dev-mobile),body.dev-mobile{overflow-x:hidden !important;max-width:100vw}
 body.dev-mobile .stage{overflow:clip !important}
 body.dev-mobile #phone-box.on{left:50% !important;right:auto !important;top:76px !important;bottom:auto !important;transform-origin:top center !important;transform:translateX(-50%) scale(.88) !important;z-index:266 !important}
+
+/* v387 mobile */
+body.dev-mobile .talk-next-btn{position:fixed !important;left:14px !important;right:auto !important;top:auto !important;bottom:18px !important;transform:none !important;margin:0 !important;z-index:283 !important;padding:12px 22px !important;font-size:15px !important}
+body.dev-mobile.pat-phone-open .side,body.dev-mobile.pat-phone-open #co,body.dev-mobile.pat-phone-open #co2,body.dev-mobile.pat-phone-open #co3,body.dev-mobile.pat-phone-open #id-screen-talk,body.dev-mobile.pat-phone-open .talk-next-btn,body.dev-mobile.pat-phone-open .tips{visibility:hidden !important}
+body.dev-mobile:has(#phone-box.on) .side,body.dev-mobile:has(#phone-box.on) #co,body.dev-mobile:has(#sb-wrap.on) .side,body.dev-mobile:has(#phone-box.on) .talk-next-btn{visibility:hidden !important}
+
+/* v387 mobile pro tips: bottom sheet, one tip at a time */
+body.dev-mobile #adv-ov.on #adv-list{position:fixed !important;left:8px !important;right:8px !important;bottom:8px !important;top:auto !important;max-height:none !important;overflow:visible !important;display:flex !important;flex-direction:column !important;gap:8px !important;pointer-events:auto !important;z-index:290}
+body.dev-mobile #adv-ov.on #adv-svg{display:block !important}
+body.dev-mobile #adv-ov.on .adv-ln,body.dev-mobile #adv-ov.on .adv-dot{display:none !important}
+body.dev-mobile #adv-ov.on .adv-card:not(.go){display:none !important}
+body.dev-mobile #adv-ov.on .adv-card.mob-cur:not(.go){display:block !important;opacity:1 !important;transform:none !important;position:relative !important;padding:10px 14px 12px !important}
+body.dev-mobile #adv-ov.on .adv-card.mob-cur .ac-h{font-size:16px}
+body.dev-mobile #adv-ov.on .adv-card.mob-cur .ac-b{font-size:13.5px;line-height:1.38;margin-top:4px;max-height:30vh;overflow-y:auto}
+body.dev-mobile #adv-ov.on .adv-card.go.mob-hide{display:none !important}
+body.dev-mobile #adv-ov.on .adv-card.go{position:relative !important;opacity:1 !important;transform:none !important;height:46px !important;font-size:15px !important}
+#mob-adv-ft{display:flex;align-items:center;gap:8px;background:rgba(8,18,40,.94);border-radius:14px;padding:6px 8px;color:#fff;font:700 13px 'Plus Jakarta Sans',Lato,sans-serif}
+#mob-adv-ft .mf-dots{display:flex;gap:6px;flex:1;justify-content:center}
+#mob-adv-ft .mf-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28)}
+#mob-adv-ft .mf-dots i.on{background:var(--c,#fbbf12);box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+#mob-adv-ft button{border:0;border-radius:999px;background:#27c3f3;color:#06203d;font:800 14px 'Plus Jakarta Sans',Lato,sans-serif;padding:10px 16px;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+#mob-adv-ft .mf-prev{background:rgba(255,255,255,.16);color:#fff;padding:10px 14px}
+#adv-mob-ln{fill:none;stroke-width:3.5;stroke-linecap:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+body.mob-tips [class*="adv-ring-"]:not(.adv-mob-cur){outline-color:transparent !important;animation:none !important}
+body.mob-tips #mob-menu{display:none !important}
+#mob-ln-svg{position:fixed;inset:0;width:100%;height:100%;z-index:289;pointer-events:none;overflow:visible;display:none}body.mob-tips #mob-ln-svg{display:block}
 
 </style>
 </head>
@@ -4900,9 +4926,7 @@ function onEnter(id){
    +'<linearGradient id="sleeveG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#d99a06"/><stop offset="50%" stop-color="#fbbf12"/><stop offset="100%" stop-color="#eab308"/></linearGradient>'
    +'</defs>'
    /* Curved fingers tucked behind the card edge */
-   +'<rect x="62" y="14" width="66" height="21" rx="10.5" transform="rotate(-10 62 14)" fill="#dfa077" stroke="#be7e56" stroke-width="2"/>'
-   +'<rect x="68" y="38" width="72" height="21" rx="10.5" transform="rotate(-6 68 38)" fill="#e6aa82" stroke="#be7e56" stroke-width="2"/>'
-   +'<rect x="74" y="62" width="68" height="20" rx="10" transform="rotate(-2 74 62)" fill="#dfa077" stroke="#be7e56" stroke-width="2"/>'
+   +'<g fill="#e2a57c" stroke="#be7e56" stroke-width="2"><rect x="70" y="12" width="74" height="21" rx="10.5"/><rect x="70" y="36" width="74" height="21" rx="10.5"/><rect x="70" y="60" width="74" height="21" rx="10.5"/><rect x="70" y="84" width="70" height="21" rx="10.5"/></g>'
    /* Full palm, thumb-base heel & forearm seamlessly connected */
    +'<path d="M98 22 C132 22,158 48,164 88 L184 264 L112 272 L96 154 C76 142,64 122,70 98 C74 80,82 46,98 22 Z" fill="url(#skinBack)" stroke="#be7e56" stroke-width="2.2" stroke-linejoin="round"/>'
    /* Tailored shirt cuff & sleeve */
@@ -4914,10 +4938,10 @@ function onEnter(id){
    +'<linearGradient id="thumbG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f7cbb0"/><stop offset="65%" stop-color="#ebb089"/><stop offset="100%" stop-color="#dd9b72"/></linearGradient>'
    +'</defs>'
    /* Connected thumb emerging directly from the palm heel onto the front corner of the card */
-   +'<path d="M126 144 C112 126,90 112,64 104 C46 98,42 82,54 73 C67 64,94 72,116 90 C128 100,136 116,138 134" fill="url(#thumbG)" stroke="#be7e56" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
-   /* Subtle knuckle crease & fingernail highlight */
-   +'<path d="M88 86 Q93 93 88 99" fill="none" stroke="rgba(166,104,68,.42)" stroke-width="1.6" stroke-linecap="round"/>'
-   +'<ellipse cx="60" cy="85" rx="8.5" ry="5.2" transform="rotate(18 60 85)" fill="rgba(255,246,238,.7)"/>'
+   +'<line x1="130" y1="148" x2="66" y2="92" stroke="#be7e56" stroke-width="31" stroke-linecap="round"/>'
+   +'<line x1="130" y1="148" x2="66" y2="92" stroke="#efb994" stroke-width="27" stroke-linecap="round"/>'
+   +'<line x1="124" y1="144" x2="76" y2="102" stroke="#e6a982" stroke-width="12" stroke-linecap="round" opacity=".55"/>'
+   +'<ellipse cx="62" cy="88" rx="8.5" ry="5.4" transform="rotate(41 62 88)" fill="rgba(255,246,238,.75)"/>'
    +'</svg></div>'
    +'<div class="cap">'+(id==='id'?'Flip the patient’s ID to the back to scan the fuzzy barcode':'Patient hands over debit card')+'</div>'
 
@@ -5039,7 +5063,7 @@ function tick(){const f=document.querySelector('.scr.on .frame');if(!f||!dragOn)
  }
  const dx=oc.x-fc.x,dy=oc.y-fc.y;
  a.style.display='block';a.style.margin=(-a.offsetHeight/2)+'px 0 0 '+(-a.offsetWidth/2)+'px';
- const o=Math.abs(dx)<48&&Math.abs(dy)<38;
+ const o=Math.abs(dx)<20&&Math.abs(dy)<16;
  if(cur==='id' && !S.idFlipped){
   f.classList.remove('lock');
   f.classList.toggle('warn',o);$('#ipad-warn-pill')?.classList.toggle('on',o);
@@ -8158,6 +8182,7 @@ function stdCenter(){
  let active=null,docked=null,rings=[],shown=new Set(),pend=null,lastTalk=null,deferredTalk=false,deferredFns=[],preT=null;
  const PRE=['welcome','id','idv','appr','pm','ds','dc','fin'];   // steps whose callouts open the moment the screen appears
  const hidden=()=>body.classList.contains('adv-prehide')||body.classList.contains('adv-tips-on');
+ window.__advActive=()=>active;
 
  const visEls=sel=>[...document.querySelectorAll(sel)].filter(e=>{const r=e.getBoundingClientRect();return r.width>2&&r.height>2&&getComputedStyle(e).visibility!=='hidden';});
  const unionRect=els=>{if(!els.length)return null;let l=1e9,t=1e9,r=-1e9,b=-1e9;els.forEach(e=>{const q=e.getBoundingClientRect();l=Math.min(l,q.left);t=Math.min(t,q.top);r=Math.max(r,q.right);b=Math.max(b,q.bottom);});return{l,t,r,b,cx:(l+r)/2,cy:(t+b)/2};};
@@ -8728,9 +8753,9 @@ function stdCenter(){
  }
  setInterval(fitCtl,400);addEventListener('resize',fitCtl);setTimeout(fitCtl,50);
  // long names must not stretch the box
- const nm=document.getElementById('pre-name');if(nm)nm.maxLength=14;
+ const nm=document.getElementById('pre-name');if(nm)nm.maxLength=18;
  const km=document.getElementById('key-merch');
- if(km){const cut=()=>{const t=km.textContent;if(t.length>14)km.textContent=t.slice(0,14).trim();};new MutationObserver(cut).observe(km,{childList:true,characterData:true,subtree:true});cut();}
+ if(km){const cut=()=>{const t=km.textContent;if(t.length>18)km.textContent=t.slice(0,18).trim();};new MutationObserver(cut).observe(km,{childList:true,characterData:true,subtree:true});cut();}
 })();
 
 (function(){const a=document.getElementById('d-adv');if(a&&S.device==='desktop'&&!a.dataset.sh){a.dataset.sh=1;a.innerHTML=a.innerHTML.replace('Advanced demo','Advanced');}})();
@@ -8848,6 +8873,76 @@ function stdCenter(){
   const t=document.getElementById('id-screen-talk'),s=document.querySelector('.side');
   if(t&&s&&t.parentElement!==s)s.insertBefore(t,s.firstChild);
  },300);
+})();
+
+/* v387: mobile — no green pointer at the spotlighted See how button */
+(function(){
+ try{const g=getNextTarget;getNextTarget=function(){
+  if(document.body.classList.contains('dev-mobile')&&cur==='plans'&&(plansPhase==='seehow'||plansPhase==='seehow-intro'))return null;
+  return g.apply(this,arguments);};}catch(e){}
+})();
+
+/* v387: mobile pro tips — one tip at a time in a bottom sheet; the tip's target on the iPad gets the highlight + a short pointer line */
+(function(){
+ const B=document.body;
+ let curA=null,curPage=-1,mi=0,ft=null,ln=null;
+ const COL={p:'#fbbf12',m:'#27c3f3'};
+ const sheetTop=()=>{const l=document.getElementById('adv-list');return l?l.getBoundingClientRect().top:innerHeight*.6;};
+ const vis=sel=>[...document.querySelectorAll(sel)].filter(e=>{const r=e.getBoundingClientRect();return r.width>2&&r.height>2&&getComputedStyle(e).visibility!=='hidden';});
+ function clearHi(){document.querySelectorAll('.adv-mob-cur').forEach(e=>e.classList.remove('adv-mob-cur'));}
+ let msvg=null,hi=null;
+ function drawLine(it,tgt){
+  hi=tgt?{it,tgt}:null;
+  if(!msvg){msvg=document.createElementNS('http://www.w3.org/2000/svg','svg');msvg.setAttribute('id','mob-ln-svg');ln=document.createElementNS('http://www.w3.org/2000/svg','path');ln.setAttribute('id','adv-mob-ln');msvg.appendChild(ln);document.body.appendChild(msvg);}
+  if(!hi||!tgt.isConnected){ln.setAttribute('d','');return;}
+  const r=tgt.getBoundingClientRect(),top=sheetTop();
+  if(r.bottom<60||r.top>top){ln.setAttribute('d','');return;}
+  const x2=Math.min(innerWidth-14,Math.max(14,r.left+r.width/2)),y2=Math.min(r.bottom+6,top-12);
+  const x1=Math.min(innerWidth-30,Math.max(30,x2)),y1=top+2;
+  ln.setAttribute('d','M'+x1+' '+y1+' C'+x1+' '+(y1-30)+' '+x2+' '+(y2+30)+' '+x2+' '+y2);
+  ln.setAttribute('stroke',COL[it.actor]);
+ }
+ function focus(){
+  const A=curA;if(!A||!A.items)return;
+  const it=A.items[mi];if(!it)return;
+  A.items.forEach((x,i)=>{x.card.classList.toggle('mob-cur',i===mi);if(i===mi)x.card.classList.add('adv-in');});
+  const last=mi>=A.items.length-1;
+  if(A.go){A.go.classList.toggle('mob-hide',!last);if(last)A.go.classList.add('adv-in');}
+  if(ft){ft.querySelector('.mf-dots').innerHTML=A.items.map((x,i)=>'<i class="'+(i===mi?'on':'')+'" style="--c:'+COL[x.actor]+'"></i>').join('');ft.querySelector('.mf-prev').style.visibility=mi>0?'visible':'hidden';ft.querySelector('.mf-next').style.display=last?'none':'inline-flex';ft.querySelector('.mf-n').textContent=(mi+1)+' / '+A.items.length;}
+  clearHi();
+  let tgt=null;
+  if(it.sel&&it.sel!=='#ipad'){const els=vis(it.sel);els.forEach(e=>{e.classList.add('adv-mob-cur');if(!e.classList.contains('adv-ring-'+it.actor))e.classList.add('adv-ring-'+it.actor);});tgt=els[0]||null;}
+  // bring the target into the clear area above the sheet
+  if(tgt){
+   const r=tgt.getBoundingClientRect(),top=sheetTop();
+   const want=Math.max(90,(top-10)/2);
+   const cy=r.top+r.height/2;
+   if(cy>top-40||cy<80)window.scrollBy({top:cy-want,behavior:'smooth'});
+  }
+  setTimeout(()=>drawLine(it,tgt),380);
+  setTimeout(()=>drawLine(it,tgt),900);
+ }
+ function build(A){
+  curA=A;curPage=A.page;mi=0;
+  const list=document.getElementById('adv-list');if(!list)return;
+  ft=document.createElement('div');ft.id='mob-adv-ft';
+  ft.innerHTML='<button type="button" class="mf-prev" aria-label="Previous tip">◂</button><span class="mf-n"></span><span class="mf-dots"></span><button type="button" class="mf-next">Next tip ▸</button>';
+  list.appendChild(ft);
+  ft.querySelector('.mf-prev').onclick=e=>{e.stopPropagation();if(mi>0){mi--;focus();}};
+  ft.querySelector('.mf-next').onclick=e=>{e.stopPropagation();if(mi<A.items.length-1){mi++;focus();}};
+  if(A.go)list.appendChild(A.go);
+  focus();
+ }
+ setInterval(()=>{
+  const on=B.classList.contains('dev-mobile')&&B.classList.contains('adv-tips-on');
+  B.classList.toggle('mob-tips',on);
+  if(!on){if(curA){curA=null;curPage=-1;clearHi();hi=null;if(ln)ln.setAttribute('d','');}return;}
+  if(hi)drawLine(hi.it,hi.tgt);
+  const A=window.__advActive&&window.__advActive();
+  if(!A||!A.items||!A.items.length||!A.items[0].card||!A.items[0].card.isConnected)return;
+  if(A!==curA||A.page!==curPage||!document.getElementById('mob-adv-ft'))build(A);
+  else{const it=A.items[mi];if(it)A.items.forEach((x,i)=>{if(i===mi&&!x.card.classList.contains('mob-cur'))x.card.classList.add('mob-cur');});}
+ },150);
 })();
 
 </script>
