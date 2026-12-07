@@ -9001,5 +9001,16 @@ function stdCenter(){
  },250);
 })();
 
+/* v394: Mac / Windows hardening — re-measure the layout whenever something that changes sizes settles
+   (web fonts finishing, screen-density change when moving between displays, fullscreen / toolbar changes) */
+(function(){
+ let t=null;
+ const relayout=()=>{clearTimeout(t);t=setTimeout(()=>{try{if(typeof fit==='function')fit();}catch(e){}try{window.dispatchEvent(new Event('resize'));}catch(e){}},80);};
+ try{if(document.fonts){document.fonts.ready.then(()=>{relayout();setTimeout(relayout,700);});document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',relayout);}}catch(e){}
+ addEventListener('load',()=>{relayout();setTimeout(relayout,1200);});
+ try{if(window.visualViewport)visualViewport.addEventListener('resize',relayout);}catch(e){}
+ try{const mq=()=>{const m=matchMedia('(resolution: '+devicePixelRatio+'dppx)');m.addEventListener&&m.addEventListener('change',()=>{relayout();mq();},{once:true});};mq();}catch(e){}
+})();
+
 </script>
 </body></html>
