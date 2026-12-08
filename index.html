@@ -2436,6 +2436,7 @@ body.dev-desktop.adv-tips-on[data-step="id"] #obj .pat-arm-back,body.dev-desktop
 
 /* v411 */
 .cap:empty{display:none !important}
+body.dev-desktop[data-step="ds"] #obj{z-index:300 !important}
 
 </style>
 </head>
@@ -6857,6 +6858,9 @@ window.promoMonths=function(){const p=+S.P||0;return p<500?3:p<2800?12:p<4800?18
    else if(!dragged&&(cur==='ds'||cur==='id')&&Date.now()>(window.__glideUntil||0)+150&&r.left>ipr.right+48&&r.left<ipr.right+700){left=Math.round(ipr.right+24);}   // the iPad stepped aside: the talk track sits right beside it
    w=Math.max(240,Math.min(r.width,innerWidth-left-24,document.body.classList.contains('adv-center')?400:r.width));
   }
+  if(cur==='ds'&&S.device!=='mobile'){   // v414: the debit-card talk track is fixed just under the card's resting spot (measured from the iPad's resting spot, so it never follows the card or the iPad and scales with the screen)
+   top=Math.round(ipr.top+0.655*ipr0.height+16);
+  }
   const free=cur!=='id'&&cur!=='ds'&&cur!=='plans'&&!(obj&&obj.classList.contains('on'))&&!(dragged&&last&&last.cur===cur);
   if(free){top=Math.round((innerHeight-r.height)/2);}
   if(top+r.height>bot)top=Math.max(top0,bot-r.height);
@@ -7497,7 +7501,7 @@ function stdCenter(){
     if(active!==a)return;
     const o=document.getElementById('obj');
     const okIp=Date.now()>=ipadSettleUntil+120&&Date.now()>=(window.__glideUntil||0)+120&&!(window.__ptrBusy&&window.__ptrBusy());
-    const okId=o&&o.classList.contains('on')&&o.style.visibility==='visible';
+    const okId=o&&o.classList.contains('on')&&getComputedStyle(o).visibility==='visible';
     if((okIp&&okId)||Date.now()-t0>5000){a.__go=1;a.__sig=null;layout();runSeq(a);return;}
     seqT.push(setTimeout(chk,60));
    };
@@ -7575,8 +7579,8 @@ function stdCenter(){
     if(fwr.width>50&&!document.body.classList.contains('adv-center')){
      const need=fwr.bottom+46+active.items.reduce((t,it)=>t+(it.card.offsetHeight||150)+10,0)+(active.go.offsetHeight||40);
      const nx=Math.max(fwr.right,obj.getBoundingClientRect().right)+28,nw=Math.min(maxW,innerWidth-nx-16);
-     if(need>bottom&&nw>=200){
-      // short screens: the ID's own tip sits beside the card; "No ID on hand?" tucks in right under the card, so its line to the iPad stays short
+     if(need>bottom-30&&nw>=200){
+      // short screens: the tips still stack under the card; only the "Got it" button sits beside it
       R2={side:'R',w:nw,x:nx,list:[]};R.x=fwr.left;R.w=Math.min(maxW,innerWidth-fwr.left-16);park=true;}
      else{R.x=Math.max(R.x,Math.min(fwr.left,innerWidth-16-R.w));}   // tips line up under the card
     }}catch(e){}
@@ -7587,7 +7591,7 @@ function stdCenter(){
   items.forEach(it=>{it.tr=unionRect(visEls(it.sel));});
   const mid=(ipr.left+ipr.right)/2;
   items.forEach(it=>{
-   if(R2){(it.tr&&it.tr.cx>ipr.right?R2:R).list.push(it);return;}
+   if(R2){(it.tr&&it.tr.cx>ipr.right?R2:R).list.push(it);return;}   // v414: when the stack under the ID does not fit: "Scan the back" goes beside the ID (with Got it under it), "No ID on hand?" stays right under the card
    if(cols.length===1){cols[0].list.push(it);return;}
    (((it.tr?it.tr.cx:mid)<mid)?L:R).list.push(it);
   });
@@ -7616,11 +7620,12 @@ function stdCenter(){
      it.top=t;y=t+it.h+12;
     });
    });
-   const goCol=(R&&(!L||R.list.length>=L.list.length))?R:(L||R);
+   const goCol=R2?R2:(R&&(!L||R.list.length>=L.list.length))?R:(L||R);
    const go=active.go;go.style.width=goCol.w+'px';go.style.left=goCol.x+'px';
    const gh=go.offsetHeight;
    const lastIt=goCol.list[goCol.list.length-1];
    let gt=lastIt?lastIt.top+lastIt.h+14:Math.max(top0,Math.round(ipr.top+ipr.height/2-gh/2));
+   if(R2&&!lastIt){const fq=obj&&obj.querySelector('#id-flip-wrap');if(fq){const q=fq.getBoundingClientRect();if(q.width>50)gt=Math.round(q.bottom-gh);}}
    cols.forEach(col=>{
     const seq=col.list.slice();if(col===goCol)seq.push({go:true,top:gt,h:gh});
     let limit=bottom;
@@ -7721,12 +7726,7 @@ function stdCenter(){
  },100);
  setInterval(layout,250);
  window.addEventListener('resize',()=>{if(active)setTimeout(layout,60);});
- // the "? Tips" button brings the callouts back for whatever screen is showing
- document.getElementById('d-help')?.addEventListener('click',()=>{
-  body.classList.add('tips-ptr-off');
-  const k=keyFor();if(!k)return;
-  if(active){closeTips('button');}else{shown.add(k.key);openTips(k);}
- });
+  // v413: in the advanced demo "? Tips" works like the standard demo (it points at what to click next); only "Show on the iPad" reopens the pro tips
 
  // remember the last talk track so it can be typed again once the tips step aside
  const _trp=talkRight;
