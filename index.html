@@ -2434,6 +2434,9 @@ body.id-aim #obj .dc::before{left:12px;top:116px;width:calc(62% + 12px);height:1
 /* v403: in pro tips the patient's hand is not shown — the card just sits there; the hand places it once the merchant clicks "Got it" */
 body.dev-desktop.adv-tips-on[data-step="id"] #obj .pat-arm-back,body.dev-desktop.adv-tips-on[data-step="id"] #obj .pat-thumb-front{opacity:0 !important}
 
+/* v411 */
+.cap:empty{display:none !important}
+
 </style>
 </head>
 <body>
@@ -3586,7 +3589,7 @@ function showPatientPhone(){
  hideStepArrowNow();
  
  const p=$('#phone-box');if(!p)return;
- p.style.display='flex'; p.style.opacity='1'; p.style.transform=''; p.style.transition='transform .48s cubic-bezier(.18,1.18,.32,1), opacity .32s ease';  p.classList.add('on');
+ p.style.display='flex'; p.style.opacity='1'; p.style.transform=''; p.style.transition='transform .48s cubic-bezier(.18,1.18,.32,1), opacity .32s ease'; void p.offsetWidth; p.classList.add('on');
  positionSbWrap();
  syncPhoneAttention();
  if(dragOn){arrowHideUntil=0;updateStepArrow();}
@@ -3672,7 +3675,7 @@ function shootEmojiToPhone(fromEl,emoji='📩'){
    if(cur!=='ty' || !((SB_BASE+S.sbPts)>=1000 && !S.extraCashActive))p.classList.add('glow-pulse');
    if(mailApp){
     mailApp.classList.remove('mail-land-bump');
-    
+    void mailApp.offsetWidth;
     mailApp.classList.add('mail-land-bump','glow-pulse');
    }
    if($('#mail-badge'))$('#mail-badge').classList.add('on');
@@ -4145,7 +4148,7 @@ function onEnter(id){
   ip.style.setProperty('--spin-y',Math.round(iy)+'px');
   ip.style.transition='none';
   ip.classList.remove('thud','spin-land');
-  
+  void ip.offsetWidth;
   ip.classList.add('spin-land');
 
   const stEl=$('#star-stamp');
@@ -4153,7 +4156,7 @@ function onEnter(id){
    const secs=Math.max(12,Math.round((Date.now()-sessionStartMs)/1000));
    const mins=Math.floor(secs/60),remS=secs%60;
    if($('#exec-time'))$('#exec-time').textContent='Time: '+(mins>0?(mins+'m '+remS+'s'):(remS+'s'));
-   stEl.classList.remove('slam');stEl.classList.add('slam');
+   stEl.classList.remove('slam');void stEl.offsetWidth;stEl.classList.add('slam');
   }
   sfxStamp();
   sfx8BitWin();
@@ -4191,7 +4194,7 @@ function onEnter(id){
  }
  if(dragOn){hideStepArrowNow();hideAllCos();
   if(id==='id')S.idFlipped=false;
-  obj.classList.remove('hand-in');obj.classList.add('hand-in');
+  obj.classList.remove('hand-in');void obj.offsetWidth;obj.classList.add('hand-in');
   obj.innerHTML='';obj.appendChild($('#t-'+(id==='id'?'id':'dc')).content.cloneNode(true));
   if(id==='id'){
    let idFlipBusy=false;
@@ -4285,7 +4288,7 @@ function onEnter(id){
    +'<path d="M108 274 L188 266 L192 292 L106 300 Z" fill="#fff7d6" stroke="#111" stroke-width="5" stroke-linejoin="round"/>'
    +'<path d="M104 294 L194 286 L216 620 L112 620 Z" fill="url(#sleeveG)" stroke="#111" stroke-width="5" stroke-linejoin="round"/>'
    +'</svg></div>'
-   +'<div class="cap">'+(id==='id'?'Flip the patient’s ID to the back to scan the fuzzy barcode':'Patient hands over debit card')+'</div>'
+   +'<div class="cap">'+(id==='id'?'Flip the patient’s ID to the back to scan the fuzzy barcode':'')+'</div>'
 
   );
   tone(392,0.07,'sine',0.05,0);tone(523.25,0.1,'triangle',0.06,0.06);
@@ -4415,7 +4418,7 @@ function tick(){const f=document.querySelector('.scr.on .frame');if(!f||!dragOn)
    if(now-flipWarnT>1200){
     flipWarnT=now;
     const fw=$('#id-flip-wrap');
-    if(fw){fw.classList.remove('id-flip-shake');fw.classList.add('id-flip-shake');}
+    if(fw){fw.classList.remove('id-flip-shake');void fw.offsetWidth;fw.classList.add('id-flip-shake');}
     tone(240,0.09,'triangle',0.06,0);
     document.body.classList.add('id-front-warn');
     if(tips){tips.className='tips';tips.style.display='none';}
@@ -5853,7 +5856,7 @@ addEventListener("resize",fit);
    if(cur === 'opt'){
     const p = $('#phone-box');
     showPatScreen('home');
-    if(p){ p.style.display = 'flex'; p.style.opacity='1'; p.style.transform=''; p.style.transition='transform .48s cubic-bezier(.18,1.18,.32,1), opacity .32s ease';  p.classList.add('on'); }
+    if(p){ p.style.display = 'flex'; p.style.opacity='1'; p.style.transform=''; p.style.transition='transform .48s cubic-bezier(.18,1.18,.32,1), opacity .32s ease'; void p.offsetWidth; p.classList.add('on'); }
     setTimeout(()=>shootEmojiToPhone(btnEl, '📩'), 160);
    }
   };
@@ -6352,7 +6355,7 @@ addEventListener("resize",fit);
     if(dist < 130*(parseFloat(obj.style.zoom)||1) && !document.body.classList.contains('id-front-warn')){
      document.body.classList.add('id-front-warn');
      const fw=$('#id-flip-wrap');
-     if(fw){fw.classList.remove('id-flip-shake');fw.classList.add('id-flip-shake');}
+     if(fw){fw.classList.remove('id-flip-shake');void fw.offsetWidth;fw.classList.add('id-flip-shake');}
      tone(240,0.09,'triangle',0.06,0);
      typeIdScreenTalk('Let\u2019s now flip the ID to the back and scan the little fuzzy barcode.', true, true);
    }
@@ -6782,7 +6785,7 @@ window.promoMonths=function(){const p=+S.P||0;return p<500?3:p<2800?12:p<4800?18
   c.style.transition='none';
   c.style.left=Math.round(l)+'px';c.style.top=Math.round(t)+'px';
   if(w){c.style.width=Math.round(w)+'px';c.style.maxWidth=Math.round(w)+'px';}
-  
+  void c.offsetWidth;
   // the box has CSS margins: put its visible edge exactly on the target, so the next pass sees "already there" instead of nudging forever
   try{const q=c.getBoundingClientRect();const dx=q.left-Math.round(l),dy=q.top-Math.round(t);if(q.width>10&&Math.abs(dx)>1&&Math.abs(dx)<80)c.style.left=Math.round(l-dx)+'px';if(q.width>10&&Math.abs(dy)>1&&Math.abs(dy)<80)c.style.top=Math.round(t-dy)+'px';}catch(e){}
   requestAnimationFrame(()=>{c.style.transition='';});
@@ -6941,7 +6944,7 @@ window.promoMonths=function(){const p=+S.P||0;return p<500?3:p<2800?12:p<4800?18
     p.style.display='flex';
     set('left',cs.l);set('bottom',cs.b);set('transform-origin',cs.o);set('transition','none');set('transform',cs.t);
     set('opacity','1');
-    
+    void p.offsetWidth;
     const end=m?'matrix('+[m.a,m.b,m.c,m.d,m.e,m.f+innerHeight*1.15].join(',')+')':'translateY(115vh)';
     set('transition','transform .46s cubic-bezier(.5,0,.75,.4), opacity .4s ease .06s');
     set('transform',end);set('opacity','0');
@@ -7536,7 +7539,7 @@ function stdCenter(){
  ['pointerdown','keydown','mousemove','touchstart','wheel'].forEach(ev=>addEventListener(ev,()=>{if(active)armIdle();},true));
  setInterval(placeHint,250);
  // the iPad can't be touched until "Got it" — a tap on it just nudges the button
- shield.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const g=document.getElementById('adv-go');if(g){g.classList.remove('nudge');g.classList.add('nudge');}},true);
+ shield.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const g=document.getElementById('adv-go');if(g){g.classList.remove('nudge');void g.offsetWidth;g.classList.add('nudge');}},true);
  shield.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();},true);
 
  // ---- layout: callouts in the free space left / right of the iPad, each wired to what it explains ----
@@ -8025,8 +8028,8 @@ function stdCenter(){
   clearInterval(iv);window.__idWait=false;B.classList.remove('id-wait');window.__idBusyUntil=Date.now()+1850;
   o.style.transition='none';o.style.opacity='';o.style.visibility='';
   try{if(window.__idPlaceNow)window.__idPlaceNow();}catch(e){}
-  o.classList.remove('hand-in');o.classList.add('hand-in');
-  o.querySelectorAll('.pat-arm-back,.pat-thumb-front').forEach(a=>{a.style.animation='none';a.style.animation='';});   // the arm hands the card over now, not while the iPad was still moving
+  o.classList.remove('hand-in');void o.offsetWidth;o.classList.add('hand-in');
+  o.querySelectorAll('.pat-arm-back,.pat-thumb-front').forEach(a=>{a.style.animation='none';void a.offsetWidth;a.style.animation='';});   // the arm hands the card over now, not while the iPad was still moving
  };
  const _sh=show;
  show=function(id){
