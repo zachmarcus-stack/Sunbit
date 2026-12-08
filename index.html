@@ -2705,6 +2705,62 @@ body.dev-desktop .step-focus-hdr{width:min(760px,calc(100vw - 520px)) !important
 body.adv-spot #desk-top{filter:blur(6px) brightness(.65);opacity:.45;pointer-events:none}
 body.ty-celebrate #desk-top{filter:blur(8px) brightness(.55);opacity:.5;pointer-events:none}
 
+/* ===== v395: big monitors ===== */
+body.dev-desktop .stage{height:var(--stage-h,auto);box-sizing:border-box}
+body.dev-desktop .ipad-col{align-self:flex-end}
+body.dev-desktop #phone-box,body.dev-desktop #sb-wrap{zoom:var(--bk,1)}
+body.dev-desktop .stage{padding-bottom:10px !important}
+
+/* ===== v395: ID-step talk track is a speech bubble pointing at the iPad (red front-warning stays a plain box) ===== */
+body[data-step="id"] #id-screen-talk:not(.front-alert){
+ background:#fff !important;border:3px solid #0ea5e9 !important;border-top-width:10px !important;border-radius:26px !important;
+ padding:20px 26px 22px !important;width:400px !important;box-shadow:0 18px 40px rgba(5,12,30,.32),0 0 0 2px rgba(14,165,233,.18) !important;
+ font-size:19px !important;line-height:1.38 !important;color:#0b1d42 !important;
+}
+body[data-step="id"] #id-screen-talk:not(.front-alert) b{font-size:11px !important;letter-spacing:.9px}
+#id-screen-talk:not(.front-alert)::before{content:"";position:absolute;left:-15px;top:32px;border:13px solid transparent;border-left:0;border-right:14px solid #0ea5e9}
+#id-screen-talk.front-alert::before{display:none}
+body.dev-mobile #id-screen-talk:not(.front-alert)::before{left:34px;top:-23px;border:13px solid transparent;border-top:0;border-bottom:14px solid #0ea5e9;border-left-color:transparent;border-right-color:transparent}
+body.dev-mobile[data-step="id"] #id-screen-talk:not(.front-alert){width:100% !important;max-width:520px}
+body.dev-desktop[data-step="ds"] #obj{margin-top:194px !important}
+body.dev-desktop[data-step="ds"] .stage:not(.has-table) .side .co.on:last-of-type{margin-bottom:0 !important}
+body.dev-desktop #co>*,body.dev-desktop #co2>*,body.dev-desktop #co3>*{zoom:var(--bk,1)}
+body.dev-desktop #id-screen-talk{zoom:var(--bk,1)}
+body.big-mon #co,body.big-mon #co2,body.big-mon #co3{width:var(--co-w) !important;max-width:var(--co-w) !important}
+/* v395: pro tips — patient options are always yellow (never the merchant blue, even if both classes land on one element) */
+.adv-ring-p,.adv-ring-p.adv-ring-m,.adv-ring-p.idle-spot{outline-color:#fbbf12 !important}
+body.adv-tips-on .adv-ring-p:not(.adv-ring-m){outline-style:dashed !important}
+
+/* ===== v396 ===== */
+/* ID talk bubble: invisible until its spot is known */
+body[data-step="id"].dev-desktop #id-screen-talk:not([data-placed]){visibility:hidden !important;opacity:0 !important}
+/* pro-tip dashed boxes: no colour fade-in (it used to start from blue) */
+.adv-ring-p,.adv-ring-m{transition:outline-color 0s,outline-width 0s,outline-offset .2s !important}
+/* pro tips on the ID step: the card sits above the dim layer, sharp */
+body.adv-tips-on[data-step="id"] .side{position:relative;z-index:276 !important}
+body.adv-tips-on[data-step="id"] #obj{z-index:276 !important}
+/* pro-tip cards scale with the monitor */
+.adv-card{padding:calc(11px*var(--bk,1)) calc(15px*var(--bk,1)) calc(13px*var(--bk,1)) !important}
+.adv-card .ac-t{font-size:calc(9.5px*var(--bk,1)) !important}
+.adv-card .ac-h{font-size:calc(16.5px*var(--bk,1)) !important}
+.adv-card .ac-i{font-size:calc(21px*var(--bk,1)) !important}
+.adv-card .ac-b{font-size:calc(14px*var(--bk,1)) !important}
+#adv-ov.compact .adv-card .ac-h{font-size:calc(14px*var(--bk,1)) !important}
+#adv-ov.compact .adv-card .ac-b{font-size:calc(12px*var(--bk,1)) !important}
+.adv-card.go{font-size:calc(14px*var(--bk,1)) !important}
+/* finale: example emails + demo-complete box scale with the monitor */
+body.dev-desktop #fin-card>*{zoom:var(--bk,1)}
+body.dev-desktop #em-wrap{zoom:var(--bk,1);width:calc((100% - 16px)/var(--bk,1)) !important}
+.adv-card.go{height:auto !important;min-height:calc(40px*var(--bk,1))}
+
+/* ===== v398: short (laptop) screens ===== */
+body.dev-desktop[data-step="ds"] #obj{margin-top:clamp(96px,calc(194px - max(0px,780px - 100vh)*.8),194px) !important}
+body.adv-tips-on.tips-park[data-step="id"] #obj.on{left:var(--adv-ox) !important}
+/* v398: aim highlight while dragging the ID / iPad (barcode on the ID back, number line on the debit card) */
+@keyframes aimPulse{0%,100%{box-shadow:0 0 0 4px rgba(39,195,243,.28),0 0 14px 3px rgba(39,195,243,.55)}50%{box-shadow:0 0 0 7px rgba(39,195,243,.18),0 0 26px 8px rgba(39,195,243,.8)}}
+body.id-aim #obj .id-back-face .pdf417,body.id-aim #obj .dc .num{outline:3px solid #27c3f3;outline-offset:3px;border-radius:6px;animation:aimPulse 1s ease-in-out infinite}
+body.dev-desktop #id-screen-talk.front-alert{width:400px !important;max-width:400px !important;box-sizing:border-box}
+
 </style>
 </head>
 <body>
@@ -2869,7 +2925,7 @@ body.ty-celebrate #desk-top{filter:blur(8px) brightness(.55);opacity:.5;pointer-
 <!-- Pre-demo merchant prompt (outside the iPad) -->
 <div class="pre-ov on" id="pre-ov" style="z-index:9999;pointer-events:auto;">
  <div class="pre-card" style="pointer-events:auto;position:relative;z-index:10000;">
-  <div class="logo" style="font-size:20px"><svg class="sun-ring" width="28" height="28" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none"><g><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(11.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(33.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(56.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(78.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(101.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(123.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(146.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(168.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(191.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(213.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(236.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(258.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(281.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(303.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(326.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(348.75)"/></g></svg>Sunbit</div>
+  <div class="logo" style="font-size:20px"><svg class="sun-ring" width="28" height="28" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none"><g><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(15)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(45)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(75)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(105)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(135)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(165)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(195)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(225)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(255)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(285)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(315)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(345)"/></g></svg>Sunbit</div>
   <h2 style="margin-top:12px">Start the demo</h2>
   <input class="in" id="pre-name" type="text" placeholder="Enter your name" autocomplete="off" style="pointer-events:auto;user-select:text;position:relative;z-index:10001;">
   <div id="pre-err" style="color:#c8281e;font-size:11.5px;margin-top:6px;min-height:14px"></div>
@@ -2884,7 +2940,7 @@ body.ty-celebrate #desk-top{filter:blur(8px) brightness(.55);opacity:.5;pointer-
 <!-- External pop-up outside the iPad when purchase amount exceeds $6,400 -->
 <div class="pre-ov" id="ext-over">
  <div class="pre-card">
-  <div class="logo" style="font-size:20px"><svg class="sun-ring" width="28" height="28" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none"><g><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(11.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(33.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(56.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(78.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(101.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(123.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(146.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(168.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(191.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(213.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(236.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(258.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(281.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(303.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(326.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(348.75)"/></g></svg>Sunbit</div>
+  <div class="logo" style="font-size:20px"><svg class="sun-ring" width="28" height="28" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none"><g><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(15)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(45)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(75)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(105)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(135)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(165)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(195)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(225)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(255)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(285)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(315)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(345)"/></g></svg>Sunbit</div>
   <h2>Purchase exceeds $6,400 approval</h2>
   <p>Entered purchase amount of <b id="ov-tot"></b> exceeds $6,400.00 approval by <b id="ov-diff"></b>.<br><br>Any amount over $6,400 (an extra <b id="ov-diff2"></b>) is added directly to your <b>Amount Due at Checkout</b> today. Would you like to proceed?</p>
   <div style="display:flex;gap:12px;margin-top:16px">
@@ -2936,7 +2992,7 @@ body.ty-celebrate #desk-top{filter:blur(8px) brightness(.55);opacity:.5;pointer-
  <div id="w-ask" style="font-weight:700;font-size:14px;margin-top:70px">Ask a representative about financing details</div>
  <div class="wsel"><div class="sl">👤<select id="rep"><option>Bob Goodman</option><option>Maria Gonzales</option></select></div><button class="cy" id="b-scan">▣&nbsp; Scan Card</button></div>
  <div id="rep-e" style="color:#ffd166;font-size:11px;font-weight:700;margin-top:6px;min-height:14px"></div></div>
- <div class="pw"><div style="color:#333;font-size:9px;white-space:nowrap"><span id="w-pow">Powered by</span><br><span class="logo" style="font-size:19px"><svg class="sun-ring" width="28" height="28" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none"><g><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(11.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(33.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(56.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(78.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(101.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(123.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(146.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(168.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(191.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(213.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(236.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(258.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(281.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(303.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(326.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(348.75)"/></g></svg>Sunbit</span></div><div><span id="w-disc">Financing offered is made by Transportation Alliance Bank, Inc., dba TAB Bank, which determines qualification for and terms of credit.</span><br><br><span class="lk" id="w-priv">Privacy Policy</span></div></div></div>
+ <div class="pw"><div style="color:#333;font-size:9px;white-space:nowrap"><span id="w-pow">Powered by</span><br><span class="logo" style="font-size:19px"><svg class="sun-ring" width="28" height="28" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none"><g><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(15)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(45)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(75)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(105)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(135)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(165)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(195)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(225)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(255)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(285)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(315)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(345)"/></g></svg>Sunbit</span></div><div><span id="w-disc">Financing offered is made by Transportation Alliance Bank, Inc., dba TAB Bank, which determines qualification for and terms of credit.</span><br><br><span class="lk" id="w-priv">Privacy Policy</span></div></div></div>
 
 <!-- 2 scan id -->
 <div class="scr lt" id="s-id" data-bar="b">
@@ -3140,7 +3196,7 @@ body.ty-celebrate #desk-top{filter:blur(8px) brightness(.55);opacity:.5;pointer-
   <!-- Merchant Confirmation Email -->
   <div class="em-card" id="em-merch">
    <div class="em-meta"><b>To:</b> Smile Dental &lt;billing@smiledental.com&gt;<br><b>Subject:</b> Sunbit Purchase Completed – Invoice #<span id="em-inv-sub">1234</span></div>
-   <div class="em-hdr"><div class="em-logo"><svg class="sun-ring" width="28" height="28" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none"><g><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(11.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(33.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(56.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(78.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(101.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(123.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(146.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(168.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(191.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(213.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(236.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(258.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(281.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(303.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(326.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(348.75)"/></g></svg>Sunbit</div></div>
+   <div class="em-hdr"><div class="em-logo"><svg class="sun-ring" width="28" height="28" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none"><g><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(15)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(45)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(75)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(105)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(135)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(165)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(195)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(225)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(255)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(285)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(315)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(345)"/></g></svg>Sunbit</div></div>
    <div class="em-body">
     <p style="margin-top:0">Hello Smile Dental,</p>
     <p>A Sunbit purchase was completed at your store on <span id="em-m-dt"></span>.</p>
@@ -3164,7 +3220,7 @@ body.ty-celebrate #desk-top{filter:blur(8px) brightness(.55);opacity:.5;pointer-
   <div class="em-card" id="em-pat" style="display:none">
    <div class="em-meta"><b>To:</b> <span id="em-p-to">adrian@sunbit.com</span><br><b>Subject:</b> Your Sunbit Financing Agreement &amp; Payment Schedule</div>
    <div class="em-hdr" style="padding:10px 16px">
-    <div class="em-logo"><svg class="sun-ring" width="28" height="28" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none"><g><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(11.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(33.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(56.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(78.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(101.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(123.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(146.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(168.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(191.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(213.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(236.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(258.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(281.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(303.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(326.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(348.75)"/></g></svg>Sunbit</div>
+    <div class="em-logo"><svg class="sun-ring" width="28" height="28" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none"><g><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(15)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(45)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(75)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(105)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(135)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(165)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(195)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(225)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(255)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(285)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(315)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(345)"/></g></svg>Sunbit</div>
     <div style="text-align:right;font-size:9px;line-height:1.3"><b>Agreement No.:</b> 99-759-077<br><b>Merchant:</b> Smile Dental · <span id="em-p-dt"></span></div>
    </div>
    <div class="em-body" style="padding:12px 16px;font-size:11px;line-height:1.38">
@@ -3184,20 +3240,7 @@ body.ty-celebrate #desk-top{filter:blur(8px) brightness(.55);opacity:.5;pointer-
 
 </div>
 
-<template id="t-id"><div class="id-flip-wrap" id="id-flip-wrap" title="Click ID card to flip to the back barcode"><div class="id-flip-inner"><div class="id-face id-front-face"><div class="id-front-banner"><span>🪪 CALIFORNIA · DRIVER LICENSE</span><span>FRONT</span></div><div class="id-photo-box"><svg viewBox="0 0 120 146" width="100%" height="100%" aria-label="Cartoon portrait of Adrian Valente"><rect width="120" height="146" fill="#255794"/><rect x="0" y="76" width="120" height="70" fill="#1d467a"/><circle cx="60" cy="64" r="48" fill="rgba(255,255,255,0.08)"/><!-- Dark Navy Sunbit Polo Shirt --><path d="M8 146 C10 116, 32 106, 60 106 C88 106, 110 116, 112 146 Z" fill="#fbbf12" stroke="#b45309" stroke-width="2.4"/><!-- Polo Collar & Button Placket --><path d="M41 106 L60 124 L79 106 L72 100 L60 113 L48 100 Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round"/><line x1="60" y1="122" x2="60" y2="146" stroke="#b45309" stroke-width="2"/><circle cx="60" cy="131" r="1.8" fill="#fff7d6"/><circle cx="60" cy="140" r="1.8" fill="#fff7d6"/><!-- Sunbit Logo on Left Chest --><g transform="translate(71,126) scale(0.76)"><g><path d="M 9.49 6.68 L 13.69 6.94 L 13.17 9.22 L 9.28 7.63 Z" fill="#2563eb"/>
-  <path d="M 9.12 7.96 L 12.78 10.01 L 11.32 11.84 L 8.51 8.73 Z" fill="#2563eb"/>
-  <path d="M 8.22 8.96 L 10.64 12.39 L 8.53 13.41 L 7.34 9.38 Z" fill="#2563eb"/>
-  <path d="M 6.99 9.46 L 7.67 13.60 L 5.33 13.60 L 6.01 9.46 Z" fill="#2563eb"/>
-  <path d="M 5.66 9.38 L 4.47 13.41 L 2.36 12.39 L 4.78 8.96 Z" fill="#2563eb"/>
-  <path d="M 4.49 8.73 L 1.68 11.84 L 0.22 10.01 L 3.88 7.96 Z" fill="#2563eb"/>
-  <path d="M 3.72 7.63 L -0.17 9.22 L -0.69 6.94 L 3.51 6.68 Z" fill="#2563eb"/>
-  <path d="M 3.51 6.32 L -0.69 6.06 L -0.17 3.78 L 3.72 5.37 Z" fill="#f59e0b"/>
-  <path d="M 3.88 5.04 L 0.22 2.99 L 1.68 1.16 L 4.49 4.27 Z" fill="#f59e0b"/>
-  <path d="M 4.78 4.04 L 2.36 0.61 L 4.47 -0.41 L 5.66 3.62 Z" fill="#f59e0b"/>
-  <path d="M 6.01 3.54 L 5.33 -0.60 L 7.67 -0.60 L 6.99 3.54 Z" fill="#f59e0b"/>
-  <path d="M 7.34 3.62 L 8.53 -0.41 L 10.64 0.61 L 8.22 4.04 Z" fill="#f59e0b"/>
-  <path d="M 8.51 4.27 L 11.32 1.16 L 12.78 2.99 L 9.12 5.04 Z" fill="#f59e0b"/>
-  <path d="M 9.28 5.37 L 13.17 3.78 L 13.69 6.06 L 9.49 6.32 Z" fill="#f59e0b"/></g><text x="16" y="9.8" fill="#0b1f66" font-family="Lato,Arial,sans-serif" font-weight="900" font-size="9.5" letter-spacing="-0.3">sunbit</text></g><!-- Neck --><path d="M48 92 L48 111 Q60 118 72 111 L72 92 Z" fill="#d9926b" stroke="#8a4b2a" stroke-width="2"/><!-- Cartoon Ears --><ellipse cx="27" cy="62" rx="6" ry="9.5" fill="#ebb08c" stroke="#8a4b2a" stroke-width="2"/><path d="M26 57 Q24 62 27 66" fill="none" stroke="#8a4b2a" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="93" cy="62" rx="6" ry="9.5" fill="#ebb08c" stroke="#8a4b2a" stroke-width="2"/><path d="M94 57 Q96 62 93 66" fill="none" stroke="#8a4b2a" stroke-width="1.4" stroke-linecap="round"/><!-- Smooth Bald Cartoon Head --><path d="M30 46 C30 14, 90 14, 90 46 L89 72 C88 92, 75 103, 60 103 C45 103, 32 92, 31 72 Z" fill="#f1ba96" stroke="#8a4b2a" stroke-width="2.4"/><!-- Subtle Bald Head Sheen --><defs><radialGradient id="baldSheenGrad" cx="42%" cy="28%" r="55%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="65%" stop-color="#ffffff" stop-opacity="0.06"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><ellipse cx="55" cy="30" rx="19" ry="11" fill="url(#baldSheenGrad)"/><!-- Expressive Eyebrows --><path d="M38 48 Q46 44 54 48" fill="none" stroke="#231712" stroke-width="3.2" stroke-linecap="round"/><path d="M66 48 Q74 44 82 48" fill="none" stroke="#231712" stroke-width="3.2" stroke-linecap="round"/><!-- Big Expressive Cartoon Eyes --><ellipse cx="46" cy="56" rx="6.2" ry="5.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/><circle cx="46.5" cy="56" r="3.1" fill="#231712"/><circle cx="47.8" cy="54.7" r="1.2" fill="#ffffff"/><ellipse cx="74" cy="56" rx="6.2" ry="5.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/><circle cx="74.5" cy="56" r="3.1" fill="#231712"/><circle cx="75.8" cy="54.7" r="1.2" fill="#ffffff"/><!-- Warm Cheeks & Cartoon Nose --><ellipse cx="38" cy="65" rx="4.5" ry="2.6" fill="#f43f5e" opacity="0.22"/><ellipse cx="82" cy="65" rx="4.5" ry="2.6" fill="#f43f5e" opacity="0.22"/><path d="M60 54 L56 67 Q60 71 65 67" fill="none" stroke="#8a4b2a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><!-- Full Dark Beard with Salt-and-Pepper Chin Highlight --><path d="M31 59 C33 65, 36 71, 42 74 C48 70, 72 70, 78 74 C84 71, 87 65, 89 59 L90 71 C89 93, 76 105, 60 105 C44 105, 31 93, 30 71 Z" fill="#1e1613" stroke="#0f0b09" stroke-width="2" stroke-linejoin="round"/><!-- Salt & Pepper Gray Whisker Streaks on Chin --><path d="M47 93 L49 101 M53 95 L54 103 M60 95 L60 104 M67 95 L66 103 M73 93 L71 101" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round" opacity="0.82"/><!-- Thick Mustache & Friendly Smile --><path d="M43 76 Q60 69 77 76 Q75 82 60 79 Q45 82 43 76 Z" fill="#1a120f" stroke="#0f0b09" stroke-width="1.4" stroke-linejoin="round"/><path d="M50 83 Q60 90 70 83" fill="#ffffff" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="id-front-fields"><div><span class="id-tag">DL</span><span class="id-dlno">D8492015</span></div><div class="id-nm-big">VALENTE, ADRIAN</div><div><span class="id-tag">DOB</span><b>03/24/1984</b> &nbsp;<span class="id-tag">EXP</span><b>03/24/2028</b></div><div><span class="id-tag">ADDR</span>1234 MAIN STREET</div><div>ANYTOWN, CA 90210</div><div style="margin-top:2px"><span class="id-tag">SEX</span>M &nbsp;<span class="id-tag">HGT</span>5'-10" &nbsp;<span class="id-tag">EYES</span>BRN</div></div><div class="id-flip-pill">🔄 Click to Flip ID to Back (Fuzzy Barcode)</div></div><div class="id-face id-back-face id"><div class="mag"></div><div class="st-hdr"><span>🪪 CALIFORNIA DRIVER LICENSE · BACK</span><span>CLASS C</span></div><div class="pdf417"></div><div class="meta-row"><span><b>VALENTE, ADRIAN</b><br>DOB: 03/24/1984 · ISS: 08/14/2023</span><span><b>EXP: 03/24/2028</b><br>RESTR: NONE · END: NONE</span></div><div class="lin1d"></div><span class="n">DL D8492015 · 0158443</span><div class="id-flip-pill" style="bottom:6px;height:20px;font-size:8.5px;background:rgba(15,41,84,.82)">🔄 Click to flip ID back</div></div></div></div></template>
+<template id="t-id"><div class="id-flip-wrap" id="id-flip-wrap" title="Click ID card to flip to the back barcode"><div class="id-flip-inner"><div class="id-face id-front-face"><div class="id-front-banner"><span>🪪 CALIFORNIA · DRIVER LICENSE</span><span>FRONT</span></div><div class="id-photo-box"><svg viewBox="0 0 120 146" width="100%" height="100%" aria-label="Cartoon portrait of Adrian Valente"><rect width="120" height="146" fill="#255794"/><rect x="0" y="76" width="120" height="70" fill="#1d467a"/><circle cx="60" cy="64" r="48" fill="rgba(255,255,255,0.08)"/><!-- Dark Navy Sunbit Polo Shirt --><path d="M8 146 C10 116, 32 106, 60 106 C88 106, 110 116, 112 146 Z" fill="#fbbf12" stroke="#b45309" stroke-width="2.4"/><!-- Polo Collar & Button Placket --><path d="M41 106 L60 124 L79 106 L72 100 L60 113 L48 100 Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round"/><line x1="60" y1="122" x2="60" y2="146" stroke="#b45309" stroke-width="2"/><circle cx="60" cy="131" r="1.8" fill="#fff7d6"/><circle cx="60" cy="140" r="1.8" fill="#fff7d6"/><!-- Sunbit Logo on Left Chest --><g transform="translate(71,126) scale(0.76)"><g><path d="M-1.36,-7.07 L1.36,-7.07 L0.34,-3.28 L-0.34,-3.28 Z" fill="#f59e0b" stroke="#f59e0b" stroke-width="0.3" stroke-linejoin="round" transform="translate(6.5 6.5) rotate(15)"/><path d="M-1.36,-7.07 L1.36,-7.07 L0.34,-3.28 L-0.34,-3.28 Z" fill="#f59e0b" stroke="#f59e0b" stroke-width="0.3" stroke-linejoin="round" transform="translate(6.5 6.5) rotate(45)"/><path d="M-1.36,-7.07 L1.36,-7.07 L0.34,-3.28 L-0.34,-3.28 Z" fill="#f59e0b" stroke="#f59e0b" stroke-width="0.3" stroke-linejoin="round" transform="translate(6.5 6.5) rotate(75)"/><path d="M-1.36,-7.07 L1.36,-7.07 L0.34,-3.28 L-0.34,-3.28 Z" fill="#2563eb" stroke="#2563eb" stroke-width="0.3" stroke-linejoin="round" transform="translate(6.5 6.5) rotate(105)"/><path d="M-1.36,-7.07 L1.36,-7.07 L0.34,-3.28 L-0.34,-3.28 Z" fill="#2563eb" stroke="#2563eb" stroke-width="0.3" stroke-linejoin="round" transform="translate(6.5 6.5) rotate(135)"/><path d="M-1.36,-7.07 L1.36,-7.07 L0.34,-3.28 L-0.34,-3.28 Z" fill="#2563eb" stroke="#2563eb" stroke-width="0.3" stroke-linejoin="round" transform="translate(6.5 6.5) rotate(165)"/><path d="M-1.36,-7.07 L1.36,-7.07 L0.34,-3.28 L-0.34,-3.28 Z" fill="#2563eb" stroke="#2563eb" stroke-width="0.3" stroke-linejoin="round" transform="translate(6.5 6.5) rotate(195)"/><path d="M-1.36,-7.07 L1.36,-7.07 L0.34,-3.28 L-0.34,-3.28 Z" fill="#2563eb" stroke="#2563eb" stroke-width="0.3" stroke-linejoin="round" transform="translate(6.5 6.5) rotate(225)"/><path d="M-1.36,-7.07 L1.36,-7.07 L0.34,-3.28 L-0.34,-3.28 Z" fill="#2563eb" stroke="#2563eb" stroke-width="0.3" stroke-linejoin="round" transform="translate(6.5 6.5) rotate(255)"/><path d="M-1.36,-7.07 L1.36,-7.07 L0.34,-3.28 L-0.34,-3.28 Z" fill="#f59e0b" stroke="#f59e0b" stroke-width="0.3" stroke-linejoin="round" transform="translate(6.5 6.5) rotate(285)"/><path d="M-1.36,-7.07 L1.36,-7.07 L0.34,-3.28 L-0.34,-3.28 Z" fill="#f59e0b" stroke="#f59e0b" stroke-width="0.3" stroke-linejoin="round" transform="translate(6.5 6.5) rotate(315)"/><path d="M-1.36,-7.07 L1.36,-7.07 L0.34,-3.28 L-0.34,-3.28 Z" fill="#f59e0b" stroke="#f59e0b" stroke-width="0.3" stroke-linejoin="round" transform="translate(6.5 6.5) rotate(345)"/></g><text x="16" y="9.8" fill="#0b1f66" font-family="Lato,Arial,sans-serif" font-weight="900" font-size="9.5" letter-spacing="-0.3">sunbit</text></g><!-- Neck --><path d="M48 92 L48 111 Q60 118 72 111 L72 92 Z" fill="#d9926b" stroke="#8a4b2a" stroke-width="2"/><!-- Cartoon Ears --><ellipse cx="27" cy="62" rx="6" ry="9.5" fill="#ebb08c" stroke="#8a4b2a" stroke-width="2"/><path d="M26 57 Q24 62 27 66" fill="none" stroke="#8a4b2a" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="93" cy="62" rx="6" ry="9.5" fill="#ebb08c" stroke="#8a4b2a" stroke-width="2"/><path d="M94 57 Q96 62 93 66" fill="none" stroke="#8a4b2a" stroke-width="1.4" stroke-linecap="round"/><!-- Smooth Bald Cartoon Head --><path d="M30 46 C30 14, 90 14, 90 46 L89 72 C88 92, 75 103, 60 103 C45 103, 32 92, 31 72 Z" fill="#f1ba96" stroke="#8a4b2a" stroke-width="2.4"/><!-- Subtle Bald Head Sheen --><defs><radialGradient id="baldSheenGrad" cx="42%" cy="28%" r="55%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="65%" stop-color="#ffffff" stop-opacity="0.06"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><ellipse cx="55" cy="30" rx="19" ry="11" fill="url(#baldSheenGrad)"/><!-- Expressive Eyebrows --><path d="M38 48 Q46 44 54 48" fill="none" stroke="#231712" stroke-width="3.2" stroke-linecap="round"/><path d="M66 48 Q74 44 82 48" fill="none" stroke="#231712" stroke-width="3.2" stroke-linecap="round"/><!-- Big Expressive Cartoon Eyes --><ellipse cx="46" cy="56" rx="6.2" ry="5.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/><circle cx="46.5" cy="56" r="3.1" fill="#231712"/><circle cx="47.8" cy="54.7" r="1.2" fill="#ffffff"/><ellipse cx="74" cy="56" rx="6.2" ry="5.2" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/><circle cx="74.5" cy="56" r="3.1" fill="#231712"/><circle cx="75.8" cy="54.7" r="1.2" fill="#ffffff"/><!-- Warm Cheeks & Cartoon Nose --><ellipse cx="38" cy="65" rx="4.5" ry="2.6" fill="#f43f5e" opacity="0.22"/><ellipse cx="82" cy="65" rx="4.5" ry="2.6" fill="#f43f5e" opacity="0.22"/><path d="M60 54 L56 67 Q60 71 65 67" fill="none" stroke="#8a4b2a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><!-- Full Dark Beard with Salt-and-Pepper Chin Highlight --><path d="M31 59 C33 65, 36 71, 42 74 C48 70, 72 70, 78 74 C84 71, 87 65, 89 59 L90 71 C89 93, 76 105, 60 105 C44 105, 31 93, 30 71 Z" fill="#1e1613" stroke="#0f0b09" stroke-width="2" stroke-linejoin="round"/><!-- Salt & Pepper Gray Whisker Streaks on Chin --><path d="M47 93 L49 101 M53 95 L54 103 M60 95 L60 104 M67 95 L66 103 M73 93 L71 101" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round" opacity="0.82"/><!-- Thick Mustache & Friendly Smile --><path d="M43 76 Q60 69 77 76 Q75 82 60 79 Q45 82 43 76 Z" fill="#1a120f" stroke="#0f0b09" stroke-width="1.4" stroke-linejoin="round"/><path d="M50 83 Q60 90 70 83" fill="#ffffff" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="id-front-fields"><div><span class="id-tag">DL</span><span class="id-dlno">D8492015</span></div><div class="id-nm-big">VALENTE, ADRIAN</div><div><span class="id-tag">DOB</span><b>03/24/1984</b> &nbsp;<span class="id-tag">EXP</span><b>03/24/2028</b></div><div><span class="id-tag">ADDR</span>1234 MAIN STREET</div><div>ANYTOWN, CA 90210</div><div style="margin-top:2px"><span class="id-tag">SEX</span>M &nbsp;<span class="id-tag">HGT</span>5'-10" &nbsp;<span class="id-tag">EYES</span>BRN</div></div><div class="id-flip-pill">🔄 Click to Flip ID to Back (Fuzzy Barcode)</div></div><div class="id-face id-back-face id"><div class="mag"></div><div class="st-hdr"><span>🪪 CALIFORNIA DRIVER LICENSE · BACK</span><span>CLASS C</span></div><div class="pdf417"></div><div class="meta-row"><span><b>VALENTE, ADRIAN</b><br>DOB: 03/24/1984 · ISS: 08/14/2023</span><span><b>EXP: 03/24/2028</b><br>RESTR: NONE · END: NONE</span></div><div class="lin1d"></div><span class="n">DL D8492015 · 0158443</span><div class="id-flip-pill" style="bottom:6px;height:20px;font-size:8.5px;background:rgba(15,41,84,.82)">🔄 Click to flip ID back</div></div></div></div></template>
 <template id="t-dc"><div class="dc"><span class="t">PLATINUM DEBIT CARD</span><span class="wf">WELLS<br>FARGO</span><span class="chip"></span><svg viewBox="0 0 120 40"><defs><g id="hz"><path d="M1 22c0-4 3-6 7-6h5l3-6 4 2-2 5 2 4-2 2-2-2v8h-2v-6H8v6H6v-7c-3 0-5-1-5-2z"/></g></defs><use href="#hz" y="4"/><use href="#hz" x="17" y="4"/><use href="#hz" x="34" y="4"/><use href="#hz" x="51" y="4"/><rect x="72" y="10" width="30" height="16" rx="3"/><rect x="76" y="3" width="22" height="8" rx="2"/><circle cx="78" cy="31" r="6" fill="none" stroke="#f2d37c" stroke-width="2"/><circle cx="98" cy="31" r="6" fill="none" stroke="#f2d37c" stroke-width="2"/></svg><span class="num"></span><span class="nm"></span><span class="yr">1992</span><span class="db">DEBIT</span><span class="vi">VISA</span></div></template>
 
 <script>
@@ -3224,7 +3267,7 @@ function triggerQuickScan(){
  scanOk(f);
 }
 
-const BAR=nb=>'<div class="bar"><span class="bk"'+(nb?' style="visibility:hidden"':'')+'>‹ Back</span><span class="logo"><svg class="sun-ring" width="28" height="28" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none"><g><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(11.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(33.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(56.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(78.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(101.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(123.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(146.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(168.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(191.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(213.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(236.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#3555e0" stroke="#3555e0" stroke-width=".95" stroke-linejoin="round" transform="rotate(258.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(281.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(303.75)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(326.25)"/><path d="M-1.12,-10.9 L1.12,-10.9 L0.32,-6.1 L-0.32,-6.1 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width=".95" stroke-linejoin="round" transform="rotate(348.75)"/></g></svg>Sunbit</span><span class="bar-r"><span class="mn" title="Menu">☰</span></span></div>';
+const BAR=nb=>'<div class="bar"><span class="bk"'+(nb?' style="visibility:hidden"':'')+'>‹ Back</span><span class="logo"><svg class="sun-ring" width="28" height="28" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none"><g><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(15)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(45)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(75)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(105)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(135)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(165)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(195)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(225)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(255)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(285)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(315)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(345)"/></g></svg>Sunbit</span><span class="bar-r"><span class="mn" title="Menu">☰</span></span></div>';
 $$('.scr[data-bar]').forEach(e=>e.insertAdjacentHTML('afterbegin',BAR(e.dataset.bar==='nb')));
 const fm=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const dstr=(d,y)=>d.toLocaleDateString('en-US',y?{month:'short',day:'numeric',year:'numeric'}:{month:'short',day:'numeric'});
@@ -4091,7 +4134,8 @@ function plansSpotLayout(){
  document.documentElement.style.setProperty('--spot-w',w+'px');
 }
 // Phase 2: Next -> iPad back to the middle, everything blurred except the "See how" bar, the finger pointer and the talk track
-function positionTalkRightOfCenteredIpad(){
+function positionTalkRightOfCenteredIpad(){const b=document.getElementById('co');const l0=b&&b.style.left;__ptrci0();if(b&&b.style.left&&b.style.left!==l0)__zfixCo(b);}
+function __ptrci0(){
  if(S.device==='mobile' || !co) return;
  const ipr = ip.getBoundingClientRect();
  const targetCenterX = innerWidth / 2;
@@ -5090,7 +5134,7 @@ function tick(){const f=document.querySelector('.scr.on .frame');if(!f||!dragOn)
  }
  const dx=oc.x-fc.x,dy=oc.y-fc.y;
  a.style.display='block';a.style.margin=(-a.offsetHeight/2)+'px 0 0 '+(-a.offsetWidth/2)+'px';
- const o=Math.abs(dx)<20&&Math.abs(dy)<16;
+ const o=Math.abs(dx)<13*(zf||1)&&Math.abs(dy)<10*(zf||1);
  if(cur==='id' && !S.idFlipped){
   f.classList.remove('lock');
   f.classList.toggle('warn',o);$('#ipad-warn-pill')?.classList.toggle('on',o);
@@ -6579,15 +6623,19 @@ function fit(){
  const botBarH=S.device==='desktop'?8:54;
  const availH=Math.max(360,innerHeight-topBarH-botBarH-12);
  if(S.device==='desktop'){
-  const availWForIpad=Math.max(320,innerWidth-460);
-  zf=Math.min(1,availH/778,availWForIpad/540);
+  const BK=Math.max(1,Math.min(1.8,Math.min(innerWidth/1400,innerHeight/800)));
+  document.documentElement.style.setProperty('--bk',BK.toFixed(3));
+  const availWForIpad=Math.max(320,innerWidth-460*BK);
+  zf=Math.min(BK,availH/778,availWForIpad/540);
   ip.style.zoom=zf;
-  if(obj)obj.style.zoom=1;
+  if(obj)obj.style.zoom=BK>1.02?BK:1;
   if(sideEl){
-   const sideW=Math.max(340,Math.min(540,innerWidth-Math.round(540*zf)-64));
+   const sideW=Math.max(340,Math.min(540*BK,(innerWidth-Math.round(540*zf)-64)));
    sideEl.style.width=sideW+'px';
    sideEl.style.zoom=1;
   }
+  const stg=document.querySelector('.stage');
+  if(stg){const t=stg.getBoundingClientRect().top;document.documentElement.style.setProperty('--stage-h',Math.max(300,innerHeight-t-10)+'px');}
  }else{
   const maxMobW=Math.min(390,innerWidth-24);
   const maxMobH=Math.max(320,availH*0.62);
@@ -7153,14 +7201,14 @@ addEventListener("resize",fit);
     art.style.transform = 'translate(' + relX + 'px, ' + relY + 'px) scale(1)';
    }
    if(cur === 'id' && !S.idFlipped){
-    if(dist < 190 && !document.body.classList.contains('id-front-warn')){
+    if(dist < 130*(parseFloat(obj.style.zoom)||1) && !document.body.classList.contains('id-front-warn')){
      document.body.classList.add('id-front-warn');
      const fw=$('#id-flip-wrap');
      if(fw){fw.classList.remove('id-flip-shake');void fw.offsetWidth;fw.classList.add('id-flip-shake');}
      tone(240,0.09,'triangle',0.06,0);
      typeIdScreenTalk('Let\u2019s now flip the ID to the back and scan the little fuzzy barcode.', true, true);
    }
-   }else if(dist < 160 || (steadyTimer && dist < 220)){
+   }else if(dist < 55*(parseFloat(obj.style.zoom)||1) || (steadyTimer && dist < 85*(parseFloat(obj.style.zoom)||1))){
     triggerSteadyOnCamera(frame, art);
    }else{
     clearSteady();
@@ -7217,7 +7265,8 @@ addEventListener("resize",fit);
 
 
 
-function positionTalkBoxesSmart(){
+function positionTalkBoxesSmart(){const b=document.getElementById('co');const l0=b&&b.style.left;__ptbs0();if(b&&b.style.left&&b.style.left!==l0)__zfixCo(b);}
+function __ptbs0(){
  const sideEl = $('.side');
  const boxEl = $('#co');
  if(!sideEl || !boxEl || S.device === 'mobile') return;
@@ -7252,14 +7301,14 @@ function positionTalkBoxesSmart(){
  if(hasObstacleInRightMiddle){
   const objRect = obj ? obj.getBoundingClientRect() : null;
   const measuredH = boxEl.getBoundingClientRect().height || 185;
-  const bottomBarReserve = 64;
+  const bottomBarReserve = document.body.classList.contains('dev-desktop') ? 16 : 64;
   const maxAllowedTop = Math.max(76, innerHeight - measuredH - bottomBarReserve);
   const desiredTop = (objRect && objRect.bottom > 0 && cur === 'ds')
-   ? Math.round(objRect.bottom + 8)
+   ? Math.round(__objBottom(objRect) + 14)
    : Math.max(76, Math.round((($('.step-focus-hdr')?.getBoundingClientRect().bottom) || 64) + 10));
   const topY = Math.min(maxAllowedTop, desiredTop);
   const leftX = ipr && ipr.right ? Math.round(ipr.right + 22) : Math.round(innerWidth * 0.52);
-  const availW = Math.max(260, Math.min(480, innerWidth - leftX - 20));
+  const availW = Math.max(260, Math.min(480*(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bk'))||1), innerWidth - leftX - 20));
   boxEl.style.position = 'fixed';
   boxEl.style.left = leftX + 'px';
   boxEl.style.right = 'auto';
@@ -7298,7 +7347,7 @@ function positionTalkBoxesSmart(){
  }
 
  const leftX = ipr && ipr.right ? Math.round(ipr.right + 24) : Math.round(innerWidth * 0.52);
- const availW = Math.max(260, Math.min(500, innerWidth - leftX - 24));
+ const availW = Math.max(260, Math.min(500*(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bk'))||1), innerWidth - leftX - 24));
  const boxH = boxEl.getBoundingClientRect().height || 220;
  const idealTop = Math.round((innerHeight - boxH) / 2);
  const minTop = Math.max(84, Math.round((($('.step-focus-hdr')?.getBoundingClientRect().bottom) || 64) + 12));
@@ -7662,7 +7711,7 @@ window.promoMonths=function(){const p=+S.P||0;return p<500?3:p<2800?12:p<4800?18
   if(top+r.height>bot)top=Math.max(top0,bot-r.height);
   if(top<top0)top=top0;
   const moved=Math.abs(left-r.left)>2||Math.abs(top-r.top)>2||Math.abs(w-r.width)>2;
-  if(moved){if(sync||justOn)snap(left,top,w);else{c.style.left=Math.round(left)+'px';c.style.top=Math.round(top)+'px';c.style.width=Math.round(w)+'px';c.style.maxWidth=Math.round(w)+'px';}}
+  if(moved){if(sync||justOn)snap(left,top,w);else{const sl=parseFloat(c.style.left),st=parseFloat(c.style.top);const ox=isFinite(sl)&&Math.abs(r.left-sl)<80?r.left-sl:0,oy=isFinite(st)&&Math.abs(r.top-st)<80?r.top-st:0;c.style.left=Math.round(left-ox)+'px';c.style.top=Math.round(top-oy)+'px';c.style.width=Math.round(w)+'px';c.style.maxWidth=Math.round(w)+'px';}}
   const q=c.getBoundingClientRect();seenTop=q.top;
   last={cur:cur,ctx:ctxNow(),left:Math.round(left),top:Math.round(top),w:Math.round(w)};
   if(!moved){last.left=Math.round(q.left);last.top=Math.round(q.top);last.w=Math.round(q.width);}
@@ -7898,7 +7947,7 @@ window.promoMonths=function(){const p=+S.P||0;return p<500?3:p<2800?12:p<4800?18
   const ctl=document.querySelector('.ctl');
   const bottomLimit=Math.round(((S.device==='desktop'?innerHeight:(ctl&&ctl.getBoundingClientRect().top))||innerHeight-50)-10);
   const left=er&&er.width?er.left:ipr.right+24;
-  const width=Math.max(340,Math.min(540,er&&er.width?er.width:500));
+  const width=Math.max(340,Math.min(540*(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bk'))||1),er&&er.width?er.width:500));
   card.style.left=Math.round(left)+'px';card.style.width=width+'px';card.style.maxWidth='';
   card.classList.remove('tight','tighter');
   let h=card.offsetHeight;
@@ -8346,18 +8395,23 @@ function stdCenter(){
   const top0=topBound(),bottom=botBound();
   // v370: nothing moved (to the nearest 3px) since the last pass — leave the cards and lines exactly as they are (no jitter, no re-measuring)
   {const q=v=>Math.round(v/3);
-   const sg=[innerWidth,innerHeight,q(ipr.left),q(ipr.top),q(ipr.width),top0,bottom,obj&&obj.classList.contains('on')?1:0,document.getElementById('phone-box')?.classList.contains('on')?1:0,
+   const sg=[innerWidth,innerHeight,q(ipr.left),q(ipr.top),q(ipr.width),top0,bottom,(obj&&obj.classList.contains('on')?(()=>{const o=obj.getBoundingClientRect();return q(o.left)+','+q(o.top)+','+q(o.width)+','+q(o.height)+','+q((obj.querySelector('.id-flip-wrap,.dc')||obj).getBoundingClientRect().bottom);})():0),document.getElementById('phone-box')?.classList.contains('on')?1:0,
     active.items.map(it=>{const r=unionRect(visEls(it.sel));return r?[q(r.l),q(r.t),q(r.r),q(r.b)].join(','):'-';}).join('|'),
     active.items.map(it=>it.card.offsetHeight).join(',')].join('/');
    if(active.__sig===sg)return;active.__sig=sg;}
   const gap=24;
   const leftSpace=ipr.left-gap-10,rightSpace=innerWidth-ipr.right-gap-10;
-  const maxW=Math.max(220,Math.min(350,innerWidth*0.22));
+  const maxW=Math.max(220,Math.min(350*(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bk'))||1),innerWidth*0.22));
   const mk=(side,space)=>{const w=Math.min(maxW,space);return{side,w,x:side==='L'?ipr.left-gap-w:ipr.right+gap,list:[]};};
   let L=leftSpace>=210?mk('L',leftSpace):null,R=rightSpace>=210?mk('R',rightSpace):null;
   if(!L&&!R){const big=leftSpace>rightSpace?'L':'R';const sp=Math.max(170,big==='L'?leftSpace:rightSpace);if(big==='L')L=mk('L',sp);else R=mk('R',sp);}
   const cols=[L,R].filter(Boolean);
-  if(R&&cur==='id')document.documentElement.style.setProperty('--adv-ox',Math.round(R.x+R.w/2)+'px');
+  if(R&&cur==='id'){
+   let ox=R.x+R.w/2,park=false;
+   // short (laptop) screens: no room to stack the ID card above the tips — park it in the free space beside the tip column instead
+   try{const cw=((obj&&obj.offsetWidth)||330)*(parseFloat(obj&&obj.style.zoom)||1);const fwr=((obj&&obj.querySelector('#id-flip-wrap'))||obj).getBoundingClientRect();const need=fwr.bottom+56+active.items.reduce((t,it)=>t+(it.card.offsetHeight||150)+12,0)+60;if((innerHeight<800||need>bottom)&&innerWidth-(R.x+R.w)-24>=cw+24){ox=R.x+R.w+24+cw/2;park=true;}}catch(e){}
+   document.body.classList.toggle('tips-park',park);
+   document.documentElement.style.setProperty('--adv-ox',Math.round(ox/((obj&&parseFloat(obj.style.zoom))||1))+'px');}
   const items=active.items;
   items.forEach(it=>{it.tr=unionRect(visEls(it.sel));});
   const mid=(ipr.left+ipr.right)/2;
@@ -8386,7 +8440,7 @@ function stdCenter(){
     let y=top0;
     col.list.forEach(it=>{
      let t=Math.max(it.tr?it.tr.cy-it.h/2:y,y),moved=true,guard=0;
-     while(moved&&guard++<8){moved=false;for(const b of bl){if(t<b.b+10&&t+it.h>b.t-10){t=b.b+(cur==='id'?46:12);moved=true;}}}
+     while(moved&&guard++<8){moved=false;for(const b of bl){if(t<b.b+10&&t+it.h>b.t-10){t=b.b+(cur==='id'?56:12);moved=true;}}}
      it.top=t;y=t+it.h+12;
     });
    });
@@ -8420,8 +8474,9 @@ function stdCenter(){
     const d=(ey-sy)*0.5;
     p='M'+Math.round(sx)+' '+Math.round(sy)+' C'+Math.round(sx)+' '+Math.round(sy+d)+' '+Math.round(ex)+' '+Math.round(ey-d)+' '+Math.round(ex)+' '+Math.round(ey);
    }else{
-    const sx=col.side==='R'?col.x:col.x+col.w;
-    ex=col.side==='R'?Math.min(it.tr.r+4,col.x-30):Math.max(it.tr.l-4,col.x+col.w+30);
+    const farR=col.side==='R'&&it.tr.l>col.x+col.w+20;   // target parked to the right of the tip column
+    const sx=farR?col.x+col.w:(col.side==='R'?col.x:col.x+col.w);
+    ex=farR?it.tr.l-4:(col.side==='R'?Math.min(it.tr.r+4,col.x-30):Math.max(it.tr.l-4,col.x+col.w+30));
     const sy=ct+Math.min(26,ch/2);
     ey=Math.max(it.tr.t+6,Math.min(it.tr.b-6,sy));
     const d=(ex-sx)*0.5;
@@ -9010,6 +9065,104 @@ function stdCenter(){
  addEventListener('load',()=>{relayout();setTimeout(relayout,1200);});
  try{if(window.visualViewport)visualViewport.addEventListener('resize',relayout);}catch(e){}
  try{const mq=()=>{const m=matchMedia('(resolution: '+devicePixelRatio+'dppx)');m.addEventListener&&m.addEventListener('change',()=>{relayout();mq();},{once:true});};mq();}catch(e){}
+})();
+
+/* v396: ID-step talk bubble — measured once from the resting card (never from a dragged iPad/card), hidden until that spot is known, and kept still while anything is dragged */
+(function(){
+ let prev=null,sig='';
+ function place(){
+  const B=document.body,t=document.getElementById('id-screen-talk');
+  if(!t)return;
+  if(B.getAttribute('data-step')!=='id'||!B.classList.contains('dev-desktop')){if(t.dataset.placed){delete t.dataset.placed;}prev=null;sig='';return;}
+  const o=document.getElementById('obj'),ipEl=document.querySelector('.ipad');
+  if(!o||!ipEl||getComputedStyle(o).display==='none')return;
+  if(B.classList.contains('id-wait'))return;
+  let r=null;for(const c of o.querySelectorAll('#id-flip-wrap,.dc,.id')){const q=c.getBoundingClientRect();if(q.width>50&&q.height>50){r=q;break;}}
+  if(!r)return;
+  try{if(o.getAnimations({subtree:true}).some(a=>(a.playState==='running'||a.playState==='pending')&&a.effect&&isFinite(a.effect.getComputedTiming().iterations)))return;}catch(e){}   // card still being handed over
+  if(r.top<0||r.bottom>innerHeight)return;
+  const moving=(typeof ix!=='undefined'&&(Math.abs(ix)>1||Math.abs(iy)>1))||o.classList.contains('id-dragging')||(typeof dg!=='undefined'&&dg);
+  if(t.dataset.placed&&moving)return;                     // locked while anything is being dragged
+  const cur0=[Math.round(r.left),Math.round(r.bottom)];
+  const stable=prev&&Math.abs(prev[0]-cur0[0])<2&&Math.abs(prev[1]-cur0[1])<2;
+  prev=cur0;
+  const s2=innerWidth+'x'+innerHeight+'/'+Math.round(r.left/12)+'/'+Math.round(r.bottom/12);
+  if(t.dataset.placed&&s2===sig)return;
+  if(!stable||moving)return;                              // wait until the hand-over animation has settled
+  const ir=ipEl.getBoundingClientRect();
+  const z=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bk'))||1;
+  const w=(t.offsetWidth||400)*z;
+  let cx=Math.max(r.left+r.width/2,ir.right+16*z+w/2);
+  cx=Math.min(cx,innerWidth-w/2-12);
+  t.style.setProperty('left',(cx/z)+'px','important');
+  t.style.setProperty('top',((r.bottom+26*z)/z)+'px','important');
+  t.dataset.placed='1';sig=s2;
+ }
+ setInterval(place,70);
+})();
+
+/* v395: the talk box is position:fixed inside the (zoomed on big screens) side column — convert its viewport px to the column's zoomed units */
+function __zfixCo(el){
+ const side=document.querySelector('.side');const z=parseFloat(side&&side.style.zoom)||1;
+ if(!el||z<=1.02)return;
+ ['left','top','width','maxWidth'].forEach(k=>{const v=el.style[k];if(v&&/px$/.test(v)){const n=parseFloat(v);if(isFinite(n))el.style[k]=(n/z)+'px';}});
+ try{positionPlansNextBtnBelowBox();}catch(e){}
+}
+
+function __objBottom(r){
+ try{const c=obj&&obj.querySelector('.cap');if(c){const q=c.getBoundingClientRect();if(q.height>0){let ty=0;try{ty=parseFloat((getComputedStyle(obj).translate||'0 0').split(' ')[1])||0;}catch(e){}const z=parseFloat(obj.style.zoom)||1;return q.bottom-ty*z;}}}catch(e){}
+ return r.bottom;
+}
+
+/* v395: wide talk track on big monitors (class toggled so normal screens keep their exact widths) */
+(function(){
+ function sync(){const k=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bk'))||1;
+  const big=document.body.classList.contains('dev-desktop')&&k>1.02;
+  document.body.classList.toggle('big-mon',big);
+  if(big)document.documentElement.style.setProperty('--co-w',Math.round(Math.min(430*k,innerWidth*0.3))+'px');}
+ setInterval(sync,300);
+})();
+
+/* v395: pro tips on the ID step — the patient's ID is on show (flippable, not draggable), back side first; when the demo steps resume it is front-facing again so the merchant has to flip it */
+(function(){
+ const B=document.body;
+ function tipsOnId(){return B.classList.contains('adv-tips-on')&&typeof cur!=='undefined'&&cur==='id'&&S.device!=='mobile';}
+ setInterval(()=>{
+  const o=document.getElementById('obj'),fw=document.getElementById('id-flip-wrap');
+  if(tipsOnId()){
+   if(o&&o.classList.contains('on')&&o.style.visibility==='hidden')o.style.visibility='visible';
+   if(fw&&!fw.dataset.tipBack){fw.dataset.tipBack='1';fw.classList.add('show-back');}
+  }else if(fw&&fw.dataset.tipBack){
+   delete fw.dataset.tipBack;
+   if(!S.idFlipped)fw.classList.remove('show-back');
+   if(o&&o.style.visibility==='visible'&&window.__idWait)o.style.visibility='hidden';   // the normal hand-over animation takes it from here
+  }
+ },60);
+ // during the tips a tap on the card only turns it over (no sounds, no talk track, no step changes)
+ window.addEventListener('click',e=>{
+  if(!tipsOnId())return;
+  const t=e.target;if(!t||!t.closest||!t.closest('#id-flip-wrap'))return;
+  e.stopImmediatePropagation();e.preventDefault();
+  const fw=document.getElementById('id-flip-wrap');if(fw)fw.classList.toggle('show-back');
+ },true);
+})();
+
+setInterval(()=>{if(!document.body.classList.contains('adv-tips-on'))document.body.classList.remove('tips-park');},200);
+
+/* v398: while the ID (or the iPad) is being dragged, the part the scanner reads glows so the merchant knows what to line up */
+(function(){
+ const B=document.body;
+ const on=e=>{
+  if(typeof cur==='undefined'||(cur!=='id'&&cur!=='ds')||!dragOn)return;
+  const t=e.target;if(!t||!t.closest)return;
+  if(t.closest('.id-flip-pill'))return;
+  if(t.closest('#obj .id-flip-wrap,#obj .id,#obj .dc,.ipad'))B.classList.add('id-aim');
+ };
+ const off=()=>B.classList.remove('id-aim');
+ document.addEventListener('pointerdown',on,true);
+ document.addEventListener('pointerup',off,true);
+ document.addEventListener('pointercancel',off,true);
+ setInterval(()=>{if(B.classList.contains('id-aim')&&(typeof cur==='undefined'||(cur!=='id'&&cur!=='ds')))off();},300);
 })();
 
 </script>
