@@ -2766,12 +2766,11 @@ body.dev-desktop[data-step="ds"] #obj{margin-top:var(--ds-mt,194px) !important}
 /* stronger aim highlight on the ID barcode; every printed line lights up on the debit card */
 @keyframes aimPulse{0%,100%{box-shadow:0 0 0 5px rgba(39,195,243,.40),0 0 20px 6px rgba(39,195,243,.75)}50%{box-shadow:0 0 0 9px rgba(39,195,243,.28),0 0 38px 14px rgba(39,195,243,.95)}}
 body.id-aim #obj .id-back-face .pdf417{outline:4px solid #00d0ff !important;outline-offset:4px;border-radius:7px;animation:aimPulse .9s ease-in-out infinite;background-color:rgba(0,208,255,.12)}
-body.id-aim #obj .dc .t,body.id-aim #obj .dc .wf,body.id-aim #obj .dc .chip,body.id-aim #obj .dc .vi,body.id-aim #obj .dc .yr,body.id-aim #obj .dc .db{outline:3px solid #00d0ff;outline-offset:3px;border-radius:6px;box-shadow:0 0 0 3px rgba(0,208,255,.28),0 0 14px 3px rgba(0,208,255,.7);animation:aimPulseS .9s ease-in-out infinite}
+body.id-aim #obj .dc .yr,body.id-aim #obj .dc .xx,body.id-aim #obj .dc .xx2{outline:3px solid #00d0ff;outline-offset:3px;border-radius:6px;box-shadow:0 0 0 3px rgba(0,208,255,.28),0 0 14px 3px rgba(0,208,255,.7);animation:aimPulseS .9s ease-in-out infinite}
 @keyframes aimPulseS{0%,100%{box-shadow:0 0 0 3px rgba(0,208,255,.30),0 0 10px 2px rgba(0,208,255,.6)}50%{box-shadow:0 0 0 5px rgba(0,208,255,.20),0 0 20px 6px rgba(0,208,255,.95)}}
 /* the card-number and name lines are blurred, so their highlight is drawn on the card itself */
-body.id-aim #obj .dc::before,body.id-aim #obj .dc::after{content:"";position:absolute;pointer-events:none;border:3px solid #00d0ff;border-radius:7px;box-shadow:0 0 0 3px rgba(0,208,255,.28),0 0 14px 3px rgba(0,208,255,.7);animation:aimPulseS .9s ease-in-out infinite;z-index:3}
+body.id-aim #obj .dc::before{content:"";position:absolute;pointer-events:none;border:3px solid #00d0ff;border-radius:7px;box-shadow:0 0 0 3px rgba(0,208,255,.28),0 0 14px 3px rgba(0,208,255,.7);animation:aimPulseS .9s ease-in-out infinite;z-index:3}
 body.id-aim #obj .dc::before{left:12px;top:116px;width:calc(62% + 12px);height:17px}
-body.id-aim #obj .dc::after{left:12px;bottom:22px;width:calc(40% + 12px);height:14px}
 
 </style>
 </head>
@@ -8807,11 +8806,12 @@ function stdCenter(){
   [...sel.options].forEach((o,i)=>{
    const d=document.createElement('div');d.textContent=o.textContent;
    d.style.cssText='padding:'+(9*k)+'px '+(14*k)+'px;cursor:pointer;'+(o.disabled?'opacity:.5;':'')+(i===sel.selectedIndex?'background:#eaf6ff;':'');
-   d.onmouseenter=()=>{d.style.background='#dff1ff'};d.onmouseleave=()=>{d.style.background=i===sel.selectedIndex?'#eaf6ff':''};
+   d.onmouseenter=()=>{if(menu&&menu.dataset.lock)return;d.style.background='#dff1ff'};d.onmouseleave=()=>{if(menu&&menu.dataset.lock)return;d.style.background=i===sel.selectedIndex?'#eaf6ff':''};
    d.onpointerdown=e=>{e.preventDefault();e.stopPropagation();};
    d.onclick=e=>{e.stopPropagation();if(o.disabled||d.dataset.p)return;
-    const pick=()=>{sel.selectedIndex=i;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}));close();try{sfxPop();}catch(x){}};
-    if(window.__tapAt){d.dataset.p=1;d.style.background='#dff1ff';const q=d.getBoundingClientRect();window.__tapAt(Math.min(q.left+q.width*.55,q.right-30),q.top+q.height*.5,'m');setTimeout(pick,470);}else pick();};
+    const pick=()=>{sel.selectedIndex=i;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}));const m=menu;menu=null;if(m){m.style.transition='opacity .12s ease';m.style.opacity='0';setTimeout(()=>m.remove(),140);}try{sfxPop();}catch(x){}};
+    menu.dataset.lock=1;menu.style.pointerEvents='none';[...menu.children].forEach(c=>{c.style.background='';});   // the list is frozen the moment a name is chosen — no more hover highlights while the hand taps
+    if(window.__tapAt){d.dataset.p=1;const q=d.getBoundingClientRect();window.__tapAt(Math.min(q.left+q.width*.55,q.right-30),q.top+q.height*.5,'m');setTimeout(pick,470);}else pick();};
    menu.appendChild(d);
   });
   document.body.appendChild(menu);
@@ -8875,7 +8875,8 @@ function stdCenter(){
       if(cur!==mine){clearInterval(iv);window.__idWait=false;B.classList.remove('id-wait');o.style.visibility='';return;}
       if(ready()||Date.now()-t0>(S.adv?25000:4500)){
        clearInterval(iv);window.__idWait=false;B.classList.remove('id-wait');window.__idBusyUntil=Date.now()+1850;
-       o.style.visibility='';void o.offsetWidth;o.classList.add('hand-in');
+       o.style.visibility='';if(window.__idTipCard){window.__idTipCard=false;return;}   // pro tips already had the card on show — it glides to its resting spot instead of being handed over again
+       void o.offsetWidth;o.classList.add('hand-in');
        o.querySelectorAll('.pat-arm-back,.pat-thumb-front').forEach(a=>{a.style.animation='none';void a.offsetWidth;a.style.animation='';});   // the arm hands the card over now, not while the iPad was still moving
       }
      },50);
@@ -9135,21 +9136,49 @@ function __objBottom(r){
  setInterval(sync,300);
 })();
 
-/* v395: pro tips on the ID step — the patient's ID is on show (flippable, not draggable), back side first; when the demo steps resume it is front-facing again so the merchant has to flip it */
+/* v400: pro tips on the ID step — the patient's ID is on show (flippable, not draggable), back side first, already in its tips position; when the steps resume it glides to its resting spot and turns to the front so the merchant has to flip it */
 (function(){
  const B=document.body;
+ let prev=null,tipRect=null,wasOn=false,tipT0=0;
  function tipsOnId(){return B.classList.contains('adv-tips-on')&&typeof cur!=='undefined'&&cur==='id'&&S.device!=='mobile';}
+ const cardEl=()=>document.getElementById('id-flip-wrap')||document.getElementById('obj');
  setInterval(()=>{
   const o=document.getElementById('obj'),fw=document.getElementById('id-flip-wrap');
   if(tipsOnId()){
-   if(o&&o.classList.contains('on')&&o.style.visibility==='hidden')o.style.visibility='visible';
    if(fw&&!fw.dataset.tipBack){fw.dataset.tipBack='1';fw.classList.add('show-back');}
-  }else if(fw&&fw.dataset.tipBack){
-   delete fw.dataset.tipBack;
-   if(!S.idFlipped)fw.classList.remove('show-back');
-   if(o&&o.style.visibility==='visible'&&window.__idWait)o.style.visibility='hidden';   // the normal hand-over animation takes it from here
+   if(!o||!o.classList.contains('on'))return;
+   const r=cardEl().getBoundingClientRect();
+   const settled=prev&&Math.abs(prev.left-r.left)<1.5&&Math.abs(prev.top-r.top)<1.5&&r.width>50;
+   prev={left:r.left,top:r.top};
+   if(!tipT0)tipT0=Date.now();
+   if(o.style.visibility==='hidden'&&settled&&document.querySelector('#adv-list .adv-card')&&(B.classList.contains('tips-park')||Date.now()-tipT0>900))o.style.visibility='visible';   // only shown once it is in its tips position
+   if(o.style.visibility==='visible'){window.__idTipCard=true;tipRect={left:r.left,top:r.top};}
+  }else{
+   prev=null;tipT0=0;
+   if(fw&&fw.dataset.tipBack){delete fw.dataset.tipBack;if(!S.idFlipped)fw.classList.remove('show-back');}
+   if(typeof cur!=='undefined'&&cur!=='id'){window.__idTipCard=false;tipRect=null;}
   }
- },60);
+ },50);
+ // tips closing: slide the card from where it was to its resting position (no re-entry from the bottom)
+ new MutationObserver(()=>{
+  const on=tipsOnId();
+  if(wasOn&&!on&&tipRect&&typeof cur!=='undefined'&&cur==='id'){
+   const o=document.getElementById('obj');
+   if(o){
+    const z=parseFloat(o.style.zoom)||1;
+    o.style.transition='none';o.style.translate='none';
+    const nr=cardEl().getBoundingClientRect();
+    const dx=(tipRect.left-nr.left)/z,dy=(tipRect.top-nr.top)/z;
+    if(Math.abs(dx)+Math.abs(dy)>2){
+     o.style.translate=dx+'px '+dy+'px';void o.offsetWidth;
+     o.style.transition='translate .85s cubic-bezier(.25,.8,.25,1)';o.style.translate='0px 0px';
+     setTimeout(()=>{o.style.transition='';o.style.translate='';},950);
+    }else{o.style.transition='';o.style.translate='';}
+   }
+   tipRect=null;
+  }
+  wasOn=on;
+ }).observe(B,{attributes:true,attributeFilter:['class']});
  // during the tips a tap on the card only turns it over (no sounds, no talk track, no step changes)
  window.addEventListener('click',e=>{
   if(!tipsOnId())return;
@@ -9158,8 +9187,6 @@ function __objBottom(r){
   const fw=document.getElementById('id-flip-wrap');if(fw)fw.classList.toggle('show-back');
  },true);
 })();
-
-setInterval(()=>{if(!document.body.classList.contains('adv-tips-on'))document.body.classList.remove('tips-park');},200);
 
 /* v398: while the ID (or the iPad) is being dragged, the part the scanner reads glows so the merchant knows what to line up */
 (function(){
@@ -9202,6 +9229,65 @@ setInterval(()=>{if(!document.body.classList.contains('adv-tips-on'))document.bo
   const m=parseFloat(getComputedStyle(o).marginTop)||0;
   R.style.setProperty('--ds-mt',Math.round((m+d/z)*10)/10+'px');
  },120);
+})();
+
+
+/* v401: hidden dev jump — tap the very top-left corner 10 times, enter the password, and a small step picker appears. Nothing is added to the page until then, and the corner taps are only counted (never blocked). */
+(function(){
+ const H=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0);};
+ const OK=7627439592969364;
+ const STEPSX=[['welcome','1 · Welcome'],['id','2 · Scan ID'],['idv','3 · Phone & email'],['opt','4 · Options'],['appr','5 · Amount'],['plans','6 · Plans'],['pm','7a · Payment'],['ds','7b · Scan debit card'],['dc','7c · Debit confirm'],['fin','8 · Agreement'],['ty','9 · Done']];
+ let n=0,t=0,unlocked=false,panel=null,pw=null;
+ try{unlocked=sessionStorage.getItem('sunDev')==='1';}catch(e){}
+ const $$=s=>document.querySelector(s);
+
+ function jump(id){
+  try{
+   if(!S.repName){const inp=$$('#pre-name');if(inp&&!inp.value.trim())inp.value='Dev';try{startWithMerchant();}catch(e){}}
+   S.tutActive=false;S.welcomeReady=true;if(!S.repName)S.repName='Dev';
+   if(!S.P)S.P=3000;S.ev=true;S.cp=true;
+   ['#sb-intro-ov','#pre-ov'].forEach(s=>{const e=$$(s);if(e)e.classList.remove('on');});
+   document.body.classList.remove('adv-tips-on','adv-center','adv-prehide','adv-spot');
+   show(id);
+  }catch(e){try{console.warn('dev jump',e);}catch(x){}}
+ }
+ function closePanel(){if(panel){panel.remove();panel=null;}}
+ function openPanel(){
+  closePanel();
+  panel=document.createElement('div');panel.id='dev-jump';
+  panel.style.cssText='position:fixed;left:10px;top:48px;z-index:2147483000;width:196px;background:rgba(10,20,45,.96);border:1px solid rgba(120,170,255,.45);border-radius:12px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.5);font:600 12px/1.2 system-ui,sans-serif;color:#dbe7ff;';
+  panel.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;padding:2px 4px 6px;letter-spacing:.06em;font-size:10px;color:#8fb0ff">DEV · JUMP TO STEP<span id="dev-x" style="cursor:pointer;font-size:15px;line-height:1;padding:0 4px">×</span></div>';
+  STEPSX.forEach(([id,label])=>{
+   const b=document.createElement('button');b.textContent=label;b.type='button';
+   b.style.cssText='display:block;width:100%;text-align:left;margin:2px 0;padding:7px 9px;border-radius:8px;border:1px solid rgba(120,170,255,.25);background:rgba(40,70,140,.35);color:#eaf1ff;font:inherit;cursor:pointer;';
+   b.onclick=()=>jump(id);panel.appendChild(b);
+  });
+  document.body.appendChild(panel);
+  panel.querySelector('#dev-x').onclick=closePanel;
+ }
+ function askPw(){
+  if(pw)return;
+  pw=document.createElement('div');
+  pw.style.cssText='position:fixed;inset:0;z-index:2147483100;background:rgba(3,8,20,.6);display:flex;align-items:center;justify-content:center;';
+  pw.innerHTML='<div style="background:#0f1c3d;border:1px solid rgba(120,170,255,.4);border-radius:14px;padding:18px 18px 14px;width:280px;font-family:system-ui,sans-serif;color:#dbe7ff"><div style="font-weight:700;margin-bottom:10px">Developer access</div><input id="dev-pw" type="password" autocomplete="off" placeholder="Password" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:9px;border:1px solid rgba(120,170,255,.45);background:#091330;color:#fff;font-size:15px;outline:none"><div id="dev-pe" style="min-height:16px;margin:6px 0 4px;font-size:12px;color:#ff8d8d"></div><div style="display:flex;gap:8px;justify-content:flex-end"><button id="dev-c" type="button" style="padding:7px 12px;border-radius:8px;border:1px solid rgba(120,170,255,.3);background:transparent;color:#cfe0ff;cursor:pointer">Cancel</button><button id="dev-o" type="button" style="padding:7px 14px;border-radius:8px;border:0;background:#27a8ee;color:#fff;font-weight:700;cursor:pointer">Enter</button></div></div>';
+  document.body.appendChild(pw);
+  const inp=pw.querySelector('#dev-pw'),err=pw.querySelector('#dev-pe');
+  const done=()=>{pw.remove();pw=null;};
+  const go=()=>{
+   if(H(inp.value)===OK){unlocked=true;try{sessionStorage.setItem('sunDev','1');}catch(e){}done();openPanel();}
+   else{err.textContent='Incorrect password';inp.value='';inp.focus();}
+  };
+  pw.querySelector('#dev-o').onclick=go;pw.querySelector('#dev-c').onclick=done;
+  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')go();else if(e.key==='Escape')done();},true);
+  pw.addEventListener('pointerdown',e=>e.stopPropagation());
+  setTimeout(()=>inp.focus(),30);
+ }
+ // count taps in the top-left corner (no blocking, no visible hit area)
+ document.addEventListener('click',e=>{
+  if(e.clientX>44||e.clientY>44){return;}
+  const now=Date.now();if(now-t>2500)n=0;t=now;n++;
+  if(n>=10){n=0;if(unlocked){panel?closePanel():openPanel();}else askPw();}
+ },true);
 })();
 
 </script>
