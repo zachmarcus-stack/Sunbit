@@ -1,5 +1,57 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><script>try{var __c=JSON.parse(sessionStorage.getItem("sunbitAdv")||sessionStorage.getItem("sunbitStd")||"null");window.__swNoStep=!(__c&&__c.step&&__c.step!=="welcome");if(__c||location.hash==="#advanced")document.documentElement.classList.add("sw-boot")}catch(e){window.__swNoStep=true}</script>
+<html lang="en"><head><meta charset="utf-8"><script>/* v406: leaving the tab freezes the whole demo (timers, animations, sounds, clock) and coming back resumes it exactly where it was */
+(function(){
+ if(window.__pauseOn)return;window.__pauseOn=true;
+ const oST=window.setTimeout.bind(window),oCT=window.clearTimeout.bind(window);
+ const oPN=performance.now.bind(performance),oDN=Date.now.bind(Date);
+ let off=0,hideAt=0,hidden=false,nid=1;
+ const T=new Map();
+ const rnow=()=>oPN();
+ performance.now=function(){return oPN()-off;};
+ Date.now=function(){return oDN()-off;};
+ function fire(e){
+  if(e.rep){e.due=e.ms;arm(e,e.ms);}else T.delete(e.id);
+  try{e.fn.apply(window,e.args);}catch(err){oST(()=>{throw err;},0);}
+ }
+ function arm(e,d){e.start=rnow();e.due=d;e.h=hidden?null:oST(()=>fire(e),d);if(hidden)e.rem=d;}
+ function mk(rep,fn,ms,args){
+  if(typeof fn!=='function'){const src=String(fn);fn=function(){(0,eval)(src);};}
+  const id=nid++,e={id,fn,ms:Math.max(0,+ms||0),args,rep,h:null,start:0,due:0,rem:0};
+  T.set(id,e);arm(e,e.ms);return id;
+ }
+ window.setTimeout=function(fn,ms,...a){return mk(false,fn,ms,a);};
+ window.setInterval=function(fn,ms,...a){return mk(true,fn,Math.max(1,+ms||0),a);};
+ const clr=function(id){const e=T.get(id);if(e){if(e.h)oCT(e.h);T.delete(id);}else{try{oCT(id);}catch(x){}}};
+ window.clearTimeout=clr;window.clearInterval=clr;
+ const paused=new Set(),media=new Set(),ctxs=new Set();
+ try{
+  const mkCtx=C=>{if(!C)return C;const W=function(...a){const c=new C(...a);ctxs.add(c);return c;};W.prototype=C.prototype;return W;};
+  if(window.AudioContext)window.AudioContext=mkCtx(window.AudioContext);
+  if(window.webkitAudioContext)window.webkitAudioContext=mkCtx(window.webkitAudioContext);
+ }catch(e){}
+ function freeze(){
+  if(hidden)return;hidden=true;hideAt=oPN();
+  T.forEach(e=>{if(e.h){oCT(e.h);e.h=null;}e.rem=Math.max(0,e.due-(rnow()-e.start));});
+  try{document.getAnimations().forEach(a=>{if(a.playState==='running'){a.pause();paused.add(a);}});}catch(e){}
+  try{document.querySelectorAll('video,audio').forEach(m=>{if(!m.paused){m.pause();media.add(m);}});}catch(e){}
+  ctxs.forEach(c=>{try{if(c.state==='running')c.suspend();c.__wasRun=true;}catch(e){}});
+  document.documentElement.classList.add('tab-away');
+ }
+ function thaw(){
+  if(!hidden)return;hidden=false;off+=oPN()-hideAt;
+  T.forEach(e=>{arm(e,e.rem);});
+  paused.forEach(a=>{try{a.play();}catch(e){}});paused.clear();
+  media.forEach(m=>{try{m.play();}catch(e){}});media.clear();
+  ctxs.forEach(c=>{try{if(c.__wasRun)c.resume();}catch(e){}});
+  document.documentElement.classList.remove('tab-away');
+ }
+ const sync=()=>{if(document.hidden)freeze();else thaw();};
+ document.addEventListener('visibilitychange',sync);
+ window.addEventListener('pagehide',freeze);window.addEventListener('pageshow',sync);
+ window.__pauseSync=sync;
+ if(document.hidden)freeze();
+})();
+</script><script>try{var __c=JSON.parse(sessionStorage.getItem("sunbitAdv")||sessionStorage.getItem("sunbitStd")||"null");window.__swNoStep=!(__c&&__c.step&&__c.step!=="welcome");if(__c||location.hash==="#advanced")document.documentElement.classList.add("sw-boot")}catch(e){window.__swNoStep=true}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sunbit – Interactive Point-of-Sale Experience</title>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
@@ -2755,7 +2807,6 @@ body.dev-desktop #em-wrap{zoom:var(--bk,1);width:calc((100% - 16px)/var(--bk,1))
 
 /* ===== v398: short (laptop) screens ===== */
 body.dev-desktop[data-step="ds"] #obj{margin-top:clamp(96px,calc(194px - max(0px,780px - 100vh)*.8),194px) !important}
-body.adv-tips-on.tips-park[data-step="id"] #obj.on{left:var(--adv-ox) !important}
 /* v398: aim highlight while dragging the ID / iPad (barcode on the ID back, number line on the debit card) */
 @keyframes aimPulse{0%,100%{box-shadow:0 0 0 4px rgba(39,195,243,.28),0 0 14px 3px rgba(39,195,243,.55)}50%{box-shadow:0 0 0 7px rgba(39,195,243,.18),0 0 26px 8px rgba(39,195,243,.8)}}
 body.id-aim #obj .id-back-face .pdf417,body.id-aim #obj .dc .xx{outline:3px solid #27c3f3;outline-offset:3px;border-radius:6px;animation:aimPulse 1s ease-in-out infinite}
@@ -2771,6 +2822,9 @@ body.id-aim #obj .dc .yr,body.id-aim #obj .dc .xx,body.id-aim #obj .dc .xx2{outl
 /* the card-number and name lines are blurred, so their highlight is drawn on the card itself */
 body.id-aim #obj .dc::before{content:"";position:absolute;pointer-events:none;border:3px solid #00d0ff;border-radius:7px;box-shadow:0 0 0 3px rgba(0,208,255,.28),0 0 14px 3px rgba(0,208,255,.7);animation:aimPulseS .9s ease-in-out infinite;z-index:3}
 body.id-aim #obj .dc::before{left:12px;top:116px;width:calc(62% + 12px);height:17px}
+
+/* v403: in pro tips the patient's hand is not shown — the card just sits there; the hand places it once the merchant clicks "Got it" */
+body.dev-desktop.adv-tips-on[data-step="id"] #obj .pat-arm-back,body.dev-desktop.adv-tips-on[data-step="id"] #obj .pat-thumb-front{opacity:0 !important}
 
 </style>
 </head>
@@ -5099,7 +5153,7 @@ function onEnter(id){
    }
   }
  }
- if(id==='dc'){callout('Review card details &amp; click Agree','Confirm the debit card details look right, then click <b>Agree</b> to continue.','p');$('#dc-leg').innerHTML='By clicking “Agree”, you authorize TAB Bank (or its agent Sunbit) to charge the debit card specified above for your down payment of US'+fm(getDp())+' and to charge this same card on or after each recurring payment due date the amount due on each such date. The down payment will only be charged if you electronically sign the loan agreement at the end of the transaction.<br><br>In the event we make an error in processing the down payment or you make a typographical or similar error in providing us with information about your card, you authorize us to correct the error. Charges will appear as “Sunbit” on your bank statement.<br><br>You promise that you are authorized to use the card.'}
+ if(id==='dc'){0&&callout('Review card details &amp; click Agree','Confirm the debit card details look right, then click <b>Agree</b> to continue.','p');$('#dc-leg').innerHTML='By clicking “Agree”, you authorize TAB Bank (or its agent Sunbit) to charge the debit card specified above for your down payment of US'+fm(getDp())+' and to charge this same card on or after each recurring payment due date the amount due on each such date. The down payment will only be charged if you electronically sign the loan agreement at the end of the transaction.<br><br>In the event we make an error in processing the down payment or you make a typographical or similar error in providing us with information about your card, you authorize us to correct the error. Charges will appear as “Sunbit” on your bank statement.<br><br>You promise that you are authorized to use the card.'}
  if(id==='fin')renderAgr();
 }
 ip.addEventListener('pointerdown',e=>{
@@ -8354,6 +8408,19 @@ function stdCenter(){
  let seqT=[];
  function runSeq(a){
   seqT.forEach(clearTimeout);seqT=[];
+  // ID step: the tips wait until the iPad has slid left and the ID card is in its spot, then fade in one after another like everywhere else
+  if(a.step==='id'&&S.device!=='mobile'&&!a.__go){
+   const t0=Date.now();
+   const chk=()=>{
+    if(active!==a)return;
+    const o=document.getElementById('obj');
+    const okIp=Date.now()>=ipadSettleUntil+120&&Date.now()>=(window.__glideUntil||0)+120&&!(window.__ptrBusy&&window.__ptrBusy());
+    const okId=o&&o.classList.contains('on')&&o.style.visibility==='visible';
+    if((okIp&&okId)||Date.now()-t0>5000){a.__go=1;a.__sig=null;layout();runSeq(a);return;}
+    seqT.push(setTimeout(chk,60));
+   };
+   seqT.push(setTimeout(chk,60));return;
+  }
   const STEP=720;
   a.items.forEach((it,i)=>{const t0=180+i*STEP;
    seqT.push(setTimeout(()=>{if(active===a)it.card.classList.add('adv-in');},t0));
@@ -8416,17 +8483,29 @@ function stdCenter(){
   const mk=(side,space)=>{const w=Math.min(maxW,space);return{side,w,x:side==='L'?ipr.left-gap-w:ipr.right+gap,list:[]};};
   let L=leftSpace>=210?mk('L',leftSpace):null,R=rightSpace>=210?mk('R',rightSpace):null;
   if(!L&&!R){const big=leftSpace>rightSpace?'L':'R';const sp=Math.max(170,big==='L'?leftSpace:rightSpace);if(big==='L')L=mk('L',sp);else R=mk('R',sp);}
+  if(R&&L&&cur==='id'&&active.items.length)L=null;   // v402: on the ID step every tip sits together under (or beside) the card
+  let R2=null;
   const cols=[L,R].filter(Boolean);
   if(R&&cur==='id'){
-   let ox=R.x+R.w/2,park=false;
-   // short (laptop) screens: no room to stack the ID card above the tips — park it in the free space beside the tip column instead
-   try{const cw=((obj&&obj.offsetWidth)||330)*(parseFloat(obj&&obj.style.zoom)||1);const fwr=((obj&&obj.querySelector('#id-flip-wrap'))||obj).getBoundingClientRect();const need=fwr.bottom+56+active.items.reduce((t,it)=>t+(it.card.offsetHeight||150)+12,0)+60;if((innerHeight<800||need>bottom)&&innerWidth-(R.x+R.w)-24>=cw+24){ox=R.x+R.w+24+cw/2;park=true;}}catch(e){}
+   // v402: the ID card never moves in pro tips — it sits in its resting spot from the start. The tips go straight below it (line pointing up); on short screens they sit beside it instead.
+   let park=false;
+   try{const fwr=((obj&&obj.querySelector('#id-flip-wrap'))||obj).getBoundingClientRect();
+    if(fwr.width>50&&!document.body.classList.contains('adv-center')){
+     const need=fwr.bottom+46+active.items.reduce((t,it)=>t+(it.card.offsetHeight||150)+10,0)+(active.go.offsetHeight||40);
+     const nx=Math.max(fwr.right,obj.getBoundingClientRect().right)+28,nw=Math.min(maxW,innerWidth-nx-16);
+     if(need>bottom&&nw>=200){
+      // short screens: the ID's own tip sits beside the card; "No ID on hand?" tucks in right under the card, so its line to the iPad stays short
+      R2={side:'R',w:nw,x:nx,list:[]};R.x=fwr.left;R.w=Math.min(maxW,innerWidth-fwr.left-16);park=true;}
+     else{R.x=Math.max(R.x,Math.min(fwr.left,innerWidth-16-R.w));}   // tips line up under the card
+    }}catch(e){}
+   if(R2)cols.push(R2);
    document.body.classList.toggle('tips-park',park);
-   document.documentElement.style.setProperty('--adv-ox',Math.round(ox/((obj&&parseFloat(obj.style.zoom))||1))+'px');}
+   if(document.body.classList.contains('adv-center'))document.documentElement.style.setProperty('--adv-ox',Math.round((R.x+R.w/2)/((obj&&parseFloat(obj.style.zoom))||1))+'px');}
   const items=active.items;
   items.forEach(it=>{it.tr=unionRect(visEls(it.sel));});
   const mid=(ipr.left+ipr.right)/2;
   items.forEach(it=>{
+   if(R2){(it.tr&&it.tr.cx>ipr.right?R2:R).list.push(it);return;}
    if(cols.length===1){cols[0].list.push(it);return;}
    (((it.tr?it.tr.cx:mid)<mid)?L:R).list.push(it);
   });
@@ -8439,8 +8518,8 @@ function stdCenter(){
   }
   // props beside the iPad (ID card, debit card...) are never covered
   const blockers=[];
-  const addB=el=>{if(!el)return;const r=el.getBoundingClientRect();if(r.width>4&&r.height>4)blockers.push({l:r.left,t:r.top,r:r.right,b:r.bottom});};
-  if(obj&&obj.classList.contains('on')){addB(obj);obj.querySelectorAll('.id-flip-wrap,.id,.dc,.cap,.pat-arm-back,.pat-thumb-front').forEach(addB);}
+  const addB=el=>{if(!el)return;const r=el.getBoundingClientRect();if(r.top>=innerHeight||r.bottom<=0||r.left>=innerWidth||r.right<=0)return;const cs=getComputedStyle(el);if(cs.visibility==='hidden'||parseFloat(cs.opacity)<0.05)return;if(r.width>4&&r.height>4)blockers.push({l:r.left,t:r.top,r:r.right,b:r.bottom});};
+  if(obj&&obj.classList.contains('on')){addB(obj);obj.querySelectorAll(cur==='id'?'.id-flip-wrap':'.id-flip-wrap,.id,.dc,.cap,.pat-arm-back,.pat-thumb-front').forEach(addB);}
   const pb=document.getElementById('phone-box');if(pb&&pb.classList.contains('on'))addB(pb);
   const place=()=>{
    let ok=true;
@@ -8451,7 +8530,7 @@ function stdCenter(){
     let y=top0;
     col.list.forEach(it=>{
      let t=Math.max(it.tr?it.tr.cy-it.h/2:y,y),moved=true,guard=0;
-     while(moved&&guard++<8){moved=false;for(const b of bl){if(t<b.b+10&&t+it.h>b.t-10){t=b.b+(cur==='id'?56:12);moved=true;}}}
+     while(moved&&guard++<8){moved=false;for(const b of bl){if(t<b.b+10&&t+it.h>b.t-10){t=b.b+(cur==='id'?46:12);moved=true;}}}
      it.top=t;y=t+it.h+12;
     });
    });
@@ -8857,8 +8936,19 @@ function stdCenter(){
 /* the ID / debit card scene: once Scan Card (or the card tile) is tapped, the hand leaves, the iPad slides left, and only then do the patient's arm and the talk track appear */
 (function(){
  const B=document.body;
- const ready=()=>!(window.__ptrBusy&&window.__ptrBusy())&&!B.classList.contains('adv-center')&&Date.now()>(window.__glideUntil||0)+10&&!(window.__advBlock&&window.__advBlock());
+ const ready=()=>!(window.__ptrBusy&&window.__ptrBusy())&&!B.classList.contains('adv-center')&&!B.classList.contains('adv-tips-on')&&Date.now()>(window.__glideUntil||0)+10&&!(window.__advBlock&&window.__advBlock());
  let iv=null;window.__idWait=false;
+ // the hand places the card — exactly once per visit to the step (pro tips close calls this too, so it never depends on a timer that may have been throttled)
+ window.__idHandIn=function(o){
+  o=o||document.getElementById('obj');if(!o||cur!=='id'&&cur!=='ds')return;
+  if(Date.now()<(window.__idHoldUntil||0))return;
+  if(Date.now()-(window.__idHandAt||0)<900)return;window.__idHandAt=Date.now();
+  clearInterval(iv);window.__idWait=false;B.classList.remove('id-wait');window.__idBusyUntil=Date.now()+1850;
+  o.style.visibility='';
+  try{if(window.__idPlaceNow)window.__idPlaceNow();}catch(e){}
+  o.classList.remove('hand-in');void o.offsetWidth;o.classList.add('hand-in');
+  o.querySelectorAll('.pat-arm-back,.pat-thumb-front').forEach(a=>{a.style.animation='none';void a.offsetWidth;a.style.animation='';});   // the arm hands the card over now, not while the iPad was still moving
+ };
  const _sh=show;
  show=function(id){
   const pre=(id==='id'||id==='ds')&&S.device!=='mobile';
@@ -8873,11 +8963,9 @@ function stdCenter(){
      const t0=Date.now(),mine=id;clearInterval(iv);
      iv=setInterval(()=>{
       if(cur!==mine){clearInterval(iv);window.__idWait=false;B.classList.remove('id-wait');o.style.visibility='';return;}
-      if(ready()||Date.now()-t0>(S.adv?25000:4500)){
+      if(ready()||(Date.now()-t0>(S.adv?25000:4500)&&!(window.__advBlock&&window.__advBlock()))){
        clearInterval(iv);window.__idWait=false;B.classList.remove('id-wait');window.__idBusyUntil=Date.now()+1850;
-       o.style.visibility='';if(window.__idTipCard){window.__idTipCard=false;return;}   // pro tips already had the card on show — it glides to its resting spot instead of being handed over again
-       void o.offsetWidth;o.classList.add('hand-in');
-       o.querySelectorAll('.pat-arm-back,.pat-thumb-front').forEach(a=>{a.style.animation='none';void a.offsetWidth;a.style.animation='';});   // the arm hands the card over now, not while the iPad was still moving
+       window.__idHandIn(o);
       }
      },50);
     }else{window.__idWait=false;B.classList.remove('id-wait');}
@@ -8887,7 +8975,7 @@ function stdCenter(){
  };
  const _tid=typeIdScreenTalk;
  typeIdScreenTalk=function(){
-  if(window.__idWait&&cur==='id'){const a=arguments;clearTimeout(window.__idTT);window.__idTT=setTimeout(()=>{if(cur==='id')typeIdScreenTalk.apply(null,a);},80);return;}
+  if(cur==='id'&&S.device!=='mobile'&&(window.__idWait||(()=>{const t=document.getElementById('id-screen-talk');if(!t)return false;const c=getComputedStyle(t);return c.visibility==='hidden'||parseFloat(c.opacity)<0.95;})())){const a=arguments;clearTimeout(window.__idTT);window.__idTT=setTimeout(()=>{if(cur==='id')typeIdScreenTalk.apply(null,a);},80);return;}
   return _tid.apply(this,arguments);
  };
 })();
@@ -9083,16 +9171,16 @@ function stdCenter(){
 /* v396: ID-step talk bubble — measured once from the resting card (never from a dragged iPad/card), hidden until that spot is known, and kept still while anything is dragged */
 (function(){
  let prev=null,sig='';
- function place(){
+ function place(now){
   const B=document.body,t=document.getElementById('id-screen-talk');
   if(!t)return;
   if(B.getAttribute('data-step')!=='id'||!B.classList.contains('dev-desktop')){if(t.dataset.placed){delete t.dataset.placed;}prev=null;sig='';return;}
   const o=document.getElementById('obj'),ipEl=document.querySelector('.ipad');
   if(!o||!ipEl||getComputedStyle(o).display==='none')return;
-  if(B.classList.contains('id-wait'))return;
+  if(!now&&B.classList.contains('id-wait'))return;
   let r=null;for(const c of o.querySelectorAll('#id-flip-wrap,.dc,.id')){const q=c.getBoundingClientRect();if(q.width>50&&q.height>50){r=q;break;}}
   if(!r)return;
-  try{if(o.getAnimations({subtree:true}).some(a=>(a.playState==='running'||a.playState==='pending')&&a.effect&&isFinite(a.effect.getComputedTiming().iterations)))return;}catch(e){}   // card still being handed over
+  if(!now)try{if(o.getAnimations({subtree:true}).some(a=>(a.playState==='running'||a.playState==='pending')&&a.effect&&isFinite(a.effect.getComputedTiming().iterations)))return;}catch(e){}   // card still being handed over
   if(r.top<0||r.bottom>innerHeight)return;
   const moving=(typeof ix!=='undefined'&&(Math.abs(ix)>1||Math.abs(iy)>1))||o.classList.contains('id-dragging')||(typeof dg!=='undefined'&&dg);
   if(t.dataset.placed&&moving)return;                     // locked while anything is being dragged
@@ -9101,7 +9189,7 @@ function stdCenter(){
   prev=cur0;
   const s2=innerWidth+'x'+innerHeight+'/'+Math.round(r.left/12)+'/'+Math.round(r.bottom/12);
   if(t.dataset.placed&&s2===sig)return;
-  if(!stable||moving)return;                              // wait until the hand-over animation has settled
+  if((!stable&&!now)||moving)return;                              // wait until the hand-over animation has settled
   const ir=ipEl.getBoundingClientRect();
   const z=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bk'))||1;
   const w=(t.offsetWidth||400)*z;
@@ -9112,6 +9200,7 @@ function stdCenter(){
   t.dataset.placed='1';sig=s2;
  }
  setInterval(place,70);
+ window.__idPlaceNow=()=>{try{place(true);}catch(e){}};   // the bubble goes to its spot the moment the hand starts, so the talk track starts with it (like the debit step)
 })();
 
 /* v395: the talk box is position:fixed inside the (zoomed on big screens) side column — convert its viewport px to the column's zoomed units */
@@ -9151,31 +9240,21 @@ function __objBottom(r){
    const settled=prev&&Math.abs(prev.left-r.left)<1.5&&Math.abs(prev.top-r.top)<1.5&&r.width>50;
    prev={left:r.left,top:r.top};
    if(!tipT0)tipT0=Date.now();
-   if(o.style.visibility==='hidden'&&settled&&document.querySelector('#adv-list .adv-card')&&(B.classList.contains('tips-park')||Date.now()-tipT0>900))o.style.visibility='visible';   // only shown once it is in its tips position
-   if(o.style.visibility==='visible'){window.__idTipCard=true;tipRect={left:r.left,top:r.top};}
+   if(o.style.visibility==='hidden'&&settled&&document.querySelector('#adv-list .adv-card')&&(B.classList.contains('tips-park')||Date.now()-tipT0>500))o.style.visibility='visible';   // only shown once it is in its tips position
   }else{
    prev=null;tipT0=0;
    if(fw&&fw.dataset.tipBack){delete fw.dataset.tipBack;if(!S.idFlipped)fw.classList.remove('show-back');}
-   if(typeof cur!=='undefined'&&cur!=='id'){window.__idTipCard=false;tipRect=null;}
   }
  },50);
- // tips closing: slide the card from where it was to its resting position (no re-entry from the bottom)
+ // tips closing: the card steps out and the hand places it once, exactly like the normal flow (front side up)
  new MutationObserver(()=>{
   const on=tipsOnId();
-  if(wasOn&&!on&&tipRect&&typeof cur!=='undefined'&&cur==='id'){
-   const o=document.getElementById('obj');
-   if(o){
-    const z=parseFloat(o.style.zoom)||1;
-    o.style.transition='none';o.style.translate='none';
-    const nr=cardEl().getBoundingClientRect();
-    const dx=(tipRect.left-nr.left)/z,dy=(tipRect.top-nr.top)/z;
-    if(Math.abs(dx)+Math.abs(dy)>2){
-     o.style.translate=dx+'px '+dy+'px';void o.offsetWidth;
-     o.style.transition='translate .85s cubic-bezier(.25,.8,.25,1)';o.style.translate='0px 0px';
-     setTimeout(()=>{o.style.transition='';o.style.translate='';},950);
-    }else{o.style.transition='';o.style.translate='';}
-   }
-   tipRect=null;
+  if(wasOn&&!on&&typeof cur!=='undefined'&&cur==='id'){
+   const o=document.getElementById('obj'),fw=document.getElementById('id-flip-wrap');
+   if(fw&&fw.dataset.tipBack){delete fw.dataset.tipBack;if(!S.idFlipped)fw.classList.remove('show-back');}
+   if(o){o.style.visibility='hidden';o.style.translate='';o.style.transition='';}   // steps out while the overlay fades, then the hand places it (front side up)
+   window.__idWait=true;B.classList.add('id-wait');window.__idHoldUntil=Date.now()+320;
+   clearTimeout(window.__idHT);window.__idHT=setTimeout(()=>{if(typeof cur!=='undefined'&&cur==='id'&&!B.classList.contains('adv-tips-on'))window.__idHandIn(o);},330);
   }
   wasOn=on;
  }).observe(B,{attributes:true,attributeFilter:['class']});
