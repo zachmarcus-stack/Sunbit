@@ -380,8 +380,6 @@ body .auto-ctl.idle-spot,
  transform:translateY(-1px) scale(1.03);
 }
 .st.dn{color:#2fd37a;border-color:rgba(47,211,122,.35)}
-.cheer-xp{display:block;width:100%;height:5px;background:rgba(255,255,255,.16);border-radius:999px;margin-top:6px;overflow:hidden}
-.cheer-xp i{display:block;height:100%;background:linear-gradient(90deg,#2fd37a,#fbbf12);border-radius:999px;transition:width .45s ease}
 
 /* control bar */
 .ctl{display:flex;gap:8px 14px;justify-content:center;align-items:center;flex-wrap:wrap;padding:10px 16px 0;font-size:12px;color:var(--mut);position:relative;z-index:30}
@@ -414,8 +412,7 @@ body.dev-desktop .ctl{
  font-size:11px;
 }
 body.dev-desktop .ctl button,
-body.dev-desktop .ctl .key,
-body.dev-desktop .ctl .sb-pill{
+body.dev-desktop .ctl .key{
  padding:4px 9px;
  font-size:11px;
  white-space:nowrap;
@@ -529,8 +526,7 @@ body.dev-mobile .ctl{
  border-radius:18px;
 }
 body.dev-mobile .ctl button,
-body.dev-mobile .ctl .key,
-body.dev-mobile .ctl .sb-pill{
+body.dev-mobile .ctl .key{
  padding:5px 10px;
  font-size:11px;
 }
@@ -659,14 +655,6 @@ body.dev-mobile .sb-wrap:not(.on){
  backface-visibility:hidden;
  z-index:245;
 }
-body.dev-mobile .sb-wrap:not(.on) .sb-row{
- position:absolute;
- right:-224px;
- top:-8px;
- transform:scale(.72) rotate(-10deg);
- transform-origin:top left;
- pointer-events:auto;
-}
 body.dev-mobile.mob-scrolled .sb-wrap:not(.on){
  transform:translate3d(135%,0,0) !important;
  opacity:0;
@@ -701,13 +689,6 @@ body.dev-mobile:not(.mob-scrolled) .sb-wrap:not(.on).needs-click .phone-lbl,
 body.dev-mobile:not(.mob-scrolled) .sb-wrap:not(.on).glow-pulse .phone-lbl{
  animation:idlePulse 1.1s ease-in-out infinite, phoneBuzzShake 2.6s ease-in-out infinite;
  box-shadow:0 0 0 2.5px rgba(255,255,255,.92),0 8px 24px rgba(39,195,243,.8);
-}
-body.dev-mobile #sb-vid-btn{display:none !important}
-body.dev-mobile .sb-quip{
- width:236px;
- font-size:10.5px;
- padding:7px 10px;
- margin-bottom:6px;
 }
 @media (min-width:1160px){
  body:not(.dev-desktop):not(.dev-mobile) .stage:not(.has-table) .side{
@@ -823,10 +804,6 @@ h1{font-size:31px;line-height:36px;font-weight:900;margin:40px 0 16px;color:#173
 .in:focus{border-color:#27c3f3;box-shadow:0 0 0 3px rgba(39,195,243,.18)}.in[readonly]{background:#fff}
 .lk{color:#27b0dd;font-weight:700;cursor:pointer}
 .bl{filter:blur(3.5px);user-select:none}
-
-
-/* Role Mode Selector Cards & Animated Auto-Patient Cursor */
-.role-opts{display:flex;flex-direction:column;gap:10px}
 .role-opt{
  display:flex;align-items:center;gap:12px;
  border:2px solid #d5dfef;border-radius:14px;padding:12px 14px;
@@ -838,31 +815,13 @@ h1{font-size:31px;line-height:36px;font-weight:900;margin:40px 0 16px;color:#173
  border-color:#27c3f3;background:linear-gradient(135deg,#eef9ff,#f7fcff);
  box-shadow:0 8px 22px rgba(39,195,243,.22),0 0 0 1px #27c3f3 inset;
 }
-.role-opt .ro-ic{
- width:44px;height:44px;border-radius:12px;flex:none;
- background:linear-gradient(135deg,#17305a,#254b8c);color:#fff;
- display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;
-}
-.role-opt.on .ro-ic{background:linear-gradient(135deg,#ffd043,#fbbf12);color:#132447}
 .role-opt b{display:block;font-size:14px;font-weight:900;color:#17305a;margin-bottom:2px}
 .role-opt small{display:block;font-size:11.5px;line-height:1.35;color:#546484;font-weight:600}
-
-
-.auto-ring{
- outline:3px solid #fbbf12 !important;
- outline-offset:2px;
- box-shadow:0 0 0 6px rgba(251,191,18,.32) !important;
- transition:box-shadow .2s ease;
-}
 
 
 
 .ipad-col{
  display:flex;flex-direction:column;align-items:center;flex:none;z-index:20;
-}
-@keyframes autoBarIn{
- from{opacity:0;transform:scale(.92)}
- to{opacity:1;transform:scale(1)}
 }
 
 
@@ -1255,20 +1214,6 @@ body.ty-focus-pat .sb-wrap:not(.on){z-index:18 !important;pointer-events:none}
 .side:has(#co2.on) .tips{padding:10px 14px;font-size:11.5px;line-height:1.36}
 .side:has(#co2.on) .tips b.th{margin-bottom:5px;font-size:10.5px}
 .side:has(#co2.on) .tips li{margin-bottom:4px}
-@keyframes stepBeaconGlow{
- 0%,100%{
-  border-color:#38bdf8;
-  box-shadow:0 12px 30px rgba(5,12,30,.36),0 0 0 2px rgba(56,189,248,.28),0 0 22px rgba(39,195,243,.38);
- }
- 50%{
-  border-color:#fbbf12;
-  box-shadow:0 14px 34px rgba(5,12,30,.42),0 0 0 4px rgba(251,191,18,.35),0 0 32px rgba(251,191,18,.58);
- }
-}
-@keyframes stepTagPulse{
- 0%,100%{transform:scale(1);box-shadow:0 0 0 2px rgba(255,255,255,.85),0 4px 14px rgba(13,28,59,.35)}
- 50%{transform:scale(1.04);box-shadow:0 0 0 3px #fff,0 0 18px rgba(255,255,255,.75)}
-}
 .step-focus-hdr{
  width:calc(100% - 16px);margin-left:16px;
  background:linear-gradient(135deg,rgba(12,26,58,.92),rgba(20,44,92,.88));
@@ -1339,9 +1284,6 @@ body.ty-focus-pat .sb-wrap:not(.on){z-index:18 !important;pointer-events:none}
  box-shadow:0 0 0 3px rgba(47,211,122,.42),0 0 18px rgba(47,211,122,.75);
  transform:scale(1.08);
 }
-.side.has-phone{gap:10px}
-.side.has-phone .co{padding:12px 16px;font-size:16.5px;line-height:1.22}
-.side.has-phone .co small{font-size:12px;margin-top:4px;line-height:1.35}
 .co{
  position:relative;
  width:calc(100% - 16px);
@@ -1396,23 +1338,16 @@ body.ty-focus-pat .sb-wrap:not(.on){z-index:18 !important;pointer-events:none}
  background:#e0f2fe !important;
  color:#07234d !important;
 }
-@keyframes vbPop{0%{opacity:0;transform:translateX(-16px) scale(.86)}100%{opacity:1;transform:translateX(0) scale(1)}}
-@keyframes vbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .co.voice .tw-txt{
  display:block;margin-top:6px;padding:8px 11px;border-radius:10px;
  background:rgba(255,255,255,.38);
  font-size:13.5px !important;font-weight:900 !important;color:#0f2042 !important;line-height:1.35 !important;
 }
-@keyframes vbPop{0%{opacity:0;transform:translateX(-16px) scale(.86)}100%{opacity:1;transform:translateX(0) scale(1)}}
-@keyframes vbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .vb-wave{display:inline-flex;align-items:center;gap:3px;margin-right:7px;vertical-align:middle}
 .vb-wave i{width:3px;height:10px;border-radius:2px;background:#132447;display:inline-block;animation:vbEq 1s ease-in-out infinite}
 .vb-wave i:nth-child(2){animation-delay:.18s;height:14px}
 .vb-wave i:nth-child(3){animation-delay:.36s;height:8px}
 @keyframes vbEq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1.15)}}
-.vb-quote{background:rgba(255,255,255,.38);border-radius:10px;padding:9px 11px;margin:6px 0;font-size:13.5px;font-weight:900;line-height:1.32;color:#0f2042;animation:vbLine .45s ease both;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.vb-quote:nth-of-type(2){animation-delay:.22s}
-@keyframes vbLine{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 
 .tips{
  width:calc(100% - 16px);
@@ -1476,7 +1411,6 @@ body.dev-desktop .em-card{max-height:calc(100vh - 355px);min-height:220px}
 .phone-lbl .ph-chev{font-size:10px;opacity:.85;margin-left:2px;transition:transform .32s ease}
 .phone-box.on .phone-lbl .ph-chev,.sb-wrap.on .phone-lbl .ph-chev{transform:rotate(180deg)}
 .phone-lbl.pat{background:linear-gradient(135deg,#ffd043,#fbbf12);color:#132447;border:1.5px solid #fff3b0}
-.phone-lbl.usr{background:linear-gradient(135deg,#33ccf8,#1ab6e8);color:#091f5b;border:1.5px solid #bdf0ff}
 .phone-box{
  position:fixed;bottom:4px;left:16px;right:auto;z-index:18;
  display:flex;flex-direction:column;align-items:center;
@@ -1521,9 +1455,6 @@ body.dev-desktop .em-card{max-height:calc(100vh - 355px);min-height:220px}
  color:#fff;
 }
 .ios-home.on{display:flex;animation:pvIn .26s ease}
-.ios-home.sb-bg{
- background:radial-gradient(circle at 82% 20%,#ff962b 0%,transparent 48%),radial-gradient(circle at 18% 82%,#27c3f3 0%,transparent 52%),linear-gradient(160deg,#081d54,#113285 55%,#07163d);
-}
 .ios-clock{text-align:center;margin-top:8px}
 .ios-clock b{display:block;font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1}
 .ios-clock small{font-size:10px;opacity:.85;font-weight:600}
@@ -1559,8 +1490,6 @@ body.dev-desktop .em-card{max-height:calc(100vh - 355px);min-height:220px}
  cursor:pointer;flex:none;transition:background .15s;
 }
 .ios-home-bar:hover{background:rgba(15,23,42,.55)}
-.sb-view{display:none;flex-direction:column;height:100%;width:100%}
-.sb-view.on{display:flex;animation:pvIn .26s ease}
 @keyframes up{from{transform:translateY(56px);opacity:0}to{transform:translateY(0);opacity:1}}
 .pscr{width:100%;height:100%;border-radius:28px;background:#fff;overflow:hidden;position:relative;color:#111;font-family:system-ui,-apple-system,sans-serif;font-size:12.5px}
 .pscr:before{content:"";position:absolute;top:0;left:50%;width:104px;height:18px;background:#0b0d12;border-radius:0 0 12px 12px;transform:translateX(-50%);z-index:3}
@@ -1615,49 +1544,6 @@ body.dev-desktop .em-card{max-height:calc(100vh - 355px);min-height:220px}
 }
 .ipad.thud{animation:ipadThud .32s ease .85s}
 
-
-/* Sunbeast Merchant Rewards Pill & Circular +50 / +400 Pts Badge */
-.sb-pill{
- display:inline-flex;align-items:center;gap:6px;
- background:linear-gradient(135deg,#091f5b,#133487);
- border:1.5px solid #ff9729;color:#fff;
- padding:5px 12px;border-radius:20px;font-weight:800;font-size:12px;
- box-shadow:0 4px 14px rgba(9,31,91,.35);
- transition:background .35s ease,border-color .35s ease,box-shadow .35s ease;
-}
-.sb-pill.bump{box-shadow:0 0 18px rgba(255,151,41,.7)}
-.sb-pill b{color:#ff9f2e;font-weight:900}
-.sb-pill.bronze{
- background:linear-gradient(135deg,#df7d46,#b55320);
- border-color:#ffd8be;color:#fff;
- box-shadow:0 6px 22px rgba(217,107,39,.55);
-}
-.sb-pill.bronze b{color:#ffe8c2}
-
-.sb-pill{cursor:pointer}
-.sb-pop{
- position:fixed;z-index:296;pointer-events:none;
- width:142px;height:142px;border-radius:50%;
- background:#082061;
- box-shadow:0 18px 42px rgba(5,16,52,.52),0 0 0 3px rgba(255,255,255,.18) inset;
- display:none;flex-direction:column;align-items:center;justify-content:center;
- font-family:'Plus Jakarta Sans',Lato,sans-serif;
-}
-.sb-pop.on{display:flex}
-.sb-pop .sb-hrt{
- position:absolute;top:2px;right:2px;width:32px;height:32px;border-radius:50%;
- background:#ff962b;display:flex;align-items:center;justify-content:center;
- box-shadow:0 4px 10px rgba(0,0,0,.25);
-}
-.sb-pop .sb-lbl{color:#fff;font-size:14px;font-weight:900;letter-spacing:.2px;margin-top:4px;align-self:flex-start;padding-left:22px}
-.sb-pop .sb-num{color:#ff962b;font-size:34px;font-weight:900;line-height:1;letter-spacing:-1px}
-.sb-pop .sb-pts{color:#ff962b;font-size:17px;font-weight:900;line-height:1.05;align-self:flex-end;padding-right:22px}
-@keyframes sbPopIn{
- 0%{opacity:0;transform:scale(.25) rotate(-14deg)}
- 75%{opacity:1;transform:scale(1.08) rotate(3deg)}
- 100%{opacity:1;transform:scale(1) rotate(0deg)}
-}
-
 /* User / Merchant Sunbeast Phone docked slightly above bottom right, hover lifts a little, click lifts full */
 .sb-wrap{
  position:fixed;bottom:4px;left:230px;right:auto;z-index:18;
@@ -1670,169 +1556,6 @@ body.dev-desktop .em-card{max-height:calc(100vh - 355px);min-height:220px}
 .sb-wrap:hover,.sb-wrap:focus-within,.sb-wrap.on{z-index:261}
 .sb-wrap:not(.on):hover{transform:translateY(448px)}
 .sb-wrap.on{transform:translateY(0);cursor:default}
-.sb-wrap:not(.on) .sb-pscr{pointer-events:none}
-.sb-row{display:flex;flex-direction:column;align-items:center;gap:0}
-.sb-phone{
- position:relative;flex:none;
- width:242px;height:454px;border-radius:36px;padding:9px;
- background:linear-gradient(145deg,#232834,#0b0d12);
- box-shadow:0 24px 60px rgba(4,10,28,.62),0 0 0 2px rgba(39,195,243,.75);
- transition:box-shadow .28s ease;
-}
-.sb-wrap:not(.on):hover .sb-phone{box-shadow:0 28px 66px rgba(4,10,28,.75),0 0 0 2.5px #33ccf8,0 0 24px rgba(39,195,243,.35)}
-.sb-wrap.glow-pulse .sb-phone{
- animation:sbBlueGlowInOut 1.35s ease-in-out infinite !important;
-}
-@keyframes sbBlueGlowInOut{
- 0%,100%{box-shadow:0 24px 60px rgba(4,10,28,.62),0 0 0 2.5px rgba(39,195,243,.75),0 0 10px rgba(39,195,243,.28)}
- 50%{box-shadow:0 24px 64px rgba(4,10,28,.75),0 0 0 4.5px #38bdf8,0 0 34px rgba(39,195,243,.95),0 0 60px rgba(56,189,248,.6)}
-}
-.sb-quip{
- width:256px;
- background:linear-gradient(135deg,#082061,#143a99);
- border:2px solid #ff962b;color:#fff;
- border-radius:14px;padding:10px 12px;margin-bottom:9px;
- font-size:11px;font-weight:800;line-height:1.35;text-align:center;
- box-shadow:0 14px 32px rgba(4,10,28,.5);
- position:relative;display:none;
- animation:quipPop .4s cubic-bezier(.18,1.45,.32,1);
-}
-.sb-quip.on{display:block}
-/* Keep the Bronze Extra Cash quip visible right above the docked Sunbeast tab until activated */
-body.dev-desktop .sb-wrap:not(.on) .sb-quip.on{
- position:absolute;
- bottom:calc(100% + 8px);
- right:0;
- left:auto;
- margin-bottom:0;
- width:276px;
- transform:scale(1.08);
- transform-origin:bottom right;
-}
-body.dev-mobile .sb-wrap:not(.on) .sb-quip.on{
- position:absolute;
- right:0;
- top:calc(100% + 10px);
- bottom:auto;
- width:min(266px,calc(100vw - 20px));
- margin-bottom:0;
- transform:none;
- font-size:10.5px;
- padding:8px 11px;
- z-index:246;
-}
-body.dev-mobile .sb-wrap:not(.on) .sb-quip.on:after{
- left:auto;
- right:42px;
- top:-9px;
- bottom:auto;
- border-top:0;
- border-bottom:8px solid #ff962b;
-}
-.sb-quip:after{
- content:"";position:absolute;left:50%;bottom:-9px;margin-left:-8px;
- border:8px solid transparent;border-bottom:0;border-top-color:#ff962b;
-}
-.sb-quip b{color:#ff9f2e}
-@keyframes quipPop{from{opacity:0;transform:translateX(-10px) scale(.92)}to{opacity:1;transform:none}}
-.sb-phone.slam-hit{animation:sbPhoneSlam .52s cubic-bezier(.16,1.45,.32,1)}
-@keyframes sbPhoneSlam{
- 0%{transform:translate(0,0) scale(1) rotate(0deg)}
- 22%{transform:translate(14px,5px) scale(.96) rotate(3.2deg)}
- 52%{transform:translate(-5px,-4px) scale(1.035) rotate(-1.4deg)}
- 78%{transform:translate(2px,1px) scale(.995) rotate(.5deg)}
- 100%{transform:translate(0,0) scale(1) rotate(0deg)}
-}
-.sb-pscr{
- width:100%;height:100%;border-radius:28px;background:#f7f9fc;overflow:hidden;
- position:relative;display:flex;flex-direction:column;color:#0d2159;
-}
-.sb-pscr:before{
- content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
- width:104px;height:18px;background:#0b0d12;border-radius:0 0 12px 12px;z-index:5;
-}
-.sb-status{display:flex;justify-content:space-between;align-items:center;padding:6px 15px 2px;font-size:10px;font-weight:800;color:#111;position:relative;z-index:6}
-.sb-top{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 8px;background:#fff}
-.sb-brand{display:flex;align-items:center;gap:6px;font-weight:900;font-size:13px;font-style:italic;color:#0d2159;letter-spacing:-.3px}
-.sb-wallet{
- border:1px solid #dce3f0;border-radius:8px;padding:2px 8px;background:#fff;
- box-shadow:0 2px 6px rgba(13,33,89,.08);text-align:right;line-height:1.1;
-}
-.sb-wallet small{display:block;font-size:7px;font-weight:700;color:#5a6b8c}
-.sb-wallet b{font-size:10.5px;color:#0d2159}
-.sb-tier-card{
- margin:6px 12px;border-radius:12px;padding:11px 10px;color:#fff;text-align:center;
- background:linear-gradient(135deg,#4f6df5,#6f89ff 52%,#3d59d8);
- box-shadow:0 8px 18px rgba(61,89,216,.28);position:relative;overflow:hidden;
- transition:background .5s ease;
-}
-.sb-tier-card.bronze{background:linear-gradient(135deg,#b55320,#df7d46 52%,#9c4114)}
-.sb-tier-card h4{margin:0;font-size:12px;font-weight:900;letter-spacing:.6px;display:flex;align-items:center;justify-content:center;gap:5px}
-.sb-tier-card p{margin:4px 0 8px;font-size:9.5px;font-weight:700;opacity:.95}
-.sb-pills{display:flex;gap:6px;justify-content:center}
-.sb-pills span{background:rgba(255,255,255,.22);border-radius:999px;padding:3px 8px;font-size:8.5px;font-weight:800}
-.sb-main{background:#fff;margin:6px 10px;border-radius:14px;padding:12px 10px 10px;text-align:center;box-shadow:0 4px 14px rgba(13,33,89,.06)}
-.sb-big-pts{font-size:24px;font-weight:900;color:#0d2159;letter-spacing:-.5px;transition:transform .25s ease,color .25s ease}
-.sb-big-pts.flash{color:#ff8a14;transform:scale(1.14)}
-.sb-away{font-size:10.5px;font-weight:800;color:#17305a;margin:3px 0 12px}
-.sb-track-wrap{position:relative;padding:10px 6px 2px}
-.sb-track{height:10px;border-radius:999px;background:#e4e9f2;position:relative;overflow:hidden}
-.sb-fill{
- height:100%;width:84%;border-radius:999px;
- background:linear-gradient(90deg,#4f6df5,#d96b27,#8d99ae);
- transition:width .85s cubic-bezier(.22,1,.36,1);
-}
-.sb-nodes{display:flex;justify-content:space-between;align-items:center;margin-top:-16px;position:relative;z-index:2}
-.sb-nd{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7.5px;font-weight:900;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.22)}
-.sb-nd.go{background:#526ef7}
-.sb-nd.m1{background:#d96b27}
-.sb-nd.m2{background:#9aa5b8}
-.sb-nd.m1{background:#d96b27;transition:transform .4s ease}
-.sb-nd.m1.unlocked{transform:scale(1.22);box-shadow:0 0 14px rgba(217,107,39,.85)}
-.sb-nd.m3{background:#f7b928;transition:transform .4s ease}
-.sb-nd.m3.unlocked{transform:scale(1.22);box-shadow:0 0 14px rgba(247,185,40,.85)}
-.sb-ticks{display:flex;justify-content:space-between;font-size:7.5px;font-weight:700;color:#6c7a96;margin-top:3px}
-.sb-round{font-size:9px;color:#4a5878;margin-top:9px;padding-top:7px;border-top:1px solid #eef2f8}
-.sb-links{display:flex;justify-content:space-around;font-size:8.5px;font-weight:800;color:#14368c;margin-top:8px}
-.sb-post{margin:6px auto 0;background:#fff;border:1px solid #e2e8f4;border-radius:999px;padding:5px 14px;font-size:9px;font-weight:800;color:#0d2159;box-shadow:0 3px 10px rgba(0,0,0,.06);display:inline-block}
-.sb-nav{margin-top:auto;background:#fff;border-top:1px solid #e6ebf5;display:flex;justify-content:space-around;padding:6px 4px 8px;font-size:8px;font-weight:800;color:#687796}
-.sb-nav span.on{color:#0d2159}
-.sb-tag{
- position:absolute;top:-28px;left:50%;transform:translateX(-50%);
- background:linear-gradient(135deg,#082061,#143a99);border:1.5px solid #ff962b;
- color:#fff;font-size:10.5px;font-weight:800;padding:3px 11px;border-radius:999px;
- white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.35);
-}
-/* Bronze Tier Unlocked Modal & Slide-to-Activate Extra Cash Pill */
-.sb-unlock-ov{
- position:absolute;inset:0;background:rgba(13,33,89,.48);backdrop-filter:blur(3px);
- display:none;align-items:center;justify-content:center;padding:28px 10px 24px;z-index:12;
-}
-.sb-unlock-ov.on{display:flex;animation:fadeIn .38s cubic-bezier(.22,1,.36,1) forwards}
-@keyframes sbUnlockPop{
- 0%{opacity:0;transform:translateY(48px) scale(.86)}
- 68%{opacity:1;transform:translateY(-4px) scale(1.02)}
- 100%{opacity:1;transform:translateY(0) scale(1)}
-}
-.sb-unlock-card{
- width:100%;height:auto;max-height:100%;background:#fff;border-radius:20px;padding:20px 14px 16px;
- border:2px solid #f4c7a8;
- box-shadow:0 18px 40px rgba(8,24,68,.38),0 0 0 1px rgba(255,255,255,.9) inset;
- display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
- position:relative;animation:sbUnlockPop .52s cubic-bezier(.16,1.18,.32,1) both;
- will-change:transform,opacity;
-}
-.sb-unlock-x{
- position:absolute;top:9px;right:11px;width:22px;height:22px;border-radius:50%;
- border:0;background:#f1f4fb;color:#5a6b8c;font:900 13px sans-serif;cursor:pointer;
- display:flex;align-items:center;justify-content:center;
-}
-.sb-unlock-x:hover{background:#e2e8f5;color:#0d2159}
-.sb-unlock-ttl{
- font-size:21px;line-height:1.15;font-weight:900;color:#c9632b;margin:4px 0 12px;letter-spacing:-.3px;
-}
-.sb-unlock-sub{font-size:11px;line-height:1.38;font-weight:800;color:#1d2b4f;margin:0 0 10px}
-.sb-unlock-desc{font-size:10.5px;line-height:1.38;font-weight:600;color:#334163;margin:0 0 10px}
 .sb-slide-track{
  width:100%;height:38px;border-radius:999px;padding:3px;
  background:linear-gradient(90deg,#a64b1e,#df7d46 52%,#b55320);
@@ -1841,11 +1564,6 @@ body.dev-mobile .sb-wrap:not(.on) .sb-quip.on:after{
  overflow:hidden;
 }
 .sb-slide-track.done{background:linear-gradient(90deg,#16a34a,#22c55e);box-shadow:0 6px 18px rgba(34,197,94,.4)}
-.sb-slide-txt{
- width:100%;text-align:center;padding-left:28px;padding-right:8px;
- font-size:9.5px;font-weight:900;color:#fff;letter-spacing:.1px;pointer-events:none;
- transition:opacity .2s ease;
-}
 .sb-slide-knob{
  position:absolute;left:3px;top:3px;width:32px;height:32px;border-radius:50%;
  background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.22);
@@ -1866,18 +1584,7 @@ body.dev-mobile .sb-wrap:not(.on) .sb-quip.on:after{
  62%{transform:translateX(0) rotate(-5deg)}
  67%{transform:translateX(0) rotate(0)}
 }
-.sb-slide-tip{
- display:inline-flex;align-items:center;gap:4px;margin:0 0 9px;padding:4px 10px;border-radius:999px;
- background:#fff5ee;border:1px solid #ecc0a3;color:#8c3c14;font-size:9px;font-weight:800;line-height:1.2;
- animation:sbTipBob 1.6s ease-in-out infinite;transition:opacity .25s ease;
-}
-.sb-slide-tip .ar{display:inline-block;animation:sbTipArrow 1s ease-in-out infinite}
-.sb-slide-tip.gone{opacity:0;visibility:hidden}
-@keyframes sbTipBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-@keyframes sbTipArrow{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
-@media (prefers-reduced-motion:reduce){.sb-slide-knob.nudge,.sb-slide-tip,.sb-slide-tip .ar{animation:none}}
-.sb-unlock-end{font-size:9px;font-weight:700;color:#334163;margin-top:13px}
-.sb-unlock-opt{font-size:8px;color:#6c7a96;margin-top:6px;line-height:1.3}
+@media (prefers-reduced-motion:reduce){.sb-slide-knob.nudge{animation:none}}
 
 
 /* === Enterprise Visual & Layout Refinements === */
@@ -1897,35 +1604,8 @@ body.dev-desktop .ctl{
  margin:8px auto 0;
  padding:5px 12px;
 }
-.ctl .ctl-sep{
- width:1px;height:16px;background:var(--panel-border);display:inline-block;margin:0 2px;
-}
 .svg-ic{
  width:14px;height:14px;display:inline-block;vertical-align:-2px;flex:none;
-}
-.svg-ic-lg{
- width:22px;height:22px;display:inline-block;flex:none;
-}
-
-/* Quick-scan simulate button beside tabletop card for trackpad / live presenters */
-.sim-scan-btn{
- margin-top:10px;
- width:100%;
- height:38px;
- border-radius:10px;
- border:1.5px solid rgba(47,211,122,.55);
- background:linear-gradient(135deg,#0f2954,#173b7a);
- color:#ecfdf5;
- font:800 12.5px 'Plus Jakarta Sans',Lato,sans-serif;
- display:inline-flex;align-items:center;justify-content:center;gap:8px;
- cursor:pointer;
- box-shadow:0 8px 20px rgba(5,12,30,.35);
- transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
-}
-.sim-scan-btn:hover{
- transform:translateY(-1px);
- border-color:#2fd37a;
- box-shadow:0 10px 24px rgba(47,211,122,.28);
 }
 /* Executive Session Summary Card on Completion Screen */
 .exec-summary{
@@ -1958,18 +1638,6 @@ body.dev-desktop .ctl{
  font-size:10px;font-weight:800;padding:2.5px 8px;border-radius:999px;
  background:#dcfce7;color:#166534;border:1px solid #86efac;
 }
-.exec-grid{
- display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;
-}
-.exec-stat{
- background:#f8faff;border:1px solid #e2e8f4;border-radius:10px;padding:7px 4px;
-}
-.exec-stat small{
- display:block;font-size:9px;font-weight:700;color:#5a6b8c;margin-bottom:2px;text-transform:uppercase;letter-spacing:.3px;
-}
-.exec-stat b{
- font-size:13.5px;font-weight:900;color:#0d2159;
-}
 .exec-foot{
  margin-top:9px;font-size:10.5px;font-weight:700;color:#4a5878;text-align:center;
 }
@@ -1977,54 +1645,6 @@ body.dev-desktop .ctl{
 .phone-lbl{
  backdrop-filter:blur(10px);
  letter-spacing:.25px;
-}
-.phone-lbl .ph-dot{
- width:7px;height:7px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 2px rgba(255,255,255,.7);flex:none;
-}
-
-
-
-.co .co-action-pill{
- display:inline-flex;align-items:center;gap:5px;
- margin-top:8px;padding:4px 10px;border-radius:8px;
- background:rgba(12,35,77,.08);
- border:1px solid rgba(12,35,77,.14);
- font-size:11.5px;font-weight:800;color:#0c234d;
-}
-#amt-handoff.confirming{
- background:linear-gradient(135deg,#fffbeb,#fef3c7);
- border-color:#f59e0b;
- color:#78350f;
- box-shadow:0 4px 14px rgba(245,158,11,.22);
- animation:amtConfirmPulse 1s ease-in-out infinite;
-}
-#amt-handoff .ah-ring{
- display:inline-flex;align-items:center;justify-content:center;
- min-width:28px;height:28px;padding:0 8px;border-radius:999px;
- background:#f59e0b;color:#fff;font-weight:900;font-size:14px;
-}
-@keyframes amtConfirmPulse{
- 0%,100%{box-shadow:0 4px 14px rgba(245,158,11,.2)}
- 50%{box-shadow:0 4px 18px rgba(245,158,11,.42)}
-}
-
-body.plans-center-full .ctl,
-body.plans-center-full .step-focus-hdr,
-body.plans-center-full .phone-box,
-body.plans-center-full .sb-wrap,
-body.plans-center-full .ipad-talk,
-body.plans-center-full .side {
- filter: blur(6px) brightness(.65) !important;
- opacity: .45 !important;
- pointer-events: none !important;
- transition: filter .3s ease, opacity .3s ease;
-}
-body.plans-center-full .ipad-col,
-body.plans-center-full #ipad,
-body.plans-center-full #s-plans {
- z-index: 275 !important;
- filter: none !important;
- opacity: 1 !important;
 }
 body.plans-see-spot .ctl,
 body.plans-see-spot .step-focus-hdr,
@@ -2103,18 +1723,9 @@ body.plans-see-spot #step-arrow {
 }
 
 
-body.plans-center-full #plans-blur-overlay,
+
 body.plans-see-spot #plans-blur-overlay {
  display: block !important;
-}
-body.plans-center-full .ipad-col,
-body.plans-center-full #ipad,
-body.plans-center-full #s-plans {
- position: relative;
- z-index: 275 !important;
- filter: none !important;
- -webkit-filter: none !important;
- opacity: 1 !important;
 }
 body.plans-see-spot .ipad-col,
 body.plans-see-spot #ipad,
@@ -2503,7 +2114,7 @@ body.adv-center[data-step="id"] #obj.on{top:31% !important}
 #m-promo #pr-x{font-size:26px !important;top:14px !important;right:18px !important;color:#1b2a4e !important}
 
 /* nothing on the iPad to click while the callouts are up */
-body.adv-tips-on #ipad-grab-hand,body.adv-prehide #ipad-grab-hand,body.adv-tips-on .grab-hand{opacity:0 !important;visibility:hidden !important;transition:none !important}
+body.adv-tips-on #ipad-grab-hand,body.adv-prehide #ipad-grab-hand{opacity:0 !important;visibility:hidden !important;transition:none !important}
 /* idle nudge toward "Got it" */
 #adv-hint{position:fixed;z-index:290;display:none;width:132px;text-align:center;pointer-events:none;font:800 12px/1.2 inherit;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 #adv-hint.on{display:block}
@@ -2653,7 +2264,6 @@ body.dev-desktop .ctl{position:fixed !important;top:10px !important;right:12px !
 body.dev-desktop .ctl button,body.dev-desktop .ctl .key{display:flex;align-items:center;justify-content:center;gap:5px;padding:0 12px !important;font-size:12.5px !important;line-height:1;min-width:0;white-space:nowrap;border-radius:999px}
 body.dev-desktop .ctl .key{border:1px solid var(--panel-border);background:rgba(255,255,255,.04);font-weight:700}
 body.dev-desktop .ctl .key>span{max-width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-body.dev-desktop .ctl .ctl-sep{display:none}
 body.dev-desktop .ctl .svg-ic{width:13px;height:13px}
 body.dev-desktop .step-focus-hdr{position:relative;box-sizing:border-box;width:var(--hdr-w,720px) !important;margin:10px 0 0 var(--hdr-l,16px) !important;height:var(--bar-h);justify-content:center;flex:none}
 body.dev-desktop #em-wrap{margin-top:30px}
@@ -2677,8 +2287,6 @@ body.ty-celebrate .ipad-col{z-index:9500 !important}
 body.ty-celebrate #ipad,body.ty-celebrate .ipad.spin-land{z-index:9500 !important}
 body.id-busy #ipad-grab-hand{visibility:hidden !important}
 body.id-busy #step-arrow{display:none !important}
-
-html body.dev-desktop #phone-box.ph-closing:not(.on):not(.x),html body #phone-box.ph-closing:not(.on):not(.x){transform:translateX(calc(-50% + 140px)) translateY(115vh) scale(.9) !important}
 
 /* v385: the stylesheet pins #obj's transform with !important, which silently blocked the rise-from-bottom; animate the individual translate/rotate/scale properties instead */
 body:not(.dev-mobile) #obj.hand-in{animation:armCardUpP .9s cubic-bezier(.18,1.12,.3,1) .12s both !important}
@@ -2809,7 +2417,7 @@ body.dev-desktop #em-wrap{zoom:var(--bk,1);width:calc((100% - 16px)/var(--bk,1))
 body.dev-desktop[data-step="ds"] #obj{margin-top:clamp(96px,calc(194px - max(0px,780px - 100vh)*.8),194px) !important}
 /* v398: aim highlight while dragging the ID / iPad (barcode on the ID back, number line on the debit card) */
 @keyframes aimPulse{0%,100%{box-shadow:0 0 0 4px rgba(39,195,243,.28),0 0 14px 3px rgba(39,195,243,.55)}50%{box-shadow:0 0 0 7px rgba(39,195,243,.18),0 0 26px 8px rgba(39,195,243,.8)}}
-body.id-aim #obj .id-back-face .pdf417,body.id-aim #obj .dc .xx{outline:3px solid #27c3f3;outline-offset:3px;border-radius:6px;animation:aimPulse 1s ease-in-out infinite}
+body.id-aim #obj .id-back-face .pdf417{outline:3px solid #27c3f3;outline-offset:3px;border-radius:6px;animation:aimPulse 1s ease-in-out infinite}
 body.dev-desktop #id-screen-talk.front-alert{width:400px !important;max-width:400px !important;box-sizing:border-box}
 
 /* ===== v399 ===== */
@@ -2817,7 +2425,7 @@ body.dev-desktop[data-step="ds"] #obj{margin-top:var(--ds-mt,194px) !important}
 /* stronger aim highlight on the ID barcode; every printed line lights up on the debit card */
 @keyframes aimPulse{0%,100%{box-shadow:0 0 0 5px rgba(39,195,243,.40),0 0 20px 6px rgba(39,195,243,.75)}50%{box-shadow:0 0 0 9px rgba(39,195,243,.28),0 0 38px 14px rgba(39,195,243,.95)}}
 body.id-aim #obj .id-back-face .pdf417{outline:4px solid #00d0ff !important;outline-offset:4px;border-radius:7px;animation:aimPulse .9s ease-in-out infinite;background-color:rgba(0,208,255,.12)}
-body.id-aim #obj .dc .yr,body.id-aim #obj .dc .xx,body.id-aim #obj .dc .xx2{outline:3px solid #00d0ff;outline-offset:3px;border-radius:6px;box-shadow:0 0 0 3px rgba(0,208,255,.28),0 0 14px 3px rgba(0,208,255,.7);animation:aimPulseS .9s ease-in-out infinite}
+body.id-aim #obj .dc .yr{outline:3px solid #00d0ff;outline-offset:3px;border-radius:6px;box-shadow:0 0 0 3px rgba(0,208,255,.28),0 0 14px 3px rgba(0,208,255,.7);animation:aimPulseS .9s ease-in-out infinite}
 @keyframes aimPulseS{0%,100%{box-shadow:0 0 0 3px rgba(0,208,255,.30),0 0 10px 2px rgba(0,208,255,.6)}50%{box-shadow:0 0 0 5px rgba(0,208,255,.20),0 0 20px 6px rgba(0,208,255,.95)}}
 /* the card-number and name lines are blurred, so their highlight is drawn on the card itself */
 body.id-aim #obj .dc::before{content:"";position:absolute;pointer-events:none;border:3px solid #00d0ff;border-radius:7px;box-shadow:0 0 0 3px rgba(0,208,255,.28),0 0 14px 3px rgba(0,208,255,.7);animation:aimPulseS .9s ease-in-out infinite;z-index:3}
@@ -3313,24 +2921,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
 const SVG_IC={'back': '<svg class="svg-ic" viewBox="0 0 20 20" fill="none"><path d="M12.5 4.5L7 10l5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>', 'restart': '<svg class="svg-ic" viewBox="0 0 20 20" fill="none"><path d="M4.5 10a5.5 5.5 0 1 1 1.6 3.9M4.5 14.5v-3.8h3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>', 'help': '<svg class="svg-ic" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.9"/><path d="M8.2 7.8a2 2 0 1 1 2.9 1.8c-.7.4-1.1.9-1.1 1.7v.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="10" cy="14.2" r="1" fill="currentColor"/></svg>', 'sun': '<svg class="svg-ic" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.9"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>', 'moon': '<svg class="svg-ic" viewBox="0 0 20 20" fill="none"><path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2a6.5 6.5 0 1 0 8.4 8.4z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>', 'sound': '<svg class="svg-ic" viewBox="0 0 20 20" fill="none"><path d="M4 8h3l4-3.5v11L7 12H4V8z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M14 7.5a3.5 3.5 0 0 1 0 5M16 5.5a6.2 6.2 0 0 1 0 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>', 'mute': '<svg class="svg-ic" viewBox="0 0 20 20" fill="none"><path d="M4 8h3l4-3.5v11L7 12H4V8z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M14 8l3.5 4M17.5 8L14 12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>', 'users': '<svg class="svg-ic" viewBox="0 0 20 20" fill="none"><circle cx="7.5" cy="7" r="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M3.2 15.5c.5-2.3 2.2-3.5 4.3-3.5s3.8 1.2 4.3 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="13.5" cy="7.8" r="2.1" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 12.2c1.6.2 3 1.2 3.5 3.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>', 'bot': '<svg class="svg-ic" viewBox="0 0 20 20" fill="none"><rect x="4" y="6" width="12" height="9" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M10 3v3M7.5 10.5h.01M12.5 10.5h.01M7.5 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>', 'desktop': '<svg class="svg-ic" viewBox="0 0 20 20" fill="none"><rect x="2.5" y="3.5" width="15" height="10.5" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 16.5h6M10 14v2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>', 'mobile': '<svg class="svg-ic" viewBox="0 0 20 20" fill="none"><rect x="5.5" y="2.5" width="9" height="15" rx="2" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="14.5" r=".8" fill="currentColor"/></svg>', 'phone': '<svg class="svg-ic" viewBox="0 0 20 20" fill="none"><rect x="5.5" y="2.5" width="9" height="15" rx="2" stroke="currentColor" stroke-width="1.9"/><path d="M8.8 4.8h2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>', 'award': '<svg class="svg-ic" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="8" r="4.5" stroke="currentColor" stroke-width="1.9"/><path d="M7.5 12l-1 5.5 3.5-2 3.5 2-1-5.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>', 'lock': '<svg class="svg-ic" viewBox="0 0 20 20" fill="none"><rect x="4.5" y="9" width="11" height="8" rx="2" stroke="currentColor" stroke-width="1.9"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>', 'unlock': '<svg class="svg-ic" viewBox="0 0 20 20" fill="none"><rect x="4.5" y="9" width="11" height="8" rx="2" stroke="currentColor" stroke-width="1.9"/><path d="M7 9V6.5a3 3 0 0 1 5.6-1.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>', 'check': '<svg class="svg-ic" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="#16a34a" stroke-width="2"/><path d="M6.8 10.2l2.1 2.1 4.4-4.6" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 let sessionStartMs=Date.now(),sbVidBlobUrl=null;
-function ensureIntroVidSrc(){
- const v=$('#sb-intro-vid');
- if(!v || v.src)return;
- v.src='sunbeast.mp4';
-}
-function triggerQuickScan(){
- if(!dragOn)return;
- const f=document.querySelector('.scr.on .frame');
- if(!f)return;
- f.classList.add('lock');
- const a=f.querySelector('.art'),k=+f.dataset.k||1;
- if(a){
-  a.style.display='block';
-  a.style.margin=(-a.offsetHeight/2)+'px 0 0 '+(-a.offsetWidth/2)+'px';
-  a.style.transform='scale('+k+')';
- }
- scanOk(f);
-}
+
+
 
 const BAR=nb=>'<div class="bar"><span class="bk"'+(nb?' style="visibility:hidden"':'')+'>‹ Back</span><span class="logo"><svg class="sun-ring" width="28" height="28" viewBox="-12 -12 24 24" aria-hidden="true" style="flex:none"><g><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(15)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(45)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(75)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(105)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(135)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(165)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(195)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(225)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#3555e0" stroke="#3555e0" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(255)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(285)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(315)"/><path d="M-2.07,-10.80 L2.07,-10.80 L0.50,-4.97 L-0.50,-4.97 Z" fill="#ff9d4f" stroke="#ff9d4f" stroke-width="0.5" stroke-linejoin="round" transform="translate(0 0) rotate(345)"/></g></svg>Sunbit</span><span class="bar-r"><span class="mn" title="Menu">☰</span></span></div>';
 $$('.scr[data-bar]').forEach(e=>e.insertAdjacentHTML('afterbegin',BAR(e.dataset.bar==='nb')));
@@ -3401,7 +2993,7 @@ function sfxApplause(){
   src.start();
  }catch(e){}
 }
-function encourage(){}
+
 function sfxTalk(pitch=640){
  if(!sfxOn)return;
  const jitter=(Math.random()-0.5)*140;
@@ -3523,64 +3115,43 @@ function sfxPointsLand(){
 }
 let sbQuipIv=null;
 const BRONZE_SHORT_QUIP='🦁 <b>+400 pts</b> · <b>Bronze</b> unlocked! Tap to activate Extra Cash.';
-const BRONZE_QUIP='🦁 You earned <b>+400 points</b> and unlocked <b>Bronze</b>! Your <b>$10 tier bonus</b> is added automatically—and activate the <b>Extra Cash mode</b> when you get to new tiers to start earning per purchase (<b>$7/purchase</b> at Bronze)!';
-function setSbQuip(htmlText,autoHideMs=0){
- const q=$('#sb-quip');if(!q)return;
- clearTimeout(q._hideT);
- if(!htmlText){q.classList.remove('on');return;}
- q.innerHTML=htmlText;
- q.classList.add('on');
- if(autoHideMs>0){
-  q._hideT=setTimeout(()=>{
-   if((SB_BASE+S.sbPts)>=1000 && !S.extraCashActive){
-    startExtraCashQuips();
-   }else{
-    q.classList.remove('on');
-   }
-  },autoHideMs);
- }
-}
+
+
 function startExtraCashQuips(){
  clearInterval(sbQuipIv);
  if((SB_BASE+S.sbPts)<1000 || S.extraCashActive)return;
- const isOpen=Boolean($('#sb-wrap')?.classList.contains('on'));
- setSbQuip(isOpen?BRONZE_QUIP:BRONZE_SHORT_QUIP);
+ const isOpen=Boolean(undefined);
+ 
 }
 function stopExtraCashQuips(){
  clearInterval(sbQuipIv);
 }
-function showSbScreen(which){
- const h=$('#sb-home'),a=$('#sb-app');
- if(h)h.classList.toggle('on',which==='home');
- if(a)a.classList.toggle('on',which==='app');
-}
+
 function openSbPhone(){
  if(sbAwardActive)pauseStepArrow(3200);
  else cancelStepArrowSweep();
- const wrapEl=$('#sb-wrap');if(!wrapEl)return;
- if($('#phone-box')?.classList.contains('on'))hidePatientPhone();
- renderSbPhone(S.sbDisplayedPts);
- document.body.classList.add('sb-open');
- wrapEl.classList.add('on');
- positionSbWrap();
- if((SB_BASE+S.sbPts)>=1000 && !S.extraCashActive){
-  setSbQuip(BRONZE_QUIP);
- }
- syncPhoneAttention();
- if(!sbAwardActive){arrowHideUntil=0;updateStepArrow();}
+ const wrapEl=null;return;
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
 }
 function hideSbPhone(){
  clearTimeout(sbTimer);clearTimeout(sbFlyT);clearTimeout(sbAutoDownT);
  document.body.classList.remove('sb-open');
- const wrapEl=$('#sb-wrap'),phoneEl=$('#sb-phone'),pop=$('#sb-pop');
- const wasOpen=Boolean(wrapEl?.classList.contains('on'));
- if(wrapEl)wrapEl.classList.remove('on');positionSbWrap();syncPhoneAttention();
- if(phoneEl)phoneEl.classList.remove('slam-hit');
- if(pop)pop.classList.remove('on','fly');
+ const wrapEl=null,phoneEl=null,pop=null;
+ const wasOpen=Boolean(undefined);
+ positionSbWrap();syncPhoneAttention();
+ 
+ 
  if((SB_BASE+S.sbPts)>=1000 && !S.extraCashActive){
-  setSbQuip(BRONZE_SHORT_QUIP);
+  
  }else{
-  setSbQuip('');
+  
  }
  if(sbAwardActive){
   sbAwardActive=false;
@@ -3590,17 +3161,7 @@ function hideSbPhone(){
   hideStepArrowNow();
   if(cur==='ty'){
    if(S.extraCashActive && !S.postEmailViewed){
-    if(S.autoPatient){
-     syncTyStep(false);
-     setTimeout(()=>{
-      if(cur==='ty' && S.extraCashActive && !S.postEmailViewed && S.autoPatient){
-       showPatScreen('home');
-       showPatientPhone();
-       shootEmojiToPhone($('#b-over'),'📩');
-       scheduleAutoPatient('ty');
-      }
-     },320);
-    }else{
+    {
      showPatScreen('home');
      shootEmojiToPhone($('#b-over'),'📩');
      syncTyStep(true);
@@ -3615,146 +3176,58 @@ function renderSbPhone(displayPts){
  S.sbDisplayedPts=displayPts;
  const total=SB_BASE+displayPts;
  const isBronze=total>=1000;
- if($('#sb-phone-pts'))$('#sb-phone-pts').textContent=total.toLocaleString('en-US')+' Points';
- if($('#sb-tot'))$('#sb-tot').textContent=total.toLocaleString('en-US')+' Pts'+(isBronze?' · $10':'');
+ 
+ 
  let pct=0;
  if(total<=1000)pct=(total/1000)*33.33;
  else if(total<=3000)pct=33.33+((total-1000)/2000)*33.34;
  else pct=Math.min(100,66.67+((total-3000)/1500)*33.33);
- if($('#sb-fill'))$('#sb-fill').style.width=pct.toFixed(1)+'%';
+ 
  const purch=S.earned400?1:0;
- if($('#sb-purch-cnt'))$('#sb-purch-cnt').textContent=purch+(purch===1?' Purchase':' Purchases');
- const pill=$('#sb-pill');
- if(pill)pill.classList.toggle('bronze',isBronze);
+ 
+ const pill=null;
+ 
  if(isBronze && S.extraCashActive){
-  if($('#sb-bronze-nd')){$('#sb-bronze-nd').textContent='★';$('#sb-bronze-nd').classList.add('unlocked');}
-  if($('#sb-tier-card'))$('#sb-tier-card').classList.add('bronze');
-  if($('#sb-wallet-val'))$('#sb-wallet-val').textContent='Ⓢ 10';
-  if($('#sb-away'))$('#sb-away').textContent='🎉 Extra Cash Active! Earning $7 per purchase';
-  if($('#sb-tier-name'))$('#sb-tier-name').textContent='BRONZE 🏆 · $7 / PURCHASE';
-  if($('#sb-tier-desc'))$('#sb-tier-desc').textContent='$10 bonus in wallet · Extra Cash active ($7/purchase)!';
-  if($('#sb-extra-cash'))$('#sb-extra-cash').textContent='$7/purch Active';
+  
+  
+  
+  
+  
+  
+  
  }else if(isBronze){
-  if($('#sb-bronze-nd')){$('#sb-bronze-nd').textContent='★';$('#sb-bronze-nd').classList.add('unlocked');}
-  if($('#sb-tier-card'))$('#sb-tier-card').classList.remove('bronze');
-  if($('#sb-wallet-val'))$('#sb-wallet-val').textContent='Ⓢ 0';
-  if($('#sb-away'))$('#sb-away').innerHTML='🥉 Bronze Ready! <u id="sb-reopen-unlock" style="color:#d96b27;cursor:pointer">Activate Extra Cash →</u>';
+  
+  
+  
+  
   const ro=$('#sb-reopen-unlock');
-  if(ro)ro.onclick=e=>{e.stopPropagation();openBronzeModal();};
-  if($('#sb-tier-name'))$('#sb-tier-name').textContent='MEMBER ★ · STARTING TIER';
-  if($('#sb-tier-desc'))$('#sb-tier-desc').textContent='1,000 pts unlocks Bronze: $7/purchase + $10 bonus';
-  if($('#sb-extra-cash'))$('#sb-extra-cash').textContent='$0 Extra Cash';
+  if(ro)ro.onclick=e=>{e.stopPropagation();};
+  
+  
+  
  }else{
   const rem=1000-total;
-  if($('#sb-away'))$('#sb-away').textContent=rem.toLocaleString('en-US')+' pts to Bronze ($7/purch + $10 bonus)';
-  if($('#sb-bronze-nd')){$('#sb-bronze-nd').textContent='🔒';$('#sb-bronze-nd').classList.remove('unlocked');}
-  if($('#sb-tier-card'))$('#sb-tier-card').classList.remove('bronze');
-  if($('#sb-tier-name'))$('#sb-tier-name').textContent='MEMBER ★ · STARTING TIER';
-  if($('#sb-tier-desc'))$('#sb-tier-desc').textContent='1,000 pts unlocks Bronze: $7/purchase + $10 bonus';
-  if($('#sb-wallet-val'))$('#sb-wallet-val').textContent='Ⓢ 0';
-  if($('#sb-extra-cash'))$('#sb-extra-cash').textContent='$0 Extra Cash';
+  
+  
+  
+  
+  
+  
+  
  }
 }
-function animateSbCount(fromDelta,toDelta){
- const el=$('#sb-phone-pts');if(!el)return;
- el.classList.add('flash');
- const dur=650,t0=performance.now();
- function step(now){
-  const p=Math.min(1,(now-t0)/dur),ease=1-Math.pow(1-p,3);
-  const curVal=Math.round(fromDelta+(toDelta-fromDelta)*ease);
-  renderSbPhone(curVal);
-  if(p<1)requestAnimationFrame(step);
-  else{
-   setTimeout(()=>el.classList.remove('flash'),350);
-   if((SB_BASE+toDelta)>=1000 && !S.bronzeModalShown && !S.extraCashActive){
-    if($('#sb-app')?.classList.contains('on')){
-     S.bronzeModalShown=true;
-     setTimeout(()=>openBronzeModal(),420);
-    }else if($('#app-sunbeast')){
-     $('#app-sunbeast').classList.add('glow-pulse');
-    }
-   }
-  }
- }
- requestAnimationFrame(step);
-}
-function openBronzeModal(){
- const m=$('#sb-bronze-modal');if(!m)return;
- const endDt=new Date(Date.now()+30*864e5);
- if($('#sb-unlock-end'))$('#sb-unlock-end').textContent='Round ends '+endDt.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
- m.classList.add('on');
- setBronzeHint(!S.extraCashActive);
- sfxPop();
- pauseStepArrow(380);
- setTimeout(updateStepArrow,400);
-}
-function setBronzeHint(on){
- const kn=$('#sb-slide-knob'),tip=$('#sb-slide-tip');
- if(kn)kn.classList.toggle('nudge',on);
- if(tip)tip.classList.toggle('gone',!on);
-}
-function completeExtraCashActivation(){
- if(S.extraCashActive)return;
- S.extraCashActive=true;
- const tr=$('#sb-slide-track'),kn=$('#sb-slide-knob'),tx=$('#sb-slide-txt');
- setBronzeHint(false);
- if(tr){
-  const maxX=Math.max(0,tr.clientWidth-38);
-  if(kn){kn.style.transition='transform .25s cubic-bezier(.2,1.3,.4,1)';kn.style.transform='translateX('+maxX+'px)';kn.textContent='🔓';}
-  tr.classList.add('done');
-  if(tx){tx.style.opacity='1';tx.textContent='Extra Cash Activated! ✓';}
- }
- sfxChime();
- renderSbPhone(S.sbPts);
- stopExtraCashQuips();setSbQuip('🎉 <b>Extra Cash Activated!</b> Earning <b>$7 on every purchase</b> + your <b>$10 Bronze bonus</b>!');
- encourage('Extra Cash activated! +$10 bonus & $7/purchase 🎉','🎉',['🎉','💵','🦁']);
- setTimeout(()=>{
-  const m=$('#sb-bronze-modal');
-  if(m)m.classList.remove('on');
-  if(cur==='ty')syncTyStep(true);
-  else requestAnimationFrame(updateStepArrow);
- },750);
-}
+
+
+
+
 (function initBronzeSlider(){
- const tr=$('#sb-slide-track'),kn=$('#sb-slide-knob'),tx=$('#sb-slide-txt');
- if(!tr||!kn)return;
- let sliding=false,startX=0,curX=0,moved=false;
- tr.onpointerdown=e=>{
-  e.stopPropagation();
-  if(S.extraCashActive)return;
-  sliding=true;moved=false;startX=e.clientX;curX=0;
-  kn.classList.remove('nudge');
-  kn.style.transition='none';
-  tr.setPointerCapture(e.pointerId);
- };
- tr.onpointermove=e=>{
-  if(!sliding||S.extraCashActive)return;
-  const maxX=Math.max(1,tr.clientWidth-38);
-  const dx=Math.max(0,Math.min(maxX,e.clientX-startX));
-  if(dx>5)moved=true;
-  curX=dx;
-  kn.style.transform='translateX('+dx+'px)';
-  if(tx)tx.style.opacity=String(Math.max(0.15,1-(dx/maxX)*0.85));
- };
- tr.onpointerup=tr.onpointercancel=e=>{
-  if(!sliding)return;
-  sliding=false;
-  if(e&&e.pointerId!==undefined&&tr.hasPointerCapture(e.pointerId))tr.releasePointerCapture(e.pointerId);
-  const maxX=Math.max(1,tr.clientWidth-38);
-  if(!moved || curX>=maxX*0.62){
-   completeExtraCashActivation();
-  }else{
-   kn.style.transition='transform .28s cubic-bezier(.2,1.2,.4,1)';
-   kn.style.transform='translateX(0px)';
-   if(tx)tx.style.opacity='1';
-   setTimeout(()=>{if(!S.extraCashActive&&!sliding)kn.classList.add('nudge');},1200);
-  }
- };
- if($('#sb-bronze-x'))$('#sb-bronze-x').onclick=e=>{
-  e.stopPropagation();
-  $('#sb-bronze-modal').classList.remove('on');
-  sfxPop();
- };
+ const tr=null,kn=null,tx=null;
+ return;
+ 
+ 
+ 
+ 
+ 
 })();
 let sbAwardActive=false;
 function awardSunbeast(pts,quipHtml){
@@ -3762,141 +3235,41 @@ function awardSunbeast(pts,quipHtml){
  pauseStepArrow(3200);
  const prevDelta=S.sbPts;
  S.sbPts+=pts;
- const pill=$('#sb-pill');
- if(pill){pill.classList.remove('bump');void pill.offsetWidth;pill.classList.add('bump');}
+ const pill=null;
+ 
 
  mobScrollLockUntil=Date.now()+3200;document.body.classList.remove('mob-scrolled');
  // 1. Pop the User's Sunbeast phone up from the bottom right next to the iPad without shifting anything!
- const wrapEl=$('#sb-wrap'),phoneEl=$('#sb-phone');
- showSbScreen('home');
- setSbQuip(quipHtml);
+ const wrapEl=null,phoneEl=null;
+ 
+ 
  renderSbPhone(S.sbDisplayedPts);
  clearTimeout(sbTimer);clearTimeout(sbFlyT);clearTimeout(sbAutoDownT);
  positionSbWrap();
  if(!$('#ext-over')?.classList.contains('on')){
   document.body.classList.add('sb-open');
-  if(wrapEl)wrapEl.classList.add('on');
+  
  }
- if(phoneEl){
-  phoneEl.classList.remove('slam-hit');
-  sfxPhoneUp();
- }
+ 
 
  // 2. Pop the circular Reward badge in the bottom-right corner of the iPad, then slide & SLAM it into the phone!
- const pop=$('#sb-pop');
- if(pop){
-  const r=ip.getBoundingClientRect();
-  const startX=S.device==='mobile'?Math.round(innerWidth/2-71):Math.min(innerWidth-420,Math.max(24,r.right-74));
-  const startY=S.device==='mobile'?Math.max(76,Math.round(innerHeight*0.14)):Math.min(innerHeight-185,Math.max(90,r.bottom-168));
-  pop.style.left=startX+'px';
-  pop.style.top=startY+'px';
-  pop.style.transform='scale(1)';
-  pop.style.opacity='1';
-  $('#sb-num').textContent='+'+pts;
-  pop.classList.add('on');
-  if(pop.getAnimations)pop.getAnimations().forEach(a=>a.cancel());
-  if(pop.animate){
-   pop.animate([
-    {transform:'scale(0.2) rotate(-14deg)',opacity:0},
-    {transform:'scale(1.1) rotate(3deg)',opacity:1,offset:0.72},
-    {transform:'scale(1) rotate(0deg)',opacity:1}
-   ],{duration:440,easing:'cubic-bezier(.18,1.45,.32,1)',fill:'forwards'});
-  }
-
-  sbFlyT=setTimeout(()=>{
-   const pr=phoneEl?phoneEl.getBoundingClientRect():{left:innerWidth-270,top:innerHeight-494,width:246,height:476};
-   const targetX=pr.left+pr.width/2-71;
-   const targetY=pr.top+pr.height*0.44-71;
-   const dx=targetX-startX;
-   const dy=targetY-startY;
-   if(pop.animate){
-    pop.animate([
-     {transform:'translate(0px,0px) scale(1) rotate(0deg)',opacity:1},
-     {transform:'translate('+(dx*0.65)+'px,'+(dy*0.65-24)+'px) scale(0.94) rotate(8deg)',opacity:1,offset:0.62},
-     {transform:'translate('+dx+'px,'+dy+'px) scale(0.76) rotate(14deg)',opacity:0.95}
-    ],{duration:540,easing:'cubic-bezier(.45,.04,.85,.36)',fill:'forwards'});
-   }
-
-   // 3. Points SLAM into the phone: impact thud + sparkle chime + phone recoil + counter rolls up!
-   sbTimer=setTimeout(()=>{
-    if(pop.getAnimations)pop.getAnimations().forEach(a=>a.cancel());
-    pop.classList.remove('on');
-    tone(120,0.14,'triangle',0.15,0);
-    sfxPointsLand();
-    if(phoneEl){phoneEl.classList.remove('slam-hit');void phoneEl.offsetWidth;phoneEl.classList.add('slam-hit');}
-    S.sbLandedPts=S.sbPts;
-    const bdg=$('#sb-app-badge'),appIc=$('#app-sunbeast'),wrapEl2=$('#sb-wrap');
-    const pending=S.sbLandedPts-S.sbDisplayedPts;
-    if($('#sb-app')?.classList.contains('on')){
-     animateSbCount(S.sbDisplayedPts,S.sbLandedPts);
-    }else{
-     if(bdg && pending>0){
-      bdg.textContent='+'+pending;
-      bdg.classList.add('on');
-     }
-     if(appIc)appIc.classList.add('glow-pulse');
-     if(wrapEl2)wrapEl2.classList.add('glow-pulse');
-     clearTimeout(sbAutoDownT);
-     if(cur==='ty' && (SB_BASE+S.sbPts)>=1000 && !S.extraCashActive){
-      sbAwardActive=false;
-      arrowHideUntil=0;
-      if(!$('#sb-wrap')?.classList.contains('on'))openSbPhone();
-      setSbQuip(BRONZE_QUIP);
-      syncTyStep(true);
-     }else{
-      sbAutoDownT=setTimeout(()=>{
-       if(cur==='ty' && (SB_BASE+S.sbPts)>=1000 && !S.extraCashActive){
-        sbAwardActive=false;
-        arrowHideUntil=0;
-        syncTyStep(true);
-        return;
-       }
-       if($('#sb-wrap')?.classList.contains('on')){
-        hideSbPhone();
-        syncPhoneAttention();
-       }
-      },1150);
-     }
-    }
-    syncPhoneAttention();
-   },545);
-  },720);
- }
+ const pop=null;
+ 
 }
-if($('#app-sunbeast'))$('#app-sunbeast').onclick=e=>{
- e.stopPropagation();
- clearTimeout(sbAutoDownT);
- hideStepArrowNow();
- if(S.sbLandedPts>=S.sbPts){sbAwardActive=false;arrowHideUntil=0;}
- if(!$('#sb-wrap')?.classList.contains('on'))openSbPhone();
- showSbScreen('app');
- if($('#sb-app-badge'))$('#sb-app-badge').classList.remove('on');
- $('#app-sunbeast').classList.remove('glow-pulse');
- $('#sb-wrap')?.classList.remove('glow-pulse');
- sfxPop();
- if(S.sbDisplayedPts < S.sbPts){
-  setTimeout(()=>{
-   sfxPointsLand();
-   animateSbCount(S.sbDisplayedPts,S.sbPts);
-  },220);
- }else if((SB_BASE+S.sbPts)>=1000 && !S.extraCashActive && !S.bronzeModalShown){
-  S.bronzeModalShown=true;
-  setTimeout(()=>openBronzeModal(),320);
- }
-};
+
 ['#sb-home-link','#sb-home-bar'].forEach(sel=>{
  if($(sel))$(sel).onclick=e=>{
   e.stopPropagation();
-  showSbScreen('home');
+  
   sfxPop();
  };
 });
-if($('#sb-how-btn'))$('#sb-how-btn').onclick=e=>{e.stopPropagation();$('#sb-tiers-pop').style.display='flex';sfxPop();};
-if($('#sb-tiers-x'))$('#sb-tiers-x').onclick=e=>{e.stopPropagation();$('#sb-tiers-pop').style.display='none';sfxPop();};
-if($('#sb-tiers-ok'))$('#sb-tiers-ok').onclick=e=>{e.stopPropagation();$('#sb-tiers-pop').style.display='none';sfxPop();};
+
+
+
 function positionSbWrap(){
- const patEl=$('#phone-box'),wrapEl=$('#sb-wrap');
- if(!patEl||!wrapEl)return;
+ const patEl=$('#phone-box'),wrapEl=null;
+ if(!patEl||true)return;
  const ctlEl=$('.ctl');
  if(ctlEl){
   const rectB=ctlEl.getBoundingClientRect().bottom;
@@ -3906,7 +3279,7 @@ function positionSbWrap(){
  }
  if(S.device==='mobile'||innerWidth<=600){
   patEl.style.left='';patEl.style.right='';
-  wrapEl.style.left='';wrapEl.style.right='';
+  null.style.left='';null.style.right='';
   return;
  }
  if(S.device==='desktop'){
@@ -3919,14 +3292,14 @@ function positionSbWrap(){
   const patNeedsUnblurredSide=(cur==='id' || cur==='ds' || cur==='ty' || cur==='opt');
   const sbNeedsUnblurredSide=(cur==='id' || cur==='ds' || cur==='ty');
   const patL=(patEl.classList.contains('on') && patNeedsUnblurredSide)?openL:patDockedL;
-  const sbL=(wrapEl.classList.contains('on') && sbNeedsUnblurredSide)?openL:sbDockedL;
+  const sbL=(null.classList.contains('on') && sbNeedsUnblurredSide)?openL:sbDockedL;
   patEl.style.right='auto';patEl.style.left=patL+'px';
-  wrapEl.style.right='auto';wrapEl.style.left=sbL+'px';
+  null.style.right='auto';null.style.left=sbL+'px';
   return;
  }
  const baseLeft=innerWidth>=1440?36:20;
  patEl.style.right='auto';patEl.style.left=baseLeft+'px';
- wrapEl.style.right='auto';wrapEl.style.left=(baseLeft+254)+'px';
+ null.style.right='auto';null.style.left=(baseLeft+254)+'px';
 }
 let mobScrollLockUntil=0,mobScrollRaf=0;
 function syncMobileScrollDock(){
@@ -3960,50 +3333,9 @@ function positionAutoCtl(){}
 addEventListener('resize',positionAutoCtl);
 requestAnimationFrame(positionAutoCtl);
 
-if($('#sb-wrap')){
- $('#sb-wrap').onclick=e=>{
-  clearTimeout(sbAutoDownT);
-  if(e.target.closest('#sb-lbl'))return;
-  const isB=(SB_BASE+S.sbPts)>=1000;
-  if(!$('#sb-wrap').classList.contains('on')){
-   if(isB && !S.extraCashActive){
-    setSbQuip(BRONZE_QUIP);
-   }else{
-    setSbQuip('🦁 <b>'+mWho()+'’s Sunbeast</b> · '+(SB_BASE+S.sbPts).toLocaleString('en-US')+' Pts'+(isB?' · <b>$7/purchase Active</b>':' · $10 bonus at Bronze + $7/purchase'));
-   }
-   openSbPhone();sfxPhoneUp();
-  }else if(isB && !S.extraCashActive){
-   setSbQuip(BRONZE_QUIP);
-  }
- };
-}
-if($('#sb-lbl')){
- $('#sb-lbl').onclick=e=>{
-  e.stopPropagation();
-  const wrapEl=$('#sb-wrap');if(!wrapEl)return;
-  if(wrapEl.classList.contains('on')){hideSbPhone();sfxPop();}
-  else{
-   const isB=(SB_BASE+S.sbPts)>=1000;
-   if(isB && !S.extraCashActive)setSbQuip(BRONZE_QUIP);
-   else setSbQuip('🦁 <b>'+mWho()+'’s Sunbeast</b> · '+(SB_BASE+S.sbPts).toLocaleString('en-US')+' Pts');
-   openSbPhone();sfxPhoneUp();
-  }
- };
-}
-if($('#sb-pill'))$('#sb-pill').onclick=()=>{
- const wrapEl=$('#sb-wrap');if(!wrapEl)return;
- renderSbPhone(S.sbPts);
- if(wrapEl.classList.contains('on')){hideSbPhone();sfxPop();}
- else{
-  const isB=(SB_BASE+S.sbPts)>=1000;
-  if(isB && !S.extraCashActive){
-   setSbQuip(BRONZE_QUIP);
-  }else{
-   setSbQuip('🦁 <b>'+mWho()+'’s Sunbeast</b> · '+(SB_BASE+S.sbPts).toLocaleString('en-US')+' Pts'+(isB?' · <b>$10 Bronze Bonus</b> + <b>$7/purchase</b>':' · $10 bonus at Bronze + $7/purchase'));
-  }
-  openSbPhone();sfxPhoneUp();
- }
-};
+
+
+
 
 // ---- Animated Approval Counter ----
 function animateApproval(){
@@ -4067,7 +3399,7 @@ function updProgress(ci){
   // Cap at 92% until the reference number is entered and Done is clicked
   curPct=Math.min(92,Math.round(((idx+1)/STEPS.length)*92));
  }
- if($('#cheer-bar'))$('#cheer-bar').style.width=curPct+'%';
+ 
 }
 let plansSeqId=0;
 // Plans-screen guided flow: idle > present > options > next > seehow-intro > seehow > ok > continue
@@ -4139,7 +3471,7 @@ function runPlansPresentationSequence(){
     if(seq!==plansSeqId||cur!=='plans')return;
     plansPhase='options';
     primeStepArrowSweep(200);
-    if(S.autoPatient)scheduleAutoPatient('plans');
+    
    },500);
   },520);
   plansTimers.push(t2);
@@ -4188,40 +3520,10 @@ function ensurePlansNextBtn(){
  setTimeout(positionPlansNextBtnBelowBox, 60);
 }
 // Work out how far the talk track must slide right so it sits beside (not over) the centred iPad
-function plansSpotLayout(){
- const side=document.querySelector('.side');
- if(!side||S.device==='mobile')return;
- const ipr=ip.getBoundingClientRect(),sr=side.getBoundingClientRect();
- const predictedRight=ipr.right+(innerWidth/2-(ipr.left+ipr.width/2));
- const shift=Math.max(0,Math.round(predictedRight+24-sr.left));
- const w=Math.max(300,Math.min(420,Math.round(innerWidth-(sr.left+shift)-16)));
- document.documentElement.style.setProperty('--spot-shift',shift+'px');
- document.documentElement.style.setProperty('--spot-w',w+'px');
-}
+
 // Phase 2: Next -> iPad back to the middle, everything blurred except the "See how" bar, the finger pointer and the talk track
-function positionTalkRightOfCenteredIpad(){const b=document.getElementById('co');const l0=b&&b.style.left;__ptrci0();if(b&&b.style.left&&b.style.left!==l0)__zfixCo(b);}
-function __ptrci0(){
- if(S.device==='mobile' || !co) return;
- const ipr = ip.getBoundingClientRect();
- const targetCenterX = innerWidth / 2;
- const deltaX = targetCenterX - (ipr.left + ipr.width / 2);
- const centeredRight = ipr.right + deltaX;
- const availRight = innerWidth - centeredRight - 24;
- if(availRight >= 240){
-  co.style.position = 'fixed';
-  co.style.left = Math.round(centeredRight + 18) + 'px';
-  co.style.right = 'auto';
-  co.style.top = '110px';
-  co.style.bottom = 'auto';
-  co.style.marginLeft = '0px';
-  co.style.width = Math.min(390, Math.round(availRight)) + 'px';
-  co.style.maxWidth = Math.min(390, Math.round(availRight)) + 'px';
-  co.style.zIndex = '296';
-  co.style.transform = 'none';
- }else{
-  plansSpotLayout();
- }
-}
+
+
 
 function clearTalkFixedRight(){
  if(!co) return;
@@ -4272,7 +3574,7 @@ function show(id){clearPlansSequence();clearTimeout(co._outT);co.classList.remov
   n.title=isDone?('Go back to Step '+(i+1)+': '+STEPS[i][0]):(isFwd?('Jump forward to Step '+(i+1)+': '+STEPS[i][0]):('Step '+(i+1)+': '+STEPS[i][0]));
  });
  if($('#sf-bar'))$('#sf-bar').style.width='calc('+(ci/(STEPS.length-1)*100)+'% - '+(ci/(STEPS.length-1)*24)+'px)';
- updProgress(ci);onEnter(id);syncSeeHowFocus();if(S.device==='desktop')requestAnimationFrame(()=>{fit();positionSbWrap();});primeStepArrowSweep();syncPhoneAttention();updateStepArrow();resetIdle(true);scheduleAutoPatient(id)}
+ updProgress(ci);onEnter(id);syncSeeHowFocus();if(S.device==='desktop')requestAnimationFrame(()=>{fit();positionSbWrap();});primeStepArrowSweep();syncPhoneAttention();updateStepArrow();resetIdle(true);}
 function go(id){hideSbPhone();stack.push(cur);sfxPop();show(id)}
 let scanT=null,phoneT=null,phoneOutT=null,idManT=null;
 function showPatScreen(which){
@@ -4282,9 +3584,9 @@ function showPatScreen(which){
 function showPatientPhone(){
  clearTimeout(phoneT);clearTimeout(phoneOutT);
  hideStepArrowNow();
- if($('#sb-wrap')?.classList.contains('on'))hideSbPhone();
+ 
  const p=$('#phone-box');if(!p)return;
- p.style.display='flex'; p.style.opacity='1'; p.style.transform=''; p.style.transition='transform .48s cubic-bezier(.18,1.18,.32,1), opacity .32s ease'; void p.offsetWidth; p.classList.add('on');
+ p.style.display='flex'; p.style.opacity='1'; p.style.transform=''; p.style.transition='transform .48s cubic-bezier(.18,1.18,.32,1), opacity .32s ease';  p.classList.add('on');
  positionSbWrap();
  syncPhoneAttention();
  if(dragOn){arrowHideUntil=0;updateStepArrow();}
@@ -4327,7 +3629,7 @@ function hidePatientPhone(force=false){
    }
   }
  },460);
- if(wasOpen && !$('#sb-wrap')?.classList.contains('on')){
+ if(wasOpen && true){
   hideStepArrowNow();
   if(cur==='opt'){optUpd();syncOptCallouts(true);}
   else if(cur==='ty')syncTyStep(true);
@@ -4370,7 +3672,7 @@ function shootEmojiToPhone(fromEl,emoji='📩'){
    if(cur!=='ty' || !((SB_BASE+S.sbPts)>=1000 && !S.extraCashActive))p.classList.add('glow-pulse');
    if(mailApp){
     mailApp.classList.remove('mail-land-bump');
-    void mailApp.offsetWidth;
+    
     mailApp.classList.add('mail-land-bump','glow-pulse');
    }
    if($('#mail-badge'))$('#mail-badge').classList.add('on');
@@ -4429,10 +3731,10 @@ function resetStepState(stepId){
   chk();
  }
 }
-function back(){clearAutoPatient();hideSbPhone();const p=stack.pop();if(!p)return;clearTimeout(scanT);clearTimeout(hold);clearInterval(holdIv);holdIv=null;clearTimeout(phoneT);clearTimeout(idManT);hold=null;dg=false;
+function back(){hideSbPhone();const p=stack.pop();if(!p)return;clearTimeout(scanT);clearTimeout(hold);clearInterval(holdIv);holdIv=null;clearTimeout(phoneT);clearTimeout(idManT);hold=null;dg=false;
  $$('.modal').forEach(m=>m.classList.remove('on'));
  if(['welcome','id','idv'].includes(p)){hidePatientPhone(false);hideAllCos()}
- if(S.autoPatient)resetStepState(p);
+ 
  resetIpad(false);show(p)}
 $$('.bk').forEach(b=>b.onclick=back);
 
@@ -4440,7 +3742,7 @@ function jumpToStep(targetIdx){
  const ci=STEPS.findIndex(s=>s[1].includes(cur));
  if(targetIdx<0 || targetIdx===ci || targetIdx>S.maxStepIdx)return;
  const targetScr=STEPS[targetIdx][1][0];
- clearAutoPatient();hideSbPhone();
+ hideSbPhone();
  clearTimeout(scanT);clearTimeout(hold);clearInterval(holdIv);holdIv=null;clearTimeout(phoneT);clearTimeout(idManT);
  hold=null;dg=false;
  $$('.modal').forEach(m=>m.classList.remove('on'));
@@ -4449,7 +3751,7 @@ function jumpToStep(targetIdx){
  if(posInStack!==-1)stack.length=posInStack;
  else stack=STEPS.slice(0,targetIdx).map(s=>s[1][0]);
  if(['welcome','id','idv'].includes(targetScr)){hidePatientPhone();hideAllCos();}
- if(targetIdx<ci && S.autoPatient)resetStepState(targetScr);
+ if(targetIdx<ci && false)resetStepState(targetScr);
  resetIpad(false);
  sfxPop();
  show(targetScr);
@@ -4501,22 +3803,20 @@ document.addEventListener('click',e=>{
  if($('#phone-box')?.classList.contains('on')&&!e.target.closest('#phone-box,#b-ver,#app-mail,#pat-lbl')&&!(document.body.classList.contains('phone-side-unblur')&&e.target.closest('#co'))){
   hidePatientPhone();
  }
- if($('#sb-wrap')?.classList.contains('on')&&!e.target.closest('#sb-wrap,#sb-pill,#sb-lbl')){
-  hideSbPhone();
- }
+ 
 });
 $('#m-menu').onclick=e=>{if(e.target.id==='m-menu')closeModal('#m-menu')};
 $('#mn-close').onclick=()=>$('#m-menu').classList.remove('on');
 $('#mn-exit').onclick=()=>{
- clearAutoPatient();
- S.maxStepIdx=0;S.refDone=false;S.sawSee=false;S.emailSent=false;S.sbPts=0;S.sbLandedPts=0;S.sbDisplayedPts=0;S.earned50=false;S.earned400=false;S.extraCashActive=false;S.bronzeModalShown=false;S.postEmailViewed=false;if($('#ml1'))$('#ml1').style.display='none';if($('#mail-badge'))$('#mail-badge').classList.remove('on');if($('#sb-app-badge'))$('#sb-app-badge').classList.remove('on');$('#app-sunbeast')?.classList.remove('glow-pulse');$('#sb-wrap')?.classList.remove('glow-pulse');showPatScreen('home');showSbScreen('home');if($('#sb-bronze-modal'))$('#sb-bronze-modal').classList.remove('on');if($('#sb-slide-track')){$('#sb-slide-track').classList.remove('done');$('#sb-slide-knob').style.transform='translateX(0px)';$('#sb-slide-knob').textContent='🔒';$('#sb-slide-txt').textContent='Slide to activate extra cash';$('#sb-slide-txt').style.opacity='1';setBronzeHint(true);}stopExtraCashQuips();setSbQuip('');if($('#ml-post'))$('#ml-post').style.display='none';renderSbPhone(0);$('#sb-pop').classList.remove('on','fly');hideSbPhone();
+ 
+ S.maxStepIdx=0;S.refDone=false;S.sawSee=false;S.emailSent=false;S.sbPts=0;S.sbLandedPts=0;S.sbDisplayedPts=0;S.earned50=false;S.earned400=false;S.extraCashActive=false;S.bronzeModalShown=false;S.postEmailViewed=false;if($('#ml1'))$('#ml1').style.display='none';if($('#mail-badge'))$('#mail-badge').classList.remove('on');showPatScreen('home');stopExtraCashQuips();if($('#ml-post'))$('#ml-post').style.display='none';renderSbPhone(0);null.classList.remove('on','fly');hideSbPhone();
  $('#m-menu').classList.remove('on');
  stack=[];
  clearTimeout(scanT);clearTimeout(hold);clearInterval(holdIv);holdIv=null;clearTimeout(phoneT);clearTimeout(idManT);
  hold=null;dg=false;dragOn=false;
  $$('.modal').forEach(m=>m.classList.remove('on'));
  $('#ext-over').classList.remove('on');
- $('#phone-box')?.classList.remove('aside');$('#sb-wrap')?.classList.remove('aside');hidePatientPhone(true);
+ $('#phone-box')?.classList.remove('aside');hidePatientPhone(true);
  resetIpad(false);
  sfxPop();
  show('welcome');
@@ -4536,20 +3836,20 @@ $('#d-sfx').onclick=()=>{
 };
 
 // ---- pre-demo name prompt & role mode toggle ----
-function syncAutoPlaybackUi(){}
+
 function syncRoleUi(){positionSbWrap();}
-function setAutoPatient(){S.autoPatient=false;}
+
 function syncDeviceUi(){
  document.body.classList.toggle('dev-desktop',S.device==='desktop');
  document.body.classList.toggle('dev-mobile',S.device==='mobile');
- if($('#sb-vid-btn'))$('#sb-vid-btn').style.display=S.device==='mobile'?'none':'';
- if(S.device==='mobile' && $('#sb-vid-wrap')?.style.display!=='none')setSbIntroVideoOpen(false);
+ 
+ if(S.device==='mobile' && undefined!=='none');
  const b=$('#d-dev');
  if(b)b.innerHTML=S.device==='desktop'?(SVG_IC.desktop+' View: Computer'):(SVG_IC.mobile+' View: Mobile');
  $$('#dev-opts .role-opt').forEach(el=>el.classList.toggle('on',el.dataset.dev===S.device));
  fit();
  positionSbWrap();
- positionAutoCtl();
+ 
 }
 function setDeviceMode(dev){
  S.device=dev==='mobile'?'mobile':'desktop';
@@ -4564,42 +3864,25 @@ $$('#dev-opts .role-opt').forEach(el=>{
 if($('#d-dev'))$('#d-dev').onclick=()=>{
  setDeviceMode(S.device==='desktop'?'mobile':'desktop');
  sfxPop();
- encourage(S.device==='desktop'?'Computer view — auto-scaled to fit your screen!':'Mobile view — stacked layout for touch screens',S.device==='desktop'?'💻':'📱',[S.device==='desktop'?'💻':'📱','✨']);
+ 
 };
 function goPreStep2(){
  const inp=$('#pre-name'),name=inp.value.trim();
  if(!name){$('#pre-err').textContent='Please enter your name before starting the demo.';inp.focus();return}
  $('#pre-err').textContent='';
- $('#pre-hi-name').textContent=name;
- $('#pre-step1').style.display='none';
- $('#pre-step2').style.display='block';
- $('#pre-step3').style.display='none';
+ null.textContent=name;
+ null.style.display='none';
+ null.style.display='block';
+ null.style.display='none';
  syncRoleUi();
  sfxPop();
  resetIdle(true);
 }
-function goPreStep3(){
- $('#pre-step2').style.display='none';
- $('#pre-step3').style.display='block';
- syncDeviceUi();
- sfxPop();
- resetIdle(true);
-}
-if($('#pre-next'))$('#pre-next').onclick=goPreStep2;
-if($('#pre-next2'))$('#pre-next2').onclick=goPreStep3;
-if($('#pre-back'))$('#pre-back').onclick=()=>{
- $('#pre-step2').style.display='none';
- $('#pre-step1').style.display='block';
- $('#pre-name').focus();
- sfxPop();
- resetIdle(true);
-};
-if($('#pre-back2'))$('#pre-back2').onclick=()=>{
- $('#pre-step3').style.display='none';
- $('#pre-step2').style.display='block';
- sfxPop();
- resetIdle(true);
-};
+
+
+
+
+
 function syncWelcomeLock(){
  const wsel=$('.wsel'),repEl=$('#rep'),scanBtn=$('#b-scan');
  const locked=(cur==='welcome' && !S.welcomeReady);
@@ -4641,87 +3924,16 @@ function startWelcomeVoice(){
   }
  });
 }
-function tryPlayIntroVid(){
- const v=$('#sb-intro-vid'),ov=$('#sb-vid-play-ov'),tx=$('#sb-vid-ov-txt');
- if(!v)return;
- ensureIntroVidSrc();
- if(v.readyState===0){try{v.load();}catch(e){}}
- const p=v.play();
- if(p&&typeof p.then==='function'){
-  p.then(()=>{
-   if(ov)ov.style.display='none';
-  }).catch(()=>{
-   v.muted=true;
-   const p2=v.play();
-   if(p2&&typeof p2.then==='function'){
-    p2.then(()=>{
-     if(ov)ov.style.display='none';
-    }).catch(()=>{
-     if(ov)ov.style.display='flex';
-     if(tx)tx.textContent='Click to Play Video';
-    });
-   }
-  });
- }
-}
-function setSbIntroVideoOpen(open){
- const m=$('#sb-intro-main'),w=$('#sb-vid-wrap'),v=$('#sb-intro-vid'),ov=$('#sb-vid-play-ov');
- if(!w||!m)return;
- m.style.display=open?'none':'block';
- w.style.display=open?'block':'none';
- if(open&&v){
-  if(ov)ov.style.display='flex';
-  tryPlayIntroVid();
- }else if(v){
-  try{v.pause();}catch(err){}
- }
-}
-if($('#sb-vid-play-ov'))$('#sb-vid-play-ov').onclick=e=>{
- e.stopPropagation();
- const v=$('#sb-intro-vid'),ov=$('#sb-vid-play-ov');
- if(!v)return;
- v.muted=false;
- if(v.readyState===0){try{v.load();}catch(err){}}
- const p=v.play();
- if(p&&typeof p.then==='function'){
-  p.then(()=>{if(ov)ov.style.display='none';}).catch(()=>{
-   v.muted=true;
-   v.play().then(()=>{if(ov)ov.style.display='none';}).catch(()=>{});
-  });
- }else if(ov){
-  ov.style.display='none';
- }
-};
-if($('#sb-intro-vid')){
- $('#sb-intro-vid').addEventListener('play',()=>{const ov=$('#sb-vid-play-ov');if(ov)ov.style.display='none';});
-}
-function closeSbIntroAndBegin(){
- if(!$('#sb-intro-ov')?.classList.contains('on'))return;
- setSbIntroVideoOpen(false);
- const v=$('#sb-intro-vid');
- if(v){try{v.currentTime=0;}catch(e){}}
- closeModal('#sb-intro-ov');
- sfxPop();
- setTimeout(()=>startQuickTutorial(),260);
-}
-if($('#sb-vid-btn'))$('#sb-vid-btn').onclick=e=>{
- e.stopPropagation();
- setSbIntroVideoOpen(true);
- sfxPop();
-};
-if($('#sb-vid-close'))$('#sb-vid-close').onclick=e=>{
- e.stopPropagation();
- setSbIntroVideoOpen(false);
- sfxPop();
-};
-if($('#sb-intro-go'))$('#sb-intro-go').onclick=closeSbIntroAndBegin;
-if($('#sb-intro-x'))$('#sb-intro-x').onclick=closeSbIntroAndBegin;
-if($('#sb-intro-ov'))$('#sb-intro-ov').onclick=e=>{
- if(e.target.id==='sb-intro-ov'){
-  if($('#sb-vid-wrap')?.style.display!=='none'){setSbIntroVideoOpen(false);sfxPop();}
-  else closeSbIntroAndBegin();
- }
-};
+
+
+
+
+
+
+
+
+
+
 function startWithMerchant(){
  const inp=$('#pre-name'),sel=$('#rep'),name=inp.value.trim();
  if(!name){$('#pre-err').textContent='Please enter your name before starting the demo.';inp.focus();return}
@@ -4729,9 +3941,9 @@ function startWithMerchant(){
  S.tutActive=true;sessionStartMs=Date.now();
  let opt=[...sel.options].find(o=>o.value.toLowerCase()===name.toLowerCase());
  if(!opt){opt=document.createElement('option');opt.value=name;opt.textContent=name;sel.appendChild(opt)}
- if($('#key-merch'))$('#key-merch').textContent=name;if($('#sb-who'))$('#sb-who').textContent=name;if($('#sb-phone-owner'))$('#sb-phone-owner').textContent=name;sel.value='Bob Goodman';updRepGate();closeModal('#pre-ov');sfxPop();show('welcome');
+ if($('#key-merch'))$('#key-merch').textContent=name;sel.value='Bob Goodman';updRepGate();closeModal('#pre-ov');sfxPop();show('welcome');
  setTimeout(()=>{
-  $('#sb-intro-ov')?.classList.add('on');
+  
   requestAnimationFrame(updateStepArrow);
  },220);
 }
@@ -4797,7 +4009,7 @@ function fit(){
    obj.style.zoom=objZ;
   }
  }
- positionAutoCtl();
+ 
 }
 syncDeviceUi();
 addEventListener('resize',fit);
@@ -4824,12 +4036,7 @@ function callout(t,s,r,v){
   co._outT=setTimeout(renderCo, settleRemaining>0 ? Math.min(180,settleRemaining) : 0);
  }
 }
-const GUIDE={welcome:null,
- idv:['The patient enters their phone number &amp; email','Type any phone number and email—or tap “Create one here” on the iPad if the patient doesn’t have an email address.','p'],
- appr:[()=>'Enter purchase amount',()=>'Approval ($6,400) is locked in for 28 days. '+mWho()+' types the total purchase amount (including tax) on the iPad.','m'],
- plans:null,
- pm:['Debit card needed for amount due','The patient can use manual mail payment to schedule monthly payments, but a debit card is required for the amount due at checkout. Choose <b>Debit Card</b> for this demo.','m'],
- fin:['Have the patient enter their SSN &amp; sign','Enter any SSN number for this demo (e.g., 123-123-1234), tap “Sign here” to sign the financing agreement, and click Agree.','p']};
+
 const TIPS={
  welcome:['<b>Switch to Spanish:</b> Click the <b>🌐 English</b> dropdown in the top-right corner of the iPad to switch the application to Spanish.'],
  id:['<b>No ID on hand?</b> If the patient doesn’t have an ID with them, <b>Enter details manually</b> will appear in the bottom-left corner of the iPad after a few seconds so they can type in their details instead.'],
@@ -4871,7 +4078,7 @@ let phoneAsideT=null;
 function syncTyStep(sweep=true){
  if(cur!=='ty')return;
  const needsSb=(SB_BASE+S.sbPts)>=1000 && !S.extraCashActive;
- const sbOpen=Boolean($('#sb-wrap')?.classList.contains('on'));
+ const sbOpen=Boolean(undefined);
  const patOpen=Boolean($('#phone-box')?.classList.contains('on'));
  const overBtn=$('#b-over');
  const tyReady=!S.tyIntroActive && !needsSb && S.postEmailViewed;
@@ -4907,7 +4114,7 @@ function onEnter(id){
  if((!dragOn||(cur==='id'&&!S.idFlipped))&&(ix!==0||iy!==0))resetIpad(true);
  clearTimeout(phoneAsideT);
  $('#phone-box')?.classList.remove('aside');
- $('#sb-wrap')?.classList.remove('aside');
+ 
  emWrap.classList.toggle('on',id==='ty');
  if(id==='ty'){
   if($('#b-over'))$('#b-over').disabled=true;
@@ -4938,7 +4145,7 @@ function onEnter(id){
   ip.style.setProperty('--spin-y',Math.round(iy)+'px');
   ip.style.transition='none';
   ip.classList.remove('thud','spin-land');
-  void ip.offsetWidth;
+  
   ip.classList.add('spin-land');
 
   const stEl=$('#star-stamp');
@@ -4946,7 +4153,7 @@ function onEnter(id){
    const secs=Math.max(12,Math.round((Date.now()-sessionStartMs)/1000));
    const mins=Math.floor(secs/60),remS=secs%60;
    if($('#exec-time'))$('#exec-time').textContent='Time: '+(mins>0?(mins+'m '+remS+'s'):(remS+'s'));
-   stEl.classList.remove('slam');void stEl.offsetWidth;stEl.classList.add('slam');
+   stEl.classList.remove('slam');stEl.classList.add('slam');
   }
   sfxStamp();
   sfx8BitWin();
@@ -4967,7 +4174,7 @@ function onEnter(id){
     if(S.sbLandedPts>=S.sbPts)sbAwardActive=false;
     clearTimeout(sbAutoDownT);
     openSbPhone();
-    setSbQuip(BRONZE_QUIP);
+    
     syncTyStep(false);
     if(!sbAwardActive)primeStepArrowSweep(260);
    }else{
@@ -4976,8 +4183,7 @@ function onEnter(id){
   },3900);
   typeTimers.push(tySeqT);
  }
- if(false && TIPS[id] && id!=='welcome' && !(id==='plans'&&S.showPromoPopup)){tips.className='tips';tips.innerHTML='<b class="th">Helpful Tips</b><ul>'+TIPS[id].map(t=>'<li>'+t+'</li>').join('')+'</ul>'}
- else{tips.className='tips';tips.innerHTML=''}
+ {tips.className='tips';tips.innerHTML=''}
  clearTimeout(idManT);
  if($('#b-idman'))$('#b-idman').style.display='none';
  if(id==='id'){
@@ -4985,7 +4191,7 @@ function onEnter(id){
  }
  if(dragOn){hideStepArrowNow();hideAllCos();
   if(id==='id')S.idFlipped=false;
-  obj.classList.remove('hand-in');void obj.offsetWidth;obj.classList.add('hand-in');
+  obj.classList.remove('hand-in');obj.classList.add('hand-in');
   obj.innerHTML='';obj.appendChild($('#t-'+(id==='id'?'id':'dc')).content.cloneNode(true));
   if(id==='id'){
    let idFlipBusy=false;
@@ -5120,7 +4326,6 @@ function onEnter(id){
   talkRight(['Would you like to pay in full or see your monthly payment options?', 'Do you have your ID or driver’s license?', 'Here, let me show you...'], 'm');
   setTimeout(updateStepArrow, 120);
  }
- else if(false){hideAllCos();const g=GUIDE[id].map(x=>typeof x==='function'?x():x);callout(...g);}
  else if(id!=='ty'&&!$('#phone-box').classList.contains('on'))hideAllCos();
  if(id==='opt'){_verifiedTalkPlayedForThisStep=false;optUpd();syncOptCallouts();}
  if(id==='appr'){
@@ -5142,7 +4347,7 @@ function onEnter(id){
    const y=new Date();y.setMonth(y.getMonth()+promoMonths());
    $('#pr-dt').textContent=y.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
    $('#m-promo').classList.add('on');
-   if(true){talkRight(['You will pay no interest if paid in full within '+promoMonths()+' months! Let\u2019s see your options.'],'m');}else callout('0% No-Interest Promo Pop-Up','Every patient will see which no-interest promo they are offered. In this example, the patient received <b>12 months</b> to pay it off with no interest (although every patient is guaranteed a minimum of <b>3 months</b>). Click <b>See your options</b> to view the plans.','p');
+   {talkRight(['You will pay no interest if paid in full within '+promoMonths()+' months! Let\u2019s see your options.'],'m');}
   }else{
    if(!S.sawSee){
     runPlansPresentationSequence();
@@ -5153,7 +4358,7 @@ function onEnter(id){
    }
   }
  }
- if(id==='dc'){0&&callout('Review card details &amp; click Agree','Confirm the debit card details look right, then click <b>Agree</b> to continue.','p');$('#dc-leg').innerHTML='By clicking “Agree”, you authorize TAB Bank (or its agent Sunbit) to charge the debit card specified above for your down payment of US'+fm(getDp())+' and to charge this same card on or after each recurring payment due date the amount due on each such date. The down payment will only be charged if you electronically sign the loan agreement at the end of the transaction.<br><br>In the event we make an error in processing the down payment or you make a typographical or similar error in providing us with information about your card, you authorize us to correct the error. Charges will appear as “Sunbit” on your bank statement.<br><br>You promise that you are authorized to use the card.'}
+ if(id==='dc'){$('#dc-leg').innerHTML='By clicking “Agree”, you authorize TAB Bank (or its agent Sunbit) to charge the debit card specified above for your down payment of US'+fm(getDp())+' and to charge this same card on or after each recurring payment due date the amount due on each such date. The down payment will only be charged if you electronically sign the loan agreement at the end of the transaction.<br><br>In the event we make an error in processing the down payment or you make a typographical or similar error in providing us with information about your card, you authorize us to correct the error. Charges will appear as “Sunbit” on your bank statement.<br><br>You promise that you are authorized to use the card.'}
  if(id==='fin')renderAgr();
 }
 ip.addEventListener('pointerdown',e=>{
@@ -5210,7 +4415,7 @@ function tick(){const f=document.querySelector('.scr.on .frame');if(!f||!dragOn)
    if(now-flipWarnT>1200){
     flipWarnT=now;
     const fw=$('#id-flip-wrap');
-    if(fw){fw.classList.remove('id-flip-shake');void fw.offsetWidth;fw.classList.add('id-flip-shake');}
+    if(fw){fw.classList.remove('id-flip-shake');fw.classList.add('id-flip-shake');}
     tone(240,0.09,'triangle',0.06,0);
     document.body.classList.add('id-front-warn');
     if(tips){tips.className='tips';tips.style.display='none';}
@@ -5241,10 +4446,10 @@ function tick(){const f=document.querySelector('.scr.on .frame');if(!f||!dragOn)
   },2000);
  }
  if(!o&&hold){clearTimeout(hold);clearInterval(holdIv);holdIv=null;hold=null;}}
-function scanOk(f){if(!dragOn)return;dragOn=false;dg=false;f.classList.add('ok');ip.classList.remove('dr');$('#phone-box')?.classList.remove('aside');$('#sb-wrap')?.classList.remove('aside');sfxScan();encourage(cur==='id'?'Awesome scan! ID captured smoothly 👍':'Great job! Debit card scanned 👍','👍',['👍','✨','👏']);
+function scanOk(f){if(!dragOn)return;dragOn=false;dg=false;f.classList.add('ok');ip.classList.remove('dr');$('#phone-box')?.classList.remove('aside');sfxScan();
  scanT=setTimeout(()=>{resetIpad(true);
   if(cur==='id')go('idv');else{fillCard(true);go('dc')}},900)}
-$('#b-idman').onclick=()=>{dragOn=false;dg=false;clearTimeout(idManT);ip.classList.remove('dr');$('#phone-box')?.classList.remove('aside');$('#sb-wrap')?.classList.remove('aside');resetIpad(false);go('idv')};
+$('#b-idman').onclick=()=>{dragOn=false;dg=false;clearTimeout(idManT);ip.classList.remove('dr');$('#phone-box')?.classList.remove('aside');resetIpad(false);go('idv')};
 // ---- welcome / identity ----
 $('#rep').onchange=updRepGate;
 $('#b-scan').onclick=()=>{
@@ -5307,28 +4512,28 @@ function syncOptCallouts(sweepNext=false){
  }
  if(!S.ev){
   co.classList.remove('done-step');
-  0&&callout('Verify email on the phone','Open the <b>Mail</b> app on Adrian’s phone and tap <b>Verify my email address</b>.','p');
+  
   return;
  }
  if($('#phone-box')?.classList.contains('on')){
   co.classList.remove('done-step');
-  0&&callout('Email verified! Close the patient’s phone','Tap <b>Patient’s Phone (Adrian)</b> at the bottom (or anywhere outside the phone) to close it and return to the iPad.','p');
+  
   return;
  }
  if(!S.cp){
   co.classList.remove('done-step');
-  0&&callout('Click “Copy to form” if accurate','Click <b>📋 Copy to form</b> if your details are accurate, or change any field if needed (e.g., if banking details don’t match what’s on the ID).','p');
+  
   if(sweepNext)primeStepArrowSweep(140);
  }else{
   co.classList.remove('done-step');
-  0&&callout('Click “Agree and Check Your Options”','Review the terms below and click <b>Agree and Check Your Options</b> on the iPad.','p');
+  
   if(sweepNext)primeStepArrowSweep(140);
  }
 }
 $('#vlink').onclick=()=>{if(!S.emailSent||S.ev)return;S.ev=true;
  const vl=$('#vlink');if(vl){vl.disabled=true;vl.textContent='✓ Email verified';vl.style.background='#1f9d55';vl.style.cursor='default';}
  if($('#ml1')){$('#ml1').classList.remove('hot');$('#ml1').innerHTML='<b>Sunbit <span style="float:right;font-weight:700;color:#1f9d55">Verified ✓</span></b>Verify your email address<small>Your email address has been confirmed.</small>';}
- showPatScreen('ok');optUpd();syncOptCallouts(false);sfxScan();encourage('Email verified! Way to go 👏','👏',['👏','👍','✅']);
+ showPatScreen('ok');optUpd();syncOptCallouts(false);sfxScan();
  updateStepArrow();};
 // ---- options ----
 function optUpd(){
@@ -5349,7 +4554,7 @@ $('#b-copy').onclick=()=>{
  if(S.cp)return;
  S.cp=true;
  [['Adrian'],['Valente'],['03/24/1984'],['1234 Main Street'],['Anytown'],['CA'],['90210']].forEach((v,i)=>{const f=$('#f'+(i+1));f.value=v[0];if(i===2||i===3)f.classList.add('bl')});
- optUpd();syncOptCallouts(true);sfxPop();encourage('Details copied! One tap left 👍','👍',['👍','✨']);
+ optUpd();syncOptCallouts(true);sfxPop();
 };
 $('#b-agr').onclick=()=>{if($('#b-agr').dataset.r)go('appr');else $('#o-st').textContent=!S.cp?'Click “Copy to form” first.':'Waiting for email verification on the phone…'};
 // ---- amount ----
@@ -5372,59 +4577,18 @@ function hideAmtHandoff(){
 }
 function triggerAutoPatientAmt(skipInitialDelay=false){
  hideAmtHandoff();
- if(!S.autoPatient||cur!=='appr')return;
- const v=parseAmtVal(amt.value);
- if(v<60||$('#ext-over').classList.contains('on'))return;
- clearAutoPatient();
+ return;
+ 
+ 
+ 
  // Wait 1 second after typing stops, then count down 4 -> 3 -> 2 -> 1 (1 full second per number)
- let delayLeft=skipInitialDelay?0:1000;
- let countLeft=4000;
- let prev=performance.now();
- const el=$('#amt-handoff');
- const renderHandoff=()=>{
-  if(!el)return;
-  if(delayLeft>0){
-   el.style.display='none';
-   el.classList.remove('confirming');
-   return;
-  }
-  const secs=Math.min(4,Math.max(1,Math.ceil(countLeft/1000)));
-  el.style.display='inline-flex';
-  el.classList.add('confirming');
-  el.innerHTML='<span class="ah-ring">'+secs+'s</span><span>Patient confirming amount is correct'+(S.autoPaused?' (Paused)':'')+'…</span>';
- };
- renderHandoff();
- amtCountIv=setInterval(()=>{
-  const now=performance.now();
-  if(cur!=='appr'||!S.autoPatient||parseAmtVal(amt.value)<60||$('#ext-over').classList.contains('on')){
-   hideAmtHandoff();
-   return;
-  }
-  if(S.autoPaused){
-   prev=now;
-   renderHandoff();
-   return;
-  }
-  const dt=(now-prev)/(S.autoSpeed||1);
-  prev=now;
-  if(delayLeft>0){
-   delayLeft-=dt;
-   if(delayLeft<=0){
-    const over=-delayLeft;
-    delayLeft=0;
-    countLeft-=over;
-    renderHandoff();
-   }
-   return;
-  }
-  countLeft-=dt;
-  if(countLeft<=0){
-   hideAmtHandoff();
-   scheduleAutoPatient('appr',250);
-  }else{
-   renderHandoff();
-  }
- },60);
+ 
+ 
+ 
+ 
+ 
+ 
+ 
 }
 amt.onkeydown=e=>{
  if(e.key==='Enter'){
@@ -5432,13 +4596,12 @@ amt.onkeydown=e=>{
   const v=parseAmtVal(amt.value);
   if(v<60){$('#amt-e').textContent='Enter a purchase amount of at least $60.';return}
   amt.blur();
-  if(S.autoPatient)triggerAutoPatientAmt(true);
-  else $('#b-amt').click();
+  $('#b-amt').click();
  }
 };
 let amtUnderWarnT=null;
 amt.onblur=()=>{
- if(cur==='appr'&&S.autoPatient){
+ if(cur==='appr'&&false){
   const v=parseAmtVal(amt.value);
   if(v>0&&v<60){
    clearTimeout(amtUnderWarnT);
@@ -5455,7 +4618,7 @@ amt.oninput=()=>{
  const intStr=parts[0].slice(0,5);
  const hasDot=parts.length>1;
  const decStr=hasDot?parts[1].slice(0,2):'';
- if(!intStr&&!hasDot){amt.value='$ ';hideAmtHandoff();clearAutoPatient();$('#amt-e').textContent='';if(cur==='appr')co.classList.remove('done-step');return}
+ if(!intStr&&!hasDot){amt.value='$ ';hideAmtHandoff();$('#amt-e').textContent='';if(cur==='appr')co.classList.remove('done-step');return}
  const intFormatted=intStr?(+intStr).toLocaleString('en-US'):'0';
  amt.value='$ '+intFormatted+(hasDot?'.'+decStr:'');
  $('#amt-e').textContent='';
@@ -5463,21 +4626,8 @@ amt.oninput=()=>{
   const v=parseAmtVal(amt.value);
   const okA=v>=60;
   co.classList.toggle('done-step',okA);
-  if(S.autoPatient)updateStepArrow();
-  if(S.autoPatient){
-   hideAmtHandoff();
-   clearAutoPatient();
-   if(okA){
-    triggerAutoPatientAmt(false);
-   }else if(v>0){
-    amtUnderWarnT=setTimeout(()=>{
-     if(cur==='appr'&&S.autoPatient){
-      const curV=parseAmtVal(amt.value);
-      if(curV>0&&curV<60)$('#amt-e').textContent='Enter a purchase amount of at least $60.';
-     }
-    },900);
-   }
-  }
+  
+  
  }
 };
 $('#b-amt').onclick=()=>{
@@ -5512,7 +4662,7 @@ function renderPlans(){const c=calc(),d=new Date(),f=new Date(d.getTime()+30*864
   S.clickedPlans.add(S.n);
   renderPlans();
   sfxPop();
-  if(!S.autoPatient && S.sawSee && !$('#m-see')?.classList.contains('on')){
+  if(S.sawSee && !$('#m-see')?.classList.contains('on')){
    const rem=[18,24,36].filter(x=>!S.clickedPlans.has(x));
    if(rem.length===0){
     callout2('All 3 options reviewed — click Continue','Great! You checked all 3 monthly options. Now tap <b>Continue</b> on the iPad.','p');
@@ -5530,13 +4680,13 @@ function updDpPreview(){
  const minDp=baseDp(),maxTot=maxCheckoutDp(),add=+$('#dp-add').value.replace(/\D/g,'')||0,maxAdd=Math.max(0,maxTot-minDp);
  $('#dp-new').textContent=fm(Math.min(maxTot,minDp+add))+(add>maxAdd?' (max allowed = '+fm(maxTot)+')':'');
 }
-$('#b-dp').onclick=()=>{clearAutoPatient();const minDp=baseDp();$('#dp-term').textContent=S.n;$('#dp-min').textContent=fm(minDp);$('#dp-add').value=S.extraDp>0?'$ '+S.extraDp.toLocaleString('en-US'):'';$('#dp-e').textContent='';updDpPreview();$('#m-dp').classList.add('on');$('#dp-add').focus();sfxPop()};
+$('#b-dp').onclick=()=>{const minDp=baseDp();$('#dp-term').textContent=S.n;$('#dp-min').textContent=fm(minDp);$('#dp-add').value=S.extraDp>0?'$ '+S.extraDp.toLocaleString('en-US'):'';$('#dp-e').textContent='';updDpPreview();$('#m-dp').classList.add('on');$('#dp-add').focus();sfxPop()};
 $('#dp-add').oninput=()=>{const v=$('#dp-add').value.replace(/\D/g,'').slice(0,4);$('#dp-add').value=v!==''?'$ '+(+v).toLocaleString('en-US'):'';$('#dp-e').textContent='';updDpPreview()};
-$('#dp-can').onclick=()=>{closeModal('#m-dp');if(S.autoPatient&&S.sawSee)scheduleAutoPatient('plans')};
+$('#dp-can').onclick=()=>{closeModal('#m-dp');};
 $('#dp-ok').onclick=()=>{const minDp=baseDp(),maxTot=maxCheckoutDp(),add=+$('#dp-add').value.replace(/\D/g,'')||0,maxAdd=Math.max(0,maxTot-minDp);
  if(add>maxAdd){$('#dp-e').textContent='Additional amount cannot exceed '+fm(maxAdd)+' (max 35% of purchase price = '+fm(maxTot)+').';return}
- S.extraDp=add;closeModal('#m-dp');renderPlans();sfxPop();if(S.autoPatient&&S.sawSee)scheduleAutoPatient('plans')};
-$('#b-see').onclick=()=>{clearAutoPatient();clearTyping();S.sawSee=true;$('#b-plan').classList.remove('off');$('#plan-e').textContent='';const c=calc(),y=new Date();y.setMonth(y.getMonth()+promoMonths());
+ S.extraDp=add;closeModal('#m-dp');renderPlans();sfxPop();};
+$('#b-see').onclick=()=>{clearTyping();S.sawSee=true;$('#b-plan').classList.remove('off');$('#plan-e').textContent='';const c=calc(),y=new Date();y.setMonth(y.getMonth()+promoMonths());
  const dtFmt=y.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
  $('#s-dt').textContent=dtFmt;
  if($('#s-dt2'))$('#s-dt2').textContent=dtFmt;
@@ -5555,7 +4705,7 @@ const closeSeeModal=()=>{
  talkRight('Let’s choose an option and continue.', 'm', 24);
  primeStepArrowSweep(120);
  updateStepArrow();
- if(S.autoPatient)scheduleAutoPatient('plans');
+ 
 };
 $('#s-ok').onclick=closeSeeModal;
 if($('#s-x'))$('#s-x').onclick=closeSeeModal;
@@ -5577,7 +4727,7 @@ $('#b-plan').onclick=()=>{
 // ---- payment method / card ----
 $('#t-deb').onclick=()=>go('ds');
 $('#t-chk').onclick=()=>{$('#pm-e').textContent='The patient can use manual mail payment to schedule monthly payments, but a debit card is required for the amount due at checkout. Choose Debit Card for this demo.'};
-$('#b-man').onclick=()=>{dragOn=false;dg=false;ip.classList.remove('dr');$('#phone-box')?.classList.remove('aside');$('#sb-wrap')?.classList.remove('aside');fillCard(false);go('dc')};
+$('#b-man').onclick=()=>{dragOn=false;dg=false;ip.classList.remove('dr');$('#phone-box')?.classList.remove('aside');fillCard(false);go('dc')};
 const dc1=$$('.dc1');
 function dchk(){const ok=$('#c1').value&&$('#c3').value&&[...$$('.cn')].every(e=>e.value.length===4)&&$('#ex1').value.length===2&&$('#ex2').value.length===2&&$('#cvv').value.length>=3;$('#b-dc').className='yb'+(ok?'':' off')}
 dc1.forEach(e=>e.oninput=()=>{if(e.inputMode==='numeric'||e.id==='ex1'||e.id==='ex2'||e.id==='cvv')e.value=e.value.replace(/\D/g,'');dchk()});
@@ -5587,7 +4737,7 @@ $('#b-dc').onclick=()=>{
  if($('#b-dc').classList.contains('off'))return;
  S.card=[...$$('.cn')][3].value;
  $('#m-card').classList.add('on');
- 0&&callout('Sunbit has not charged anything','When it says “Card Approved,” Sunbit has not charged anything. Click <b>Continue</b> to review the loan agreement.','p');
+ 
  sfxScan();
 };
 $('#m-exit').onclick=()=>location.reload();
@@ -5672,7 +4822,7 @@ if(window.PointerEvent){
 }
 $('#sign').onclick=()=>{$('#m-sig').classList.add('on');initSigCtx();sfxPop()};
 $('#clr').onclick=()=>{cx.clearRect(0,0,cv.width,cv.height);ink=false};
-$('#sdone').onclick=()=>{if(!ink)return;st.sig=true;closeModal('#m-sig');const s=$('#sign');s.classList.add('done');s.innerHTML='✓&nbsp; Signed';chk();sfxScan();encourage('Signed! Ready to finish strong 👏','👏',['👏','✍️','👍']);if(typeof updateStepArrow==='function')requestAnimationFrame(updateStepArrow);};
+$('#sdone').onclick=()=>{if(!ink)return;st.sig=true;closeModal('#m-sig');const s=$('#sign');s.classList.add('done');s.innerHTML='✓&nbsp; Signed';chk();sfxScan();if(typeof updateStepArrow==='function')requestAnimationFrame(updateStepArrow);};
 $('#agree').onclick=()=>{
  if($('#agree').dataset.r){
   $('#m-auth').classList.add('on');
@@ -5700,11 +4850,11 @@ $('#b-done').onclick=()=>{
 };
 $('#b-over').onclick=()=>{if($('#b-over').disabled)return;location.reload();};
 
-let autoRunId=0;
-function hidePatCursor(){}
-function clearAutoPatient(){}
-function scheduleAutoPatient(){}
-function isPatientOnlyTarget(){return false}
+
+
+
+
+
 function getElVisualCenter(el){
  if(!el)return null;
  // When inside `.ipad` (which uses CSS `zoom: zf`), compute exact visual viewport coordinates
@@ -5748,7 +4898,7 @@ function placeSpotlightPointer(el,label,subText='',isTut=false){
  if(!isTut && el.closest && el.closest('#phone-box') && !$('#phone-box').classList.contains('on')){
   showPatientPhone();
  }
- if(!isTut && el.closest && el.closest('#sb-wrap') && !$('#sb-wrap').classList.contains('on')){
+ if(!isTut && el.closest && el.closest('#sb-wrap') && !null.classList.contains('on')){
   openSbPhone();
  }
  if(idleEl)idleEl.classList.remove('idle-spot');
@@ -5757,7 +4907,7 @@ function placeSpotlightPointer(el,label,subText='',isTut=false){
  idleElevEls=[];
  idleEl=el;
  el.classList.add('idle-spot');
- if(el.id==='auto-ctl')positionAutoCtl();
+ if(el.id==='auto-ctl');
  const r=getElVisualRect(el)||el.getBoundingClientRect();
  if(!r.width||!r.height)return false;
  const skipSideElevate = Boolean(isTut && el && el.closest && el.closest('.side'));
@@ -5796,7 +4946,7 @@ function placeSpotlightPointer(el,label,subText='',isTut=false){
  ptr.style.top=Math.round(top)+'px';
  return true;
 }
-function setTutAutoBarPreview(){}
+
 let tutSampleCo=null;
 function showTutStep1Preview(){
  if(!tutSampleCo){
@@ -5822,42 +4972,42 @@ function hideTutStep1Preview(){
 }
 const TUT_STEPS=[
  {
-  onShow:()=>{setTutAutoBarPreview(false);hideTutStep1Preview();},
+  onShow:()=>{hideTutStep1Preview();},
   el:()=>$('#d-back'),
   title:'1/6 · Go Back Anytime',
   sub:'Need to revisit a screen? Click ‹ Back a step in the top left—or use ‹ Back inside the iPad.',
   next:'Next →'
  },
  {
-  onShow:()=>{setTutAutoBarPreview(false);hideTutStep1Preview();},
+  onShow:()=>{hideTutStep1Preview();},
   el:()=>$('#d-help'),
   title:'2/6 · Need a Hint? Click Hint!',
   sub:'If you ever get lost on any step, click the Hint button here to highlight what to do next.',
   next:'Next →'
  },
  {
-  onShow:()=>{setTutAutoBarPreview(false);document.body.classList.add('tut-step5-on');showTutStep1Preview();},
+  onShow:()=>{document.body.classList.add('tut-step5-on');showTutStep1Preview();},
   el:()=>tutSampleCo||$('#co'),
   title:'3/6 · Step Boxes & Finger Pointer',
   sub:'Step boxes show each step (e.g., Step 1: Start the demo), and the finger pointer points to what needs to be done next.',
   next:'Next →'
  },
  {
-  onShow:()=>{setTutAutoBarPreview(false);hideTutStep1Preview();},
+  onShow:()=>{hideTutStep1Preview();},
   el:()=>$('#pat-lbl')||$('#phone-box'),
   title:'4/6 · Patient’s Phone (Email Verification)',
   sub:'Click here anytime to open Adrian’s phone—this is where the patient verifies their email address and receives their agreement.',
   next:'Next →'
  },
  {
-  onShow:()=>{setTutAutoBarPreview(false);hideTutStep1Preview();},
-  el:()=>$('#sb-lbl')||$('#sb-wrap'),
+  onShow:()=>{hideTutStep1Preview();},
+  el:()=>null,
   title:'5/6 · Your Phone (Sunbeast App)',
   sub:'Click here to open your Sunbeast rewards app, track your points (+50 for approval, +400 for purchase), and activate Extra Cash.',
   next:'Next →'
  },
  {
-  onShow:()=>{setTutAutoBarPreview(false);hideTutStep1Preview();},
+  onShow:()=>{hideTutStep1Preview();},
   el:()=>$('#ipad'),
   title:'6/6 · Drag the iPad to Scan',
   sub:'On the ID & Debit Card steps, click & drag the iPad onto the card to scan it!',
@@ -5873,18 +5023,13 @@ function renderQuickTutorial(){
  $('#tut-next').textContent=step.next;
  placeSpotlightPointer(target,step.title,step.sub,true);
 }
-function startQuickTutorial(){
- if(cur!=='welcome')return;
- S.tutActive=true;
- tutIdx=0;
- renderQuickTutorial();
-}
+
 function endQuickTutorial(){
  const wasActive=S.tutActive;
  tutIdx=-1;
  S.tutActive=false;
  hideTutStep1Preview();
- setTutAutoBarPreview(false);
+ 
  clearIdleHint();
  if(wasActive && cur==='welcome'){
   startWelcomeVoice();
@@ -5937,8 +5082,8 @@ function advanceTutorialOnDocClick(e){
 }
 document.addEventListener('click',advanceTutorialOnDocClick,true);
 function getNextTarget(){
- if($('#sb-intro-ov')?.classList.contains('on'))return[$('#sb-intro-go'),'Click Got it to start the demo'];
- if($('#pre-ov').classList.contains('on')){if($('#pre-step3')?.style.display!=='none')return[$('#pre-go'),'Choose device & click Start Demo'];if($('#pre-step2')?.style.display!=='none')return[$('#pre-next2'),'Choose mode & click Next'];return[$('#pre-name').value.trim()?$('#pre-next'):$('#pre-name'),'Enter your name & click Next'];}
+ 
+ if($('#pre-ov').classList.contains('on')){if(undefined!=='none')return[$('#pre-go'),'Choose device & click Start Demo'];if(undefined!=='none')return[null,'Choose mode & click Next'];return[$('#pre-name').value.trim()?null:$('#pre-name'),'Enter your name & click Next'];}
  if($('#ext-over').classList.contains('on'))return[$('#ov-ok'),'Click Proceed here'];
  if($('#m-menu').classList.contains('on'))return[$('#mn-close'),'Close menu or Exit'];
  if($('#m-mkem').classList.contains('on'))return[$('#mk-ok'),'Click Create & Use'];
@@ -6015,13 +5160,10 @@ function getNextTarget(){
  }
  if(cur==='ty'){
   if((SB_BASE+S.sbPts)>=1000 && !S.extraCashActive){
-   if($('#sb-bronze-modal')?.classList.contains('on'))return[$('#sb-slide-knob')||$('#sb-slide-track'),'Slide right to activate Extra Cash'];
-   if($('#sb-app')?.classList.contains('on')){
-    if(!S.bronzeModalShown)return['WAIT_SB',null];
-    return[$('#sb-reopen-unlock')||$('#sb-away'),'Tap Activate $7/purch'];
-   }
-   if($('#sb-wrap')?.classList.contains('on'))return[$('#app-sunbeast'),'Tap the Sunbeast app'];
-   return[$('#sb-wrap'),'Open Sunbeast to activate Extra Cash'];
+   
+   
+   
+   return[null,'Open Sunbeast to activate Extra Cash'];
   }
   if(!S.postEmailViewed){
    if($('#phone-box')?.classList.contains('on')){
@@ -6035,26 +5177,12 @@ function getNextTarget(){
  }
  return null;
 }
-function showIdleHint(){}
+
 function resetIdle(){
  if(tutIdx>=0)return;
  clearIdleHint();
 }
-function isMerchantActionNow(){
- if($('#ext-over')?.classList.contains('on'))return true;
- if($('#m-menu')?.classList.contains('on')||$('#m-dp')?.classList.contains('on')||$('#m-see')?.classList.contains('on')||$('#m-txn')?.classList.contains('on'))return true;
- if(cur==='id')return true;
- if(cur==='appr')return parseAmtVal(amt?.value||'')<60;
- if(['welcome','ds'].includes(cur))return true;
- if(cur==='ty'){
-  const needsSb=(SB_BASE+S.sbPts)>=1000 && !S.extraCashActive;
-  const sbOpenNow=Boolean($('#sb-wrap')?.classList.contains('on'));
-  const patOpenNow=Boolean($('#phone-box')?.classList.contains('on'));
-  return needsSb || sbOpenNow || (S.postEmailViewed && !patOpenNow);
- }
- if(cur==='plans' && ['next','seehow-intro','seehow','ok'].includes(plansPhase))return true;
- return false;
-}
+
 let arrowHideUntil=0,arrowSweepId=0,arrowSweeping=false,arrowSweepAnim=null;
 function stopStepArrowAnim(){
  if(arrowSweepAnim){try{arrowSweepAnim.cancel()}catch(e){}arrowSweepAnim=null;}
@@ -6090,7 +5218,7 @@ function getActiveStepTextCard(){
 function primeStepArrowSweep(delayMs=220){
  const canGuideDragNow=(dragOn && !dg && ix===0 && iy===0 && (cur!=='id' || S.idFlipped));
  const needsIdFlipNow=(cur==='id' && !S.idFlipped);
- if(S.tyIntroActive || document.body.classList.contains('plans-seq-lock') || (!needsIdFlipNow && !canGuideDragNow && (dragOn || cur==='id' || cur==='ds')) || sbAwardActive || activeVoiceCount>0 || $('#phone-box')?.classList.contains('on') || $('#sb-wrap')?.classList.contains('on')){
+ if(S.tyIntroActive || document.body.classList.contains('plans-seq-lock') || (!needsIdFlipNow && !canGuideDragNow && (dragOn || cur==='id' || cur==='ds')) || sbAwardActive || activeVoiceCount>0 || $('#phone-box')?.classList.contains('on') || undefined){
   hideStepArrowNow();
   return;
  }
@@ -6104,15 +5232,11 @@ function primeStepArrowSweep(delayMs=220){
   await wait(delayMs);
   if(run!==arrowSweepId)return;
   const canGuideDrag=(dragOn && !dg && ix===0 && iy===0 && (cur!=='id' || S.idFlipped));
-  if((!(cur==='id' && !S.idFlipped) && !canGuideDrag && (dragOn || cur==='id' || cur==='ds')) || sbAwardActive || activeVoiceCount>0 || $('#phone-box')?.classList.contains('on') || $('#sb-wrap')?.classList.contains('on') || Date.now()<arrowHideUntil || ($('#pre-ov')?.classList.contains('on') || $('#sb-intro-ov')?.classList.contains('on')) || tutIdx>=0 || S.tutActive || $('#spot-dim')?.classList.contains('on')){
+  if((!(cur==='id' && !S.idFlipped) && !canGuideDrag && (dragOn || cur==='id' || cur==='ds')) || sbAwardActive || activeVoiceCount>0 || $('#phone-box')?.classList.contains('on') || undefined || Date.now()<arrowHideUntil || ($('#pre-ov')?.classList.contains('on') || undefined) || tutIdx>=0 || S.tutActive || $('#spot-dim')?.classList.contains('on')){
    hideStepArrowNow();
    return;
   }
-  if(S.autoPatient && !S.autoPaused && !isMerchantActionNow()){
-   arrowSweeping=false;
-   updateStepArrow();
-   return;
-  }
+  
   const card=getActiveStepTextCard();
   if(!card || card.classList.contains('voice')){
    arrowSweeping=false;
@@ -6144,19 +5268,16 @@ function updateStepArrow(){
  const ar=$('#step-arrow'),ic=$('#sa-icon');
  if(!ar||!ic)return;
  const patOpenNow=Boolean($('#phone-box')?.classList.contains('on'));
- const sbOpenNow=Boolean($('#sb-wrap')?.classList.contains('on'));
+ const sbOpenNow=Boolean(undefined);
  const anyPhoneOpen=patOpenNow || sbOpenNow;
  const needsIdFlip=(cur==='id' && !S.idFlipped);
  const canGuideDrag=(dragOn && !dg && ix===0 && iy===0 && (cur!=='id' || S.idFlipped));
  // Hide immediately whenever not ready to move (while actively dragging, voice quips, Sunbeast award, tutorial/help, or Auto-Patient's turn)
- if(S.tyIntroActive || document.body.classList.contains('plans-seq-lock') || Date.now()<(typeof ipadSettleUntil==='number'?ipadSettleUntil:0) || document.querySelector('.modal.out') || (!anyPhoneOpen && !needsIdFlip && !canGuideDrag && (dragOn || cur==='id' || cur==='ds')) || sbAwardActive || activeVoiceCount>0 || Date.now()<arrowHideUntil || ($('#pre-ov')?.classList.contains('on') || $('#sb-intro-ov')?.classList.contains('on')) || tutIdx>=0 || S.tutActive || $('#spot-dim')?.classList.contains('on')){
+ if(S.tyIntroActive || document.body.classList.contains('plans-seq-lock') || Date.now()<(typeof ipadSettleUntil==='number'?ipadSettleUntil:0) || document.querySelector('.modal.out') || (!anyPhoneOpen && !needsIdFlip && !canGuideDrag && (dragOn || cur==='id' || cur==='ds')) || sbAwardActive || activeVoiceCount>0 || Date.now()<arrowHideUntil || ($('#pre-ov')?.classList.contains('on') || undefined) || tutIdx>=0 || S.tutActive || $('#spot-dim')?.classList.contains('on')){
   hideStepArrowNow();
   return;
  }
- if(S.autoPatient && !S.autoPaused && !isMerchantActionNow()){
-  hideStepArrowNow();
-  return;
- }
+ 
  if(document.querySelector('.scr.on .frame.ok')){
   hideStepArrowNow();
   return;
@@ -6169,27 +5290,7 @@ function updateStepArrow(){
   hideStepArrowNow();
   return;
  }
- if(false && sbOpenNow){
-  const hasUnviewedSbPts=S.sbLandedPts > S.sbDisplayedPts;
-  const needsExtraCashSb=(SB_BASE+S.sbPts)>=1000 && !S.extraCashActive;
-  if(hasUnviewedSbPts || needsExtraCashSb){
-   if(!$('#sb-app')?.classList.contains('on')){
-    target=$('#app-sunbeast');
-   }else if(S.sbDisplayedPts < S.sbPts){
-    target='WAIT_SB';
-   }else if(needsExtraCashSb){
-    if($('#sb-bronze-modal')?.classList.contains('on'))target=$('#sb-slide-track');
-    else if(!S.bronzeModalShown)target='WAIT_SB';
-    else target=$('#sb-reopen-unlock')||$('#sb-away');
-   }else{
-    target=$('#sb-lbl')||$('#sb-wrap');
-   }
-  }else if($('#sb-bronze-modal')?.classList.contains('on')){
-   target='WAIT_SB';
-  }else{
-   target=$('#sb-lbl')||$('#sb-wrap');
-  }
- }
+ 
  if(target===ip){
   const gh=$('#ipad-grab-hand');
   if(gh && gh.offsetWidth>0)target=gh;
@@ -6207,16 +5308,16 @@ function updateStepArrow(){
   target=$('#pat-lbl')||$('#phone-box');
  }
  // If target is Sunbeast while docked closed, point right at the visible Sunbeast tab pill (`#sb-lbl`)!
- if((target.id==='sb-wrap' || (target.closest && target.closest('#sb-wrap'))) && !$('#sb-wrap').classList.contains('on')){
+ if((target.id==='sb-wrap' || (target.closest && target.closest('#sb-wrap'))) && !null.classList.contains('on')){
   if(S.device==='mobile' && document.body.classList.contains('mob-scrolled')){
    ar.classList.remove('on','reading');
    return;
   }
-  target=$('#sb-lbl')||$('#sb-wrap');
+  target=null;
  }
  // Anchor to the static slider track instead of the oscillating knob so the pointer stays steady
  if(target.id==='sb-slide-knob'){
-  target=$('#sb-slide-track')||target;
+  target=target;
  }
  let r=getElVisualRect(target)||target.getBoundingClientRect();
  if(!r || !r.width || !r.height){
@@ -6246,7 +5347,7 @@ function updateStepArrow(){
   left=r.left-sz-4;
   top=r.top+r.height/2-sz/2;
   dir='dir-right';glyph='👉';
- }else if(target.id==='sb-lbl' && S.device==='desktop' && $('#sb-quip')?.classList.contains('on')){
+ }else if(target.id==='sb-lbl' && S.device==='desktop' && undefined){
   // Avoid overlapping the quip bubble above the docked Sunbeast pill on desktop
   left=r.right+gap;
   top=r.top+r.height/2-sz/2;
@@ -6268,15 +5369,9 @@ function updateStepArrow(){
  }
  left=Math.max(6,Math.min(innerWidth-sz-6,left));
  top=Math.max(6,Math.min(innerHeight-sz-6,top));
- const sbW=$('#sb-wrap');
+ const sbW=null;
  const targetInsideSb=Boolean(target.closest && target.closest('#sb-wrap'));
- if(sbW && sbW.classList.contains('on') && !targetInsideSb){
-  const sr=sbW.getBoundingClientRect();
-  if(left+sz > sr.left-6 && left < sr.right+6 && top+sz > sr.top-6 && top < sr.bottom+6){
-   ar.classList.remove('on','reading');
-   return;
-  }
- }
+ 
  const nextL=Math.round(left)+'px',nextT=Math.round(top)+'px';
  const nextCls='step-arrow on '+dir;
  if(ar.className!==nextCls)ar.className=nextCls;
@@ -6289,10 +5384,10 @@ function updateStepArrow(){
  }
 }
 function syncPhoneAttention(){
- const patBox=$('#phone-box'),sbWrap=$('#sb-wrap');
+ const patBox=$('#phone-box'),sbWrap=null;
  if($('#ext-over')?.classList.contains('on')){
   if(patBox)patBox.classList.remove('needs-click');
-  if(sbWrap)sbWrap.classList.remove('needs-click','glow-pulse');
+  
   return;
  }
  const patOpen=Boolean(patBox?.classList.contains('on'));
@@ -6300,15 +5395,11 @@ function syncPhoneAttention(){
  const sbDoneForTy=!needsExtraCash;
  const patNeeds=(cur==='opt' && S.emailSent && !S.ev) || (cur==='ty' && sbDoneForTy && !S.postEmailViewed);
  const hasUnviewedPts=S.sbLandedPts > S.sbDisplayedPts;
- const sbOpen=Boolean(sbWrap?.classList.contains('on'));
- const sbAppOpen=Boolean($('#sb-app')?.classList.contains('on'));
+ const sbOpen=Boolean(undefined);
+ const sbAppOpen=Boolean(undefined);
  const sbNeeds=hasUnviewedPts || needsExtraCash;
  if(patBox)patBox.classList.toggle('needs-click',patNeeds && !patOpen);
- if(sbWrap){
-  sbWrap.classList.toggle('needs-click',sbNeeds && !sbOpen);
-  if(sbNeeds && !sbAppOpen)sbWrap.classList.add('glow-pulse');
-  if(!sbNeeds)sbWrap.classList.remove('glow-pulse');
- }
+ 
  const tyFocusSb=(cur==='ty' && !S.tyIntroActive && !$('#ext-over')?.classList.contains('on') && needsExtraCash);
  const tyFocusPat=(cur==='ty' && !S.tyIntroActive && !$('#ext-over')?.classList.contains('on') && !needsExtraCash && !S.postEmailViewed);
  document.body.classList.toggle('ty-focus-sb',tyFocusSb);
@@ -6324,7 +5415,7 @@ function syncPhoneAttention(){
 }
 if($('#phone-blur-bg'))$('#phone-blur-bg').onclick=()=>{
  if($('#phone-box')?.classList.contains('on') && cur!=='opt'){hidePatientPhone(true);sfxPop();}
- if($('#sb-wrap')?.classList.contains('on')){hideSbPhone();sfxPop();}
+ 
 };
 setInterval(()=>{syncSeeHowFocus();syncPhoneAttention();window.__saThrottled();},220);
 addEventListener('scroll',updateStepArrow,{passive:true});
@@ -6624,7 +5715,7 @@ renderPlans = function(){
 // Phase 3: "See how" -> modal opens, iPad glides back, talk track explains the higher payment, pointer goes to OK
 $('#b-see').onclick=function(){
  if(plansPhase!=='seehow' && plansPhase!=='continue')return;
- clearAutoPatient();
+ 
  plansClearTimers();
  plansPhase='ok';
  S.sawSee=true;
@@ -6762,7 +5853,7 @@ addEventListener("resize",fit);
    if(cur === 'opt'){
     const p = $('#phone-box');
     showPatScreen('home');
-    if(p){ p.style.display = 'flex'; p.style.opacity='1'; p.style.transform=''; p.style.transition='transform .48s cubic-bezier(.18,1.18,.32,1), opacity .32s ease'; void p.offsetWidth; p.classList.add('on'); }
+    if(p){ p.style.display = 'flex'; p.style.opacity='1'; p.style.transform=''; p.style.transition='transform .48s cubic-bezier(.18,1.18,.32,1), opacity .32s ease';  p.classList.add('on'); }
     setTimeout(()=>shootEmojiToPhone(btnEl, '📩'), 160);
    }
   };
@@ -6907,11 +5998,7 @@ addEventListener("resize",fit);
   arrowHideUntil = 0;
   if(!ar || !ic) return;
   const tipsEl = document.getElementById('tips') || document.querySelector('.tips');
-  if(false){
-   ar.className = 'step-arrow';
-   ar.style.display = '';
-   return;
-  }
+  
   const _plansSpot = document.body.classList.contains('plans-see-spot');   // iPad is centred on purpose here, keep the pointer
   if(dg || (!_plansSpot && (Math.abs(ix) > 1 || Math.abs(iy) > 1)) || Date.now() < ipadSettleUntil){
    ar.className = 'step-arrow';
@@ -6958,11 +6045,7 @@ addEventListener("resize",fit);
    ar.style.display = '';
    return;
   }
-  if(document.getElementById('sb-wrap')?.classList.contains('on')){
-   ar.className = 'step-arrow';
-   ar.style.display = '';
-   return;
-  }
+  
   if(document.body.classList.contains('id-front-warn')){
    const idCardEl = document.getElementById('obj') || document.getElementById('id-flip-wrap');
    if(idCardEl){
@@ -7269,7 +6352,7 @@ addEventListener("resize",fit);
     if(dist < 130*(parseFloat(obj.style.zoom)||1) && !document.body.classList.contains('id-front-warn')){
      document.body.classList.add('id-front-warn');
      const fw=$('#id-flip-wrap');
-     if(fw){fw.classList.remove('id-flip-shake');void fw.offsetWidth;fw.classList.add('id-flip-shake');}
+     if(fw){fw.classList.remove('id-flip-shake');fw.classList.add('id-flip-shake');}
      tone(240,0.09,'triangle',0.06,0);
      typeIdScreenTalk('Let\u2019s now flip the ID to the back and scan the little fuzzy barcode.', true, true);
    }
@@ -7584,7 +6667,7 @@ window.__saThrottled=function(){const n=performance.now();if(n-(window.__saThrot
 
 /* This build ships without the Sunbeast phone markup; its "Extra Cash" gate must never block the finale */
 (function noGhostSunbeastGate(){
- const gone=()=>!document.getElementById('sb-wrap');
+ const gone=()=>true;
  if(gone())S.extraCashActive=true;
  const _oe=onEnter;
  onEnter=function(id){ if(gone())S.extraCashActive=true; return _oe.apply(this,arguments); };
@@ -7699,7 +6782,7 @@ window.promoMonths=function(){const p=+S.P||0;return p<500?3:p<2800?12:p<4800?18
   c.style.transition='none';
   c.style.left=Math.round(l)+'px';c.style.top=Math.round(t)+'px';
   if(w){c.style.width=Math.round(w)+'px';c.style.maxWidth=Math.round(w)+'px';}
-  void c.offsetWidth;
+  
   // the box has CSS margins: put its visible edge exactly on the target, so the next pass sees "already there" instead of nudging forever
   try{const q=c.getBoundingClientRect();const dx=q.left-Math.round(l),dy=q.top-Math.round(t);if(q.width>10&&Math.abs(dx)>1&&Math.abs(dx)<80)c.style.left=Math.round(l-dx)+'px';if(q.width>10&&Math.abs(dy)>1&&Math.abs(dy)<80)c.style.top=Math.round(t-dy)+'px';}catch(e){}
   requestAnimationFrame(()=>{c.style.transition='';});
@@ -7858,7 +6941,7 @@ window.promoMonths=function(){const p=+S.P||0;return p<500?3:p<2800?12:p<4800?18
     p.style.display='flex';
     set('left',cs.l);set('bottom',cs.b);set('transform-origin',cs.o);set('transition','none');set('transform',cs.t);
     set('opacity','1');
-    void p.offsetWidth;
+    
     const end=m?'matrix('+[m.a,m.b,m.c,m.d,m.e,m.f+innerHeight*1.15].join(',')+')':'translateY(115vh)';
     set('transition','transform .46s cubic-bezier(.5,0,.75,.4), opacity .4s ease .06s');
     set('transform',end);set('opacity','0');
@@ -8237,10 +7320,8 @@ function stdCenter(){
   body.classList.toggle('adv-center',on);sync();
   const after=ip.getBoundingClientRect();
   const dx=before.left-after.left;
-  if(Math.abs(dx)>2&&!on){
-   ipadSettleUntil=Date.now()+560;window.__glideUntil=Date.now()+560;hideStepArrowNow();
-   ip.style.transition='none';ip.style.transform='translate('+dx+'px,0px)';void ip.offsetWidth;
-   ip.style.transition='transform .52s cubic-bezier(.22,1,.36,1)';ip.style.transform='none';
+  if(Math.abs(dx)>2){
+   ipadSettleUntil=Date.now()+1000;window.__glideUntil=Date.now()+1000;hideStepArrowNow();
   }
   try{co.dataset.fixedReady='';}catch(e){}
   setTimeout(()=>{try{positionTalkBoxesSmart();}catch(e){}try{co.setAttribute('data-re',Date.now());}catch(e){}},640);
@@ -8334,7 +7415,7 @@ function stdCenter(){
 
  window.__advBlock=function(){try{if(cur!=='id'&&cur!=='ds')return false;return !!active||(!shown.has(cur)&&!!T[cur]);}catch(e){return false;}};
  function keyFor(){
-  if(document.getElementById('pre-ov')?.classList.contains('on')||document.getElementById('ext-over')?.classList.contains('on')||document.getElementById('sb-intro-ov')?.classList.contains('on')||S.tutActive||tutIdx>=0)return null;
+  if(document.getElementById('pre-ov')?.classList.contains('on')||document.getElementById('ext-over')?.classList.contains('on')||undefined||S.tutActive||tutIdx>=0)return null;
   const m=modalTop();
   if(m){const k='@'+m;return T[k]?{key:k}:null;}
   return T[cur]?{key:cur}:null;
@@ -8355,10 +7436,8 @@ function stdCenter(){
   body.classList.toggle('adv-center',on);syncSide();
   const after=ip.getBoundingClientRect();
   const dx=before.left-after.left;
-  if(Math.abs(dx)>2&&!on){
-   ipadSettleUntil=Date.now()+560;window.__glideUntil=Date.now()+560;hideStepArrowNow();
-   ip.style.transition='none';ip.style.transform='translate('+dx+'px,0px)';void ip.offsetWidth;
-   ip.style.transition='transform .52s cubic-bezier(.22,1,.36,1)';ip.style.transform='none';
+  if(Math.abs(dx)>2){
+   ipadSettleUntil=Date.now()+1000;window.__glideUntil=Date.now()+1000;hideStepArrowNow();
   }
   try{co.dataset.fixedReady='';}catch(e){}
   setTimeout(()=>{try{positionTalkBoxesSmart();}catch(e){}try{co.setAttribute('data-re',Date.now());}catch(e){}},640);
@@ -8457,7 +7536,7 @@ function stdCenter(){
  ['pointerdown','keydown','mousemove','touchstart','wheel'].forEach(ev=>addEventListener(ev,()=>{if(active)armIdle();},true));
  setInterval(placeHint,250);
  // the iPad can't be touched until "Got it" — a tap on it just nudges the button
- shield.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const g=document.getElementById('adv-go');if(g){g.classList.remove('nudge');void g.offsetWidth;g.classList.add('nudge');}},true);
+ shield.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const g=document.getElementById('adv-go');if(g){g.classList.remove('nudge');g.classList.add('nudge');}},true);
  shield.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();},true);
 
  // ---- layout: callouts in the free space left / right of the iPad, each wired to what it explains ----
@@ -8946,8 +8025,8 @@ function stdCenter(){
   clearInterval(iv);window.__idWait=false;B.classList.remove('id-wait');window.__idBusyUntil=Date.now()+1850;
   o.style.transition='none';o.style.opacity='';o.style.visibility='';
   try{if(window.__idPlaceNow)window.__idPlaceNow();}catch(e){}
-  o.classList.remove('hand-in');void o.offsetWidth;o.classList.add('hand-in');
-  o.querySelectorAll('.pat-arm-back,.pat-thumb-front').forEach(a=>{a.style.animation='none';void a.offsetWidth;a.style.animation='';});   // the arm hands the card over now, not while the iPad was still moving
+  o.classList.remove('hand-in');o.classList.add('hand-in');
+  o.querySelectorAll('.pat-arm-back,.pat-thumb-front').forEach(a=>{a.style.animation='none';a.style.animation='';});   // the arm hands the card over now, not while the iPad was still moving
  };
  const _sh=show;
  show=function(id){
@@ -9377,6 +8456,36 @@ function __objBottom(r){
   const now=Date.now();if(now-t>2500)n=0;t=now;n++;
   if(n>=10){n=0;if(unlocked){panel?closePanel():openPanel();}else askPw();}
  },true);
+})();
+
+/* v409: the iPad glides — whenever the page moves it sideways (ID / debit-card scan steps: left to make room for the talk track, and back to the right afterwards) it now eases there smoothly instead of jumping or stepping. One compositor-friendly animation, same in every browser, never while it is being dragged. */
+(function(){
+ const ip=document.getElementById('ipad');if(!ip)return;
+ const DUR=950,EASE='cubic-bezier(.45,.05,.2,1)';
+ let last=null,anim=null;
+ const reduce=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+ const foreign=()=>{try{return ip.getAnimations().some(a=>a!==anim&&typeof CSSTransition!=='undefined'&&a instanceof CSSTransition);}catch(e){return false;}};
+ function check(){
+  if(!ip.offsetWidth){last=null;return;}
+  if(anim)return;
+  const r=ip.getBoundingClientRect();
+  if(last&&!dg&&ix===0&&iy===0&&!document.body.classList.contains('dev-mobile')&&!foreign()){
+   const dx=last.L-r.left,dy=last.T-r.top;
+   if(Math.abs(dx)>40&&Math.abs(dy)<10&&!reduce()&&ip.animate){
+    const z=parseFloat(ip.style.zoom)||1;
+    window.__glideUntil=Date.now()+DUR;
+    try{ip.style.willChange='transform';}catch(e){}
+    anim=ip.animate([{transform:'translate3d('+(dx/z)+'px,0,0)'},{transform:'translate3d(0,0,0)'}],{duration:DUR,easing:EASE});
+    const done=()=>{if(!anim)return;anim=null;try{ip.style.willChange='';}catch(e){}const q=ip.getBoundingClientRect();last={L:q.left,T:q.top};};
+    anim.onfinish=done;anim.oncancel=done;
+    return;
+   }
+  }
+  last={L:r.left,T:r.top};
+ }
+ const _s=show;
+ show=function(id){const r=_s.apply(this,arguments);try{check();}catch(e){}return r;};
+ (function loop(){try{check();}catch(e){}requestAnimationFrame(loop);})();
 })();
 
 </script>
