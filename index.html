@@ -8944,7 +8944,7 @@ function stdCenter(){
   if(Date.now()<(window.__idHoldUntil||0))return;
   if(Date.now()-(window.__idHandAt||0)<900)return;window.__idHandAt=Date.now();
   clearInterval(iv);window.__idWait=false;B.classList.remove('id-wait');window.__idBusyUntil=Date.now()+1850;
-  o.style.visibility='';
+  o.style.transition='none';o.style.opacity='';o.style.visibility='';
   try{if(window.__idPlaceNow)window.__idPlaceNow();}catch(e){}
   o.classList.remove('hand-in');void o.offsetWidth;o.classList.add('hand-in');
   o.querySelectorAll('.pat-arm-back,.pat-thumb-front').forEach(a=>{a.style.animation='none';void a.offsetWidth;a.style.animation='';});   // the arm hands the card over now, not while the iPad was still moving
@@ -9243,7 +9243,7 @@ function __objBottom(r){
    if(o.style.visibility==='hidden'&&settled&&document.querySelector('#adv-list .adv-card')&&(B.classList.contains('tips-park')||Date.now()-tipT0>500))o.style.visibility='visible';   // only shown once it is in its tips position
   }else{
    prev=null;tipT0=0;
-   if(fw&&fw.dataset.tipBack){delete fw.dataset.tipBack;if(!S.idFlipped)fw.classList.remove('show-back');}
+   if(!window.__idFading&&fw&&fw.dataset.tipBack){delete fw.dataset.tipBack;if(!S.idFlipped)fw.classList.remove('show-back');}
   }
  },50);
  // tips closing: the card steps out and the hand places it once, exactly like the normal flow (front side up)
@@ -9251,10 +9251,20 @@ function __objBottom(r){
   const on=tipsOnId();
   if(wasOn&&!on&&typeof cur!=='undefined'&&cur==='id'){
    const o=document.getElementById('obj'),fw=document.getElementById('id-flip-wrap');
-   if(fw&&fw.dataset.tipBack){delete fw.dataset.tipBack;if(!S.idFlipped)fw.classList.remove('show-back');}
-   if(o){o.style.visibility='hidden';o.style.translate='';o.style.transition='';}   // steps out while the overlay fades, then the hand places it (front side up)
-   window.__idWait=true;B.classList.add('id-wait');window.__idHoldUntil=Date.now()+320;
-   clearTimeout(window.__idHT);window.__idHT=setTimeout(()=>{if(typeof cur!=='undefined'&&cur==='id'&&!B.classList.contains('adv-tips-on'))window.__idHandIn(o);},330);
+   // the card fades out quickly (still showing the back); only when the fade has really finished does it turn to the front out of sight, and the hand places it
+   window.__idFading=true;window.__idWait=true;B.classList.add('id-wait');window.__idHoldUntil=Date.now()+2500;
+   let done=false;
+   const finish=()=>{
+    if(done)return;done=true;
+    if(fw&&fw.dataset.tipBack){delete fw.dataset.tipBack;if(!S.idFlipped)fw.classList.remove('show-back');}
+    if(o){o.style.visibility='hidden';o.style.translate='';o.style.transition='';}
+    try{an&&an.cancel();}catch(e){}
+    window.__idFading=false;window.__idHoldUntil=0;
+    clearTimeout(window.__idHT);window.__idHT=setTimeout(()=>{if(typeof cur!=='undefined'&&cur==='id'&&!B.classList.contains('adv-tips-on'))window.__idHandIn(o);},60);
+   };
+   let an=null;
+   try{an=o.animate([{opacity:1},{opacity:0}],{duration:170,easing:'ease-out',fill:'forwards'});an.finished.then(finish,finish);}catch(e){finish();}
+   setTimeout(finish,900);
   }
   wasOn=on;
  }).observe(B,{attributes:true,attributeFilter:['class']});
