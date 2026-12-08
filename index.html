@@ -2758,8 +2758,20 @@ body.dev-desktop[data-step="ds"] #obj{margin-top:clamp(96px,calc(194px - max(0px
 body.adv-tips-on.tips-park[data-step="id"] #obj.on{left:var(--adv-ox) !important}
 /* v398: aim highlight while dragging the ID / iPad (barcode on the ID back, number line on the debit card) */
 @keyframes aimPulse{0%,100%{box-shadow:0 0 0 4px rgba(39,195,243,.28),0 0 14px 3px rgba(39,195,243,.55)}50%{box-shadow:0 0 0 7px rgba(39,195,243,.18),0 0 26px 8px rgba(39,195,243,.8)}}
-body.id-aim #obj .id-back-face .pdf417,body.id-aim #obj .dc .num{outline:3px solid #27c3f3;outline-offset:3px;border-radius:6px;animation:aimPulse 1s ease-in-out infinite}
+body.id-aim #obj .id-back-face .pdf417,body.id-aim #obj .dc .xx{outline:3px solid #27c3f3;outline-offset:3px;border-radius:6px;animation:aimPulse 1s ease-in-out infinite}
 body.dev-desktop #id-screen-talk.front-alert{width:400px !important;max-width:400px !important;box-sizing:border-box}
+
+/* ===== v399 ===== */
+body.dev-desktop[data-step="ds"] #obj{margin-top:var(--ds-mt,194px) !important}
+/* stronger aim highlight on the ID barcode; every printed line lights up on the debit card */
+@keyframes aimPulse{0%,100%{box-shadow:0 0 0 5px rgba(39,195,243,.40),0 0 20px 6px rgba(39,195,243,.75)}50%{box-shadow:0 0 0 9px rgba(39,195,243,.28),0 0 38px 14px rgba(39,195,243,.95)}}
+body.id-aim #obj .id-back-face .pdf417{outline:4px solid #00d0ff !important;outline-offset:4px;border-radius:7px;animation:aimPulse .9s ease-in-out infinite;background-color:rgba(0,208,255,.12)}
+body.id-aim #obj .dc .t,body.id-aim #obj .dc .wf,body.id-aim #obj .dc .chip,body.id-aim #obj .dc .vi,body.id-aim #obj .dc .yr,body.id-aim #obj .dc .db{outline:3px solid #00d0ff;outline-offset:3px;border-radius:6px;box-shadow:0 0 0 3px rgba(0,208,255,.28),0 0 14px 3px rgba(0,208,255,.7);animation:aimPulseS .9s ease-in-out infinite}
+@keyframes aimPulseS{0%,100%{box-shadow:0 0 0 3px rgba(0,208,255,.30),0 0 10px 2px rgba(0,208,255,.6)}50%{box-shadow:0 0 0 5px rgba(0,208,255,.20),0 0 20px 6px rgba(0,208,255,.95)}}
+/* the card-number and name lines are blurred, so their highlight is drawn on the card itself */
+body.id-aim #obj .dc::before,body.id-aim #obj .dc::after{content:"";position:absolute;pointer-events:none;border:3px solid #00d0ff;border-radius:7px;box-shadow:0 0 0 3px rgba(0,208,255,.28),0 0 14px 3px rgba(0,208,255,.7);animation:aimPulseS .9s ease-in-out infinite;z-index:3}
+body.id-aim #obj .dc::before{left:12px;top:116px;width:calc(62% + 12px);height:17px}
+body.id-aim #obj .dc::after{left:12px;bottom:22px;width:calc(40% + 12px);height:14px}
 
 </style>
 </head>
@@ -9163,6 +9175,33 @@ setInterval(()=>{if(!document.body.classList.contains('adv-tips-on'))document.bo
  document.addEventListener('pointerup',off,true);
  document.addEventListener('pointercancel',off,true);
  setInterval(()=>{if(B.classList.contains('id-aim')&&(typeof cur==='undefined'||(cur!=='id'&&cur!=='ds')))off();},300);
+})();
+
+/* v399: debit step — the card sits vertically centred beside the iPad with the talk track directly below it; measured from resting positions only, so nothing moves while the iPad is dragged */
+(function(){
+ let last=0;
+ setInterval(()=>{
+  const B=document.body,R=document.documentElement;
+  if(!B.classList.contains('dev-desktop')||B.getAttribute('data-step')!=='ds'){if(R.style.getPropertyValue('--ds-mt'))R.style.removeProperty('--ds-mt');return;}
+  const o=document.getElementById('obj'),ip=document.querySelector('.ipad'),co=document.getElementById('co');
+  if(!o||!ip||getComputedStyle(o).display==='none')return;
+  if(typeof ix!=='undefined'&&(Math.abs(ix)>1||Math.abs(iy)>1))return;                 // iPad being moved — leave everything where it is
+  const dc=o.querySelector('.dc'),cap=o.querySelector('.cap');if(!dc)return;
+  const q=dc.getBoundingClientRect();if(q.height<40)return;
+  const z=parseFloat(o.style.zoom)||1;
+  let ty=0;try{ty=parseFloat((getComputedStyle(o).translate||'0 0').split(' ')[1])||0;}catch(e){}
+  const restTop=q.top-ty*z, h=q.height;
+  const capExtra=cap?Math.max(0,cap.getBoundingClientRect().bottom-q.bottom):34;
+  const ir=ip.getBoundingClientRect();
+  const bkk=parseFloat(getComputedStyle(R).getPropertyValue('--bk'))||1;const boxH=Math.max((co&&co.getBoundingClientRect().height)||0,196*bkk);   // the box can be taller while its text types in
+  let want=ir.top+ir.height/2-h/2;
+  want=Math.min(want,innerHeight-16-boxH-14-capExtra-h);
+  want=Math.max(want,100);
+  const d=want-restTop;
+  if(Math.abs(d)<2)return;
+  const m=parseFloat(getComputedStyle(o).marginTop)||0;
+  R.style.setProperty('--ds-mt',Math.round((m+d/z)*10)/10+'px');
+ },120);
 })();
 
 </script>
