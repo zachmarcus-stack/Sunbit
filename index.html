@@ -1991,14 +1991,11 @@ body.plans-see-spot .ctl{filter:blur(6px) brightness(.65) !important;opacity:.45
  box-shadow:0 22px 56px rgba(2,12,34,.5);font-family:'Plus Jakarta Sans',Lato,sans-serif}
 #fin-card.on{display:block;animation:finCardIn .5s cubic-bezier(.16,1.2,.32,1) both}
 @keyframes finCardIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
-#fin-card .fc-chip{display:inline-block;background:#e0f2fe;color:#075985;border-radius:999px;padding:3px 11px;font:800 10.5px 'Plus Jakarta Sans',Lato,sans-serif;letter-spacing:.7px;text-transform:uppercase}
 #fin-card .fc-talk{margin:4px 0 0;background:rgba(14,165,233,.09);border-radius:10px;padding:9px 12px;font-size:15px;font-weight:800;line-height:1.3}
-#fin-card .fc-sub{margin:8px 2px 0;font-size:12.5px;line-height:1.4;color:#334155;font-weight:600}
 #fin-card .fc-btns{display:flex;gap:10px;margin-top:12px}
 #fin-card .fc-b{flex:1;height:42px;border-radius:10px;border:0;cursor:pointer;font:800 13.5px 'Plus Jakarta Sans',Lato,sans-serif;color:#fff;background:linear-gradient(160deg,#0284c7,#27c3f3);box-shadow:0 6px 16px rgba(2,132,199,.35);transition:transform .15s}
 #fin-card .fc-b:hover{transform:translateY(-2px)}
 #fin-card .fc-b.ghost{background:#fff;color:#17305a;border:2px solid #cbd5e1;box-shadow:none}
-#fin-card.tight .fc-sub{display:none}
 #fin-card.tighter{padding:8px 14px 10px}#fin-card.tighter .fc-talk{font-size:14px;margin-top:5px;padding:6px 10px}#fin-card.tighter .fc-btns{margin-top:8px}#fin-card.tighter .fc-b{height:34px}
 body.adv-mode #adv-pill{display:flex}
 #adv-pill{position:fixed;left:10px;top:12px;z-index:90;display:none;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
@@ -2452,6 +2449,29 @@ body.dev-desktop[data-step="ds"] #obj{z-index:300 !important}
 .dc .chip::after{content:"";position:absolute;left:44px;top:1px;width:22px;height:24px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'><path d='M6 7c3 3 3 7 0 10M10 4.5c4.5 4.5 4.5 10.500 0 15M14 2c6 6 6 14 0 20'/></svg>") center/contain no-repeat;opacity:.85}
 .dc::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.06) 28%,rgba(255,255,255,0) 46%,rgba(0,0,0,.12) 100%)}
 body.id-aim #obj .dc::before{left:11px;top:109px;width:calc(100% - 52px);height:29px;box-sizing:border-box}
+
+/* v419: finale = two separate cards: the talk track, and the advanced demo (explanation + buttons) */
+#fin-card{background:none !important;border:0 !important;padding:0 !important;box-shadow:none !important}
+#fin-card.on{display:flex !important;flex-direction:column;gap:10px}
+#fin-card .fc-box{box-sizing:border-box;background:#fff;color:#0f2042;border-radius:22px;box-shadow:0 22px 56px rgba(2,12,34,.5);padding:10px 18px 14px}
+#fin-card .fc-b1{border:3px solid #0ea5e9;border-top-width:11px}
+#fin-card .fc-b2{border:3px solid #fbbf12;border-top-width:11px}
+#fin-card .fc-advnote{margin:2px 2px 0;font-size:12.5px;line-height:1.4;font-weight:600;color:#334155}
+#fin-card .fc-advnote b{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#92400e;margin-bottom:2px}
+#fin-card .fc-box .fc-btns{margin-top:10px !important}
+#fin-card .fc-b2 .fc-btns:first-child{margin-top:0 !important}
+#fin-card.tighter .fc-box{padding:6px 14px 8px}
+#fin-card.tighter{gap:7px}
+#fin-card.tighter .fc-advnote{font-size:11.5px;line-height:1.3;margin-top:0}
+#fin-card.tighter .fc-advnote b{display:inline;font-size:10.5px;margin:0 5px 0 0}
+#fin-card.tighter .fc-box .fc-btns{margin-top:6px !important}
+
+/* v421: talk track beside the email (see p10.js); the card's own copy is hidden only while the real one is up */
+#fin-card .fc-b1{display:none}
+body.fin-talk-card #fin-card .fc-b1{display:block}
+#fin-co{position:fixed !important;z-index:305;margin:0 !important;transform:none !important;transition:none !important;max-width:none !important;min-height:0 !important;right:auto !important;bottom:auto !important}
+#fin-co:empty{display:none !important}
+#fin-co .tw-txt{font-size:calc(19px + (var(--bk,1) - 1) * 6px) !important;line-height:1.38 !important;background:rgba(14,165,233,.08) !important;display:block;margin-top:0;opacity:1 !important}
 
 </style>
 </head>
@@ -7099,12 +7119,12 @@ window.promoMonths=function(){const p=+S.P||0;return p<500?3:p<2800?12:p<4800?18
 
  function renderCard(){
   const adv=!!S.adv;
-  card.innerHTML='<span class="fc-chip">🎉 '+(adv?'Advanced demo complete':'Demo complete')+'</span>'
-   +'<div class="fc-tt">💬 Say to the patient</div>'
-   +'<div class="fc-talk">Sunbit just emailed you your confirmation receipt! Be sure to check your inbox to see it and access your portal.</div>'
-   +'<div class="fc-sub">Use the tabs to compare the <b>Merchant</b> and <b>Patient</b> example emails.</div>'
+  card.innerHTML='<div class="fc-box fc-b1"><div class="fc-tt">💬 Say to the patient</div>'
+   +'<div class="fc-talk">Sunbit just emailed you your confirmation receipt! Be sure to check your inbox to see it and access your portal.</div></div>'
+   +'<div class="fc-box fc-b2">'
+   +(adv?'':'<div class="fc-advnote"><b>⚡ Advanced demo</b>Same flow with real-world twists, plus Pro Tips for each step. Try it to learn more Sunbit tips and tricks.</div>')
    +'<div class="fc-btns"><button class="fc-b ghost" id="fc-over">↻ Start over</button>'
-   +(adv?'<button class="fc-b" id="fc-std">Back to standard demo</button>':'<button class="fc-b" id="fc-adv">⚡ Try the advanced demo</button>')+'</div>';
+   +(adv?'<button class="fc-b" id="fc-std">Back to standard demo</button>':'<button class="fc-b" id="fc-adv">⚡ Try the advanced demo</button>')+'</div></div>';
   $('#fc-over').onclick=()=>{sfxPop();location.reload();};
   if($('#fc-adv'))$('#fc-adv').onclick=()=>startAdvanced(false);
   if($('#fc-std'))$('#fc-std').onclick=()=>startStandard(false);
@@ -7124,17 +7144,33 @@ window.promoMonths=function(){const p=+S.P||0;return p<500?3:p<2800?12:p<4800?18
   let h=card.offsetHeight;
   if(h+18+240>bottomLimit-((er&&er.top)||80)){card.classList.add('tight');h=card.offsetHeight;}
   if(h+18+240>bottomLimit-((er&&er.top)||80)){card.classList.add('tighter');h=card.offsetHeight;}
-  // the email card gives up height (it scrolls) so this box always fits on screen below it
+  // both emails are one fixed size (just tall enough for the longer one, shorter on small screens where they scroll), so switching tabs never moves anything;
+  // the advanced-demo card sits centred in the space between the emails and the bottom of the screen
   const cards=em?[...em.querySelectorAll('.em-card')]:[];
   const vis=cards.find(x=>x.getBoundingClientRect().height>0);
+  let top=Math.max(76,bottomLimit-h);
   if(vis){
    const vt=vis.getBoundingClientRect().top;
-   const maxH=Math.max(170,Math.floor(bottomLimit-h-22-vt));
-   cards.forEach(x=>{x.style.maxHeight=maxH+'px';x.style.minHeight='0';});
+   const ez=S.device==='desktop'?(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bk'))||1):1;   // the email column is zoomed on big screens
+   const nk=Math.round(vis.getBoundingClientRect().width)+'|'+cards.length,nowT=Date.now();
+   if(!layout._n||layout._n.k!==nk||nowT-layout._n.t>1200){
+    let nat=0;
+    cards.forEach(x=>{
+     const keep=[x.style.display,x.style.visibility,x.style.height,x.style.maxHeight,x.style.minHeight],st=x.scrollTop;
+     x.style.height='auto';x.style.maxHeight='none';x.style.minHeight='0';
+     if(getComputedStyle(x).display==='none'){x.style.display='block';x.style.visibility='hidden';}
+     nat=Math.max(nat,x.getBoundingClientRect().height);
+     x.style.display=keep[0];x.style.visibility=keep[1];x.style.height=keep[2];x.style.maxHeight=keep[3];x.style.minHeight=keep[4];
+     x.scrollTop=st;
+    });
+    layout._n={k:nk,t:nowT,nat:Math.ceil(nat)};
+   }
+   const gapMin=14;
+   const H=Math.max(170,Math.min(layout._n.nat,Math.floor(innerHeight-vt-h-2*gapMin)));
+   cards.forEach(x=>{x.style.maxHeight=(H/ez)+'px';x.style.minHeight='0';x.style.height=(H/ez)+'px';});
+   const eBot=vt+H;
+   top=Math.round(eBot+Math.max(gapMin,(innerHeight-eBot-h)/2));
   }
-  let eb=150;
-  if(em)[...em.children].forEach(x=>{const r=x.getBoundingClientRect();if(r.height>2&&r.bottom>eb)eb=r.bottom;});
-  const top=Math.min(Math.round(eb+18),Math.max(76,bottomLimit-h));
   card.style.top=top+'px';
   card.style.bottom='auto';
  }
@@ -8515,6 +8551,72 @@ function __objBottom(r){
  o.addEventListener('dragstart',e=>e.preventDefault(),true);
  o.addEventListener('selectstart',e=>e.preventDefault(),true);
  document.addEventListener('pointerdown',e=>{if(e.target&&e.target.closest&&e.target.closest('#obj .id-flip-wrap,#obj .dc')){try{const s=getSelection();if(s&&s.rangeCount)s.removeAllRanges();}catch(x){}}},true);
+})();
+
+/* v421: finale — the talk track looks like every other step's (voice chip, typed text, tail) and sits to the right of the email, its tail pointing at it.
+   Screens too narrow for that keep the talk track inside the card under the email. It is its own element, so the step talk boxes are untouched. */
+(function(){
+ const TXT='Sunbit just emailed you your confirmation receipt! Be sure to check your inbox to see it and access your portal.';
+ const B=document.body;
+ const box=document.createElement('div');box.id='fin-co';B.appendChild(box);
+ let started=0,on=false,typeIv=null;
+ function bk(){return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bk'))||1;}
+ function stop(){clearInterval(typeIv);typeIv=null;}
+ function hide(){
+  stop();started=0;
+  box.className='';box.innerHTML='';
+  const em=document.getElementById('em-wrap');if(em)em.style.removeProperty('width');
+  on=false;
+ }
+ function type(){
+  box.className='co on m voice';
+  box.innerHTML='<span class="who"><span class="vb-wave"><i></i><i></i><i></i></span>💬 Say to the patient</span><div class="tw-lines"><span class="tw-txt"></span></div>';
+  const p=box.querySelector('.tw-txt');let i=0,n=0;stop();
+  typeIv=setInterval(()=>{
+   if(i>=TXT.length){stop();return;}
+   const ch=TXT[i];p.textContent=TXT.slice(0,++i);
+   if(/[a-zA-Z0-9]/.test(ch)&&(n++%2===0)){try{sfxTalk('m');}catch(e){}}
+  },24);
+ }
+ function showPatient(){
+  // the talk track is about the patient's email: that is the one showing when this screen opens
+  if(!window.__tyRevealAt||Date.now()-window.__tyRevealAt<600){
+   const tp=document.getElementById('tab-pat'),tm=document.getElementById('tab-merch'),ep=document.getElementById('em-pat'),emm=document.getElementById('em-merch');
+   if(tp&&tm&&ep&&emm&&!tp.classList.contains('on')){tp.classList.add('on');tm.classList.remove('on');ep.style.display='block';emm.style.display='none';}
+  }
+ }
+ function soft(){stop();started=0;box.className='';box.innerHTML='';}
+ function patOn(){const t=document.getElementById('tab-pat');return !!(t&&t.classList.contains('on'));}
+ function card(on){B.classList.toggle('fin-talk-card',!!on&&patOn());}   // the card's own copy of the talk track: only for phones and narrow screens
+ function tick(){
+  const fc=document.getElementById('fin-card'),em=document.getElementById('em-wrap'),ipEl=document.querySelector('.ipad');
+  if(cur!=='ty'||!fc||!em||!ipEl){if(box.className||on)hide();card(false);return;}
+  showPatient();
+  if(S.device==='mobile'||!B.classList.contains('dev-desktop')){card(true);if(box.className||on)hide();return;}
+  const k=bk();
+  const avail=innerWidth-14-em.getBoundingClientRect().left;     // room from the email's left edge to the screen edge
+  const Tw=Math.round(Math.max(300,Math.min(440*k,avail*0.38)));
+  const We=Math.round(avail-Tw-18);
+  if(We<360){card(true);if(box.className||on)hide();return;}      // no room beside the email: the card keeps the talk track
+  card(false);
+  em.style.setProperty('width',(We/k)+'px','important');     // the email narrows to leave room on its right (done before the cards appear, so nothing jumps)
+  if(!patOn()){if(box.className)soft();return;}               // the talk track belongs to the patient email: gone on the merchant tab, back on the patient tab
+  const live=fc.classList.contains('on')&&!B.classList.contains('ty-hold')&&window.__tyRevealAt&&Date.now()-window.__tyRevealAt>400;
+  if(!live)return;
+  if(started!==window.__tyRevealAt){started=window.__tyRevealAt;type();}
+  if(!on){on=true;}
+  const er=em.getBoundingClientRect();
+  const vis=[...em.querySelectorAll('.em-card')].find(x=>x.getBoundingClientRect().height>0);
+  const topCard=vis?vis.getBoundingClientRect().top:er.top+44;
+  const h0=box.getBoundingClientRect().height||240;
+  const left=Math.round(er.left+We+18),top=Math.round(Math.max(76,Math.min(topCard,innerHeight-h0-16)));
+  box.style.setProperty('width',Tw+'px','important');
+  const f=(box.getBoundingClientRect().width/Tw)||1;          // in case the box is zoomed on big monitors
+  box.style.setProperty('width',(Tw/f)+'px','important');
+  box.style.setProperty('left',(left/f)+'px','important');
+  box.style.setProperty('top',(top/f)+'px','important');
+ }
+ setInterval(tick,70);
 })();
 
 </script>
