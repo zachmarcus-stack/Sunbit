@@ -2485,6 +2485,10 @@ body.plans-blur-fade .ipad-col{position:relative;z-index:275 !important}
 body.plans-blur-fade #ipad,body.plans-blur-fade #s-plans,body.plans-blur-fade #s-plans>*{filter:none !important;opacity:1 !important}
 #plans-blur-overlay{transition:opacity .45s ease !important}
 
+/* v431: the "wrong side" shake must not replace the card's transform (it made a dragged card jump home for half a second) */
+@keyframes idFlipShake{0%,100%{translate:0 0;rotate:0deg}20%{translate:-8px 0;rotate:-2deg}40%{translate:8px 0;rotate:2deg}60%{translate:-6px 0;rotate:-1.2deg}80%{translate:5px 0;rotate:1deg}}
+/* v432: while an ID card is held, the "wrong side" cue is the red scanner only; the card itself must not move under the cursor */
+#obj.id-dragging .id-flip-shake,#obj.id-dragging #id-flip-wrap{animation:none !important}
 
 </style>
 </head>
@@ -2655,8 +2659,8 @@ body.plans-blur-fade #ipad,body.plans-blur-fade #s-plans,body.plans-blur-fade #s
   <input class="in" id="pre-name" type="text" placeholder="Enter your name" autocomplete="off" style="pointer-events:auto;user-select:text;position:relative;z-index:10001;">
   <div id="pre-err" style="color:#c8281e;font-size:11.5px;margin-top:6px;min-height:14px"></div>
   <div style="display:flex;align-items:center;gap:14px;margin-top:12px;font-size:12px;font-weight:700;color:#17305a;">
-   <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:4px;background:#27c3f3;border:1px solid #0284c7;display:inline-block;"></span>Blue buttons = you (merchant)</span>
-   <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:4px;background:#fbbf12;border:1px solid #d97706;display:inline-block;"></span>Yellow buttons = patient</span>
+   <span style="display:inline-flex;align-items:center;gap:6px;"><span class="lg-hand" data-who="m" style="display:inline-block;width:46px;height:40px;flex:none;overflow:hidden"></span>Blue buttons = you (merchant)</span>
+   <span style="display:inline-flex;align-items:center;gap:6px;"><span class="lg-hand" data-who="p" style="display:inline-block;width:46px;height:40px;flex:none;overflow:hidden"></span>Yellow buttons = patient</span>
   </div>
   <button class="cy" id="pre-go" type="button" style="margin-top:14px;pointer-events:auto;cursor:pointer;position:relative;z-index:10001;">Start</button>
  </div>
@@ -7943,7 +7947,7 @@ function stdCenter(){
   +'<path d="M64 178 C66 172 76 170 86 170" fill="none" stroke="#fff3dc" stroke-width="7" stroke-linecap="round" opacity=".85"/>'
   +'<path d="M168 232 L284 214 L312 252 L188 280 Z" fill="'+cuff+'" stroke="#111" stroke-width="9" stroke-linejoin="round"/>'
   +'<path d="M186 238 L276 224 L286 238 L196 254 Z" fill="#fff" opacity=".28"/></svg>';
- const HANDS={m:hand('#93c5fd','#2563eb'),p:hand('#fde68a','#fbbf12')};
+ const HANDS={m:hand('#93c5fd','#2563eb'),p:hand('#fde68a','#fbbf12')};window.__tapHands=HANDS;
  const RC={m:'#27c3f3',p:'#fbbf12'};
  // who taps what: merchant = blue, patient = yellow
  const PAT=new Set(['b-mkem','mk-ok','mk-can','mk-u','ph','em','ssn','sign','t-deb','t-chk','agree','sdone','pr-ok','s-ok','b-amt','b-copy','b-ver','b-agr','b-dc','b-plan','m-cont','aok','dp-ok','dp-can','b-dp','addref','vlink','ml1','b-idman','b-man','b-adv','clr']);
@@ -8661,6 +8665,51 @@ function __objBottom(r){
   if(on&&B.classList.contains('plans-blur-fade')){clearTimeout(t);B.classList.remove('plans-blur-fade');}
   had=on;
  }).observe(B,{attributes:true,attributeFilter:['class']});
+})();
+
+/* v430: letting go of a dragged ID card must not count as a click on it (that flipped the card to the back by itself) */
+(function(){
+ let d=null,moved=false;
+ document.addEventListener('pointerdown',e=>{
+  moved=false;d=null;
+  if(!(cur==='id'||cur==='ds'))return;
+  if(e.target.closest&&e.target.closest('#obj')&&!e.target.closest('.id-flip-pill'))d={x:e.clientX,y:e.clientY};
+ },true);
+ document.addEventListener('pointermove',e=>{if(d&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>6)moved=true;},true);
+ document.addEventListener('click',e=>{
+  if(moved&&e.target.closest&&e.target.closest('#obj')){e.stopPropagation();e.stopImmediatePropagation();e.preventDefault();}
+  moved=false;d=null;
+ },true);
+})();
+/* v431: holding the FRONT of the ID in front of the camera shows the red scanner for as long as it is held */
+(function(){
+ let mine=false;
+ setInterval(()=>{
+  try{
+   const o=document.getElementById('obj'),pill=document.getElementById('ipad-warn-pill');
+   const f=document.querySelector('#s-id .frame');
+   let red=false;
+   if(cur==='id'&&!S.idFlipped&&o&&f&&o.classList.contains('id-dragging')&&!f.classList.contains('ok')){
+    const fw=document.getElementById('id-flip-wrap');
+    if(fw){const a=f.getBoundingClientRect(),b=fw.getBoundingClientRect();
+     const z=parseFloat(o.style.zoom)||1;
+     red=Math.hypot(a.left+a.width/2-(b.left+b.width/2),a.top+a.height/2-(b.top+b.height/2))<130*z;}
+   }
+   if(red){f.classList.add('warn');if(pill)pill.classList.add('on');mine=true;}
+   else if(mine){mine=false;if(f)f.classList.remove('warn');if(pill)pill.classList.remove('on');}
+  }catch(e){}
+ },40);
+})();
+/* v432: the legend on the "Start the demo" card uses the same blue (merchant) and yellow (patient) click hands the demo shows when you tap */
+(function(){
+ try{
+  const H=window.__tapHands;if(!H)return;
+  document.querySelectorAll('.lg-hand').forEach(el=>{
+   el.innerHTML=H[el.dataset.who]||'';
+   const sv=el.querySelector('svg');
+   if(sv){sv.setAttribute('viewBox','30 20 330 300');sv.setAttribute('width','46');sv.setAttribute('height','40');sv.style.overflow='hidden';sv.style.display='block';}
+  });
+ }catch(e){}
 })();
 
 </script>
