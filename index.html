@@ -15,7 +15,7 @@
  }
  function arm(e,d){e.start=rnow();e.due=d;e.h=hidden?null:oST(()=>fire(e),d);if(hidden)e.rem=d;}
  function mk(rep,fn,ms,args){
-  if(typeof fn!=='function'){const src=String(fn);fn=function(){(0,eval)(src);};}
+  if(typeof fn!=='function'){fn=function(){};}   // never evaluate strings (strict Content-Security-Policy hosts such as Cloudflare block eval)
   const id=nid++,e={id,fn,ms:Math.max(0,+ms||0),args,rep,h:null,start:0,due:0,rem:0};
   T.set(id,e);arm(e,e.ms);return id;
  }
