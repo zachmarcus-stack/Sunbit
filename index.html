@@ -51,7 +51,7 @@
  window.__pauseSync=sync;
  if(document.hidden)freeze();
 })();
-</script><script>try{var __c=JSON.parse(sessionStorage.getItem("sunbitAdv")||sessionStorage.getItem("sunbitStd")||"null");window.__swNoStep=!(__c&&__c.step&&__c.step!=="welcome");if(__c||location.hash==="#advanced")document.documentElement.classList.add("sw-boot")}catch(e){window.__swNoStep=true}</script>
+</script><script>try{var __n=(performance.getEntriesByType("navigation")[0]||{}).type;if(__n!=="reload"){sessionStorage.removeItem("sunbitAdv");sessionStorage.removeItem("sunbitStd");sessionStorage.removeItem("sunbitLast")}else if(!sessionStorage.getItem("sunbitAdv")&&!sessionStorage.getItem("sunbitStd")){var __l=JSON.parse(sessionStorage.getItem("sunbitLast")||"null");if(__l&&__l.step){var __k=__l.adv?"sunbitAdv":"sunbitStd";delete __l.adv;sessionStorage.setItem(__k,JSON.stringify(__l))}}}catch(e){}try{var __c=JSON.parse(sessionStorage.getItem("sunbitAdv")||sessionStorage.getItem("sunbitStd")||"null");window.__rc=__c;window.__swNoStep=!(__c&&__c.step&&__c.step!=="welcome");if(__c||location.hash==="#advanced")document.documentElement.classList.add("sw-boot")}catch(e){window.__swNoStep=true}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sunbit – Interactive Point-of-Sale Experience</title>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
@@ -2701,6 +2701,7 @@ body.plans-blur-fade #ipad,body.plans-blur-fade #s-plans,body.plans-blur-fade #s
 <div class="ctl" style="position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:265;margin:0;">
  <button id="d-back">‹ Back</button>
  <button id="d-over">↻ Start over</button>
+ <button id="d-refresh" title="Reload the demo to clear any glitch and keep your place">⟳ Refresh</button>
  <button id="d-help" title="Helpful tips / hint">? Tips</button>
  <button id="d-adv" title="Switch between the standard and advanced demo">⚡ Advanced demo</button>
  
@@ -8710,6 +8711,48 @@ function __objBottom(r){
    if(sv){sv.setAttribute('viewBox','30 20 330 300');sv.setAttribute('width','46');sv.setAttribute('height','40');sv.style.overflow='hidden';sv.style.display='block';}
   });
  }catch(e){}
+})();
+
+/* v433: Refresh keeps your place. The ⟳ Refresh button, and the browser's own reload, rebuild the page (clearing any glitch) and put you back on the same step. ↻ Start over still starts from the beginning. */
+(function(){
+ /* put the visitor back on their step after a reload (own timer loop; the older switch-mode resume sometimes never fires) */
+ (function(){
+  const c=window.__rc;if(!c||!c.step||c.step==='welcome')return;
+  let tries=0;
+  const iv=setInterval(()=>{
+   tries++;
+   if(cur===c.step&&window.__rcDone){clearInterval(iv);return;}
+   if(tries>60){clearInterval(iv);return;}
+   if(tries<8||!S.repName&&tries<30)return;      // let the page finish its own start-up first
+   try{
+    Object.assign(S,c.snap||{});S.clickedPlans=new Set((c.snap&&c.snap.clickedPlans)||[18]);
+    S.showPromoPopup=false;S.tutActive=false;S.welcomeReady=true;if(!S.repName)S.repName=c.name||'Guest';
+    ['#sb-intro-ov','#pre-ov'].forEach(q=>{const e=document.querySelector(q);if(e)e.classList.remove('on');});
+    const ci=STEPS.findIndex(x=>x[1].includes(c.step));if(ci>S.maxStepIdx)S.maxStepIdx=ci;
+    if(cur!==c.step)show(c.step);
+    window.__rcDone=true;window.__swResumed=true;window.__swResumedAt=Date.now();window.__swHold=false;
+    clearInterval(iv);
+   }catch(e){}
+  },150);
+ })();
+ const snap=()=>({P:S.P,n:S.n,ev:S.ev,cp:S.cp,sawSee:S.sawSee,idFlipped:S.idFlipped,extraDp:S.extraDp,enteredAmt:S.enteredAmt,emailSent:S.emailSent,clickedPlans:[...S.clickedPlans]});
+ let noSave=false;
+ const over=document.getElementById('d-over');
+ if(over)over.onclick=()=>{noSave=true;try{sessionStorage.removeItem('sunbitAdv');sessionStorage.removeItem('sunbitStd');sessionStorage.removeItem('sunbitLast');}catch(e){}if(location.hash)history.replaceState(null,'',location.pathname+location.search);location.reload();};
+ const rf=document.getElementById('d-refresh');
+ if(rf)rf.onclick=()=>{
+  if(cur==='welcome'||!S.repName){noSave=true;location.reload();return;}
+  (S.adv?window.__swAdv:window.__swStd)(true);
+ };
+ /* keep a note of the place (browser reload, F5, pull to refresh): the page picks it up when it reloads */
+ setInterval(()=>{
+  try{
+   if(noSave)return;
+   if(cur==='welcome'||!S.repName)return;
+   if(cur==='ty'){sessionStorage.removeItem('sunbitLast');return;}
+   sessionStorage.setItem('sunbitLast',JSON.stringify({adv:S.adv?1:0,name:S.repName,step:cur,snap:snap()}));
+  }catch(e){}
+ },700);
 })();
 
 </script>
